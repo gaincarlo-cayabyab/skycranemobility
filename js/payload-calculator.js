@@ -13,12 +13,14 @@
 (function (global) {
   "use strict";
 
-  /* ── 1. Flight Feasibility Constants ─────────────────────── */
+  /* ── 1. Flight Feasibility Constants (DJI FlyCart 100 Official Specs) ── */
   var LIMITS = {
-    MAX_DUAL_BATTERY_PAYLOAD_KG : 85,
-    MAX_ALTITUDE_METERS          : 6000,
-    WARNING_PAYLOAD_THRESHOLD_KG : 70,   // advisory threshold (82% of max)
-    WARNING_ALTITUDE_THRESHOLD_M : 4500  // advisory altitude zone
+    MAX_DUAL_BATTERY_PAYLOAD_KG   : 85,    // Standard Dual-Battery Endurance Mode
+    MAX_SINGLE_BATTERY_PAYLOAD_KG : 100,   // Maximum Single-Battery Short-Hop Lift
+    FUTURE_FLYCART_200_KG         : 200,   // Upcoming DJI FlyCart 200 Single-Aircraft Tier
+    MAX_ALTITUDE_METERS           : 6000,
+    WARNING_PAYLOAD_THRESHOLD_KG  : 70,
+    WARNING_ALTITUDE_THRESHOLD_M  : 4500
   };
 
   /* ── 2. Core Flight Feasibility Evaluation ────────────────── */
@@ -48,14 +50,25 @@
       };
     }
 
-    if (cargoWeightKg > LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG) {
+    if (cargoWeightKg > LIMITS.MAX_SINGLE_BATTERY_PAYLOAD_KG) {
+      var extraNote = cargoWeightKg <= LIMITS.FUTURE_FLYCART_200_KG
+        ? "Split into multi-sortie lifts under 85 kg today, or ask about our upcoming DJI FlyCart 200 capability (up to 200 kg single-aircraft target)."
+        : "Requires multi-sortie breakdown under 85 kg/100 kg or coordinated heavy-lift flight engineering.";
       return {
-        status    : "Over Single-Drone Limit",
+        status    : "Multi-Sortie / Exceeds 100 kg Cap",
         badgeColor: "bg-red-100 text-red-800 border-red-300",
-        message   : "Cargo weight (" + cargoWeightKg.toFixed(1) + " kg) exceeds the single DJI FlyCart 100 " +
-                    "dual-battery capacity of " + LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG + " kg. " +
-                    "A multi-stage flight plan or tandem-drone operation is required. Contact us to design a custom solution.",
+        message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) exceeds DJI FlyCart 100 max single-battery lift (" + LIMITS.MAX_SINGLE_BATTERY_PAYLOAD_KG + " kg). " + extraNote,
         severity  : "error"
+      };
+    }
+
+    if (cargoWeightKg > LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG && flightAltitudeMeters <= LIMITS.MAX_ALTITUDE_METERS) {
+      return {
+        status    : "Approved — Single-Battery Lift (100 kg Cap) ⚡",
+        badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
+        message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) at " + flightAltitudeMeters.toFixed(0) + " m ASL is within the FlyCart 100 Single-Battery cap (100 kg). " +
+                    "Recommended for shorter-hop lifts near the staging zone; long-range routes stay capped at 85 kg (Dual Battery).",
+        severity  : "warning"
       };
     }
 
@@ -391,8 +404,8 @@
   function calculateTIPC(params) {
     var p = params || {};
     var panels       = Math.max(10, parseInt(p.panelsCount, 10) || 240);
-    var panelWeight  = Math.max(15, parseFloat(p.panelWeightKg) || 30);
-    var terrain      = p.terrainType || "luzon-highland-cordillera"; // 25 Philippine terrain profiles
+    var panelWeight  = Math.max(10, parseFloat(p.panelWeightKg) || 33); // 33 kg baseline = 650W PV module / standard construction bundle
+    var terrain      = p.terrainType || "luzon-highland-cordillera";
     var roadCost     = (p.roadCost !== undefined && p.roadCost !== null) ? Math.max(0, parseFloat(p.roadCost)) : 300000;
     var prelimDaily  = (p.prelimDaily !== undefined && p.prelimDaily !== null) ? Math.max(0, parseFloat(p.prelimDaily)) : 20000;
 
@@ -403,9 +416,9 @@
     // Scale Factor based on baseline 240 panels
     var scale = panels / 240;
 
-    // Aerial Lifts Calculation (dual-panel carriage: 2 panels x 30kg + rigging = 70kg)
+    // Aerial Lifts Calculation (e.g., 2 x 33 kg 650W PV modules + 2 kg rigging = 68 kg within 85 kg dual-battery cap)
     var totalCargoKg = panels * panelWeight;
-    var maxLiftKg    = 70; // safe dual-battery payload with rigging fixture
+    var maxLiftKg    = 68;
     var totalFlights = Math.ceil(totalCargoKg / maxLiftKg);
 
     // 1. Conventional Ground Transport
@@ -483,6 +496,8 @@
     var selectTerrain = document.getElementById("tipc-select-terrain");
     var inputRoads    = document.getElementById("tipc-input-roads");
     var sliderRoads   = document.getElementById("tipc-slider-roads");
+    var activeUnitWeight = 33;
+    var activeUnitName   = "650W PV / Cargo Units";
 
     if (!inputPanels || !sliderPanels) return;
 
@@ -493,9 +508,10 @@
       var roadCost = inputRoads ? (parseFloat(inputRoads.value) || 0) : 300000;
 
       var result = calculateTIPC({
-        panelsCount: panels,
-        terrainType: terrain,
-        roadCost   : roadCost
+        panelsCount  : panels,
+        panelWeightKg: activeUnitWeight,
+        terrainType  : terrain,
+        roadCost     : roadCost
       });
 
       // Update Net Savings Banner & Plain-Language Translations
@@ -509,8 +525,7 @@
         terrainDescEl.textContent = mult.challenge;
       }
       if (scopeMetaEl) {
-        var kwp = (panels * 0.55).toFixed(0);
-        scopeMetaEl.textContent = "≈ " + kwp + " kWp • " + (result.inputs.totalCargoKg / 1000).toFixed(1) + " Tons • " + result.skycrane.totalFlights + " Drone Lifts";
+        scopeMetaEl.textContent = activeUnitWeight + " kg/unit (" + activeUnitName + ") • " + (result.inputs.totalCargoKg / 1000).toFixed(1) + " Tons • " + result.skycrane.totalFlights + " Drone Lifts";
       }
 
       if (netSavingsEl) {
@@ -608,17 +623,23 @@
       });
     }
 
-    // Quick 1-click location presets inside simplified calculator
+    // Quick 1-click SkyCrane marketed mission presets (Solar, High-Rise Construction, Utilities, Wind, Civil, Island)
     document.querySelectorAll(".js-tipc-preset").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var t = btn.getAttribute("data-terrain");
         var p = btn.getAttribute("data-panels");
+        var w = parseFloat(btn.getAttribute("data-weight"));
+        var u = btn.getAttribute("data-unit-label");
+        var r = btn.getAttribute("data-road");
+        if (!isNaN(w) && w >= 10) activeUnitWeight = w;
+        if (u) activeUnitName = u;
         if (t && selectTerrain) {
           selectTerrain.value = t;
           var mult = terrainMultipliers[t] || terrainMultipliers["luzon-highland-cordillera"] || terrainMultipliers.steep;
-          if (mult && mult.defaultRoad !== undefined && inputRoads && sliderRoads) {
-            inputRoads.value = mult.defaultRoad;
-            sliderRoads.value = mult.defaultRoad;
+          var roadVal = r !== null ? parseFloat(r) : (mult && mult.defaultRoad !== undefined ? mult.defaultRoad : 300000);
+          if (inputRoads && sliderRoads && !isNaN(roadVal)) {
+            inputRoads.value = roadVal;
+            sliderRoads.value = roadVal;
           }
         }
         if (p && inputPanels && sliderPanels) {
@@ -670,7 +691,8 @@
       }
       if (msgEl) msgEl.textContent = result.message;
 
-      var pUsage = Math.min(100, Math.round((weight / LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG) * 100));
+      var pCap = weight > LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG ? LIMITS.MAX_SINGLE_BATTERY_PAYLOAD_KG : LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG;
+      var pUsage = Math.min(100, Math.round((weight / pCap) * 100));
       var aUsage = Math.min(100, Math.round((altitude / LIMITS.MAX_ALTITUDE_METERS) * 100));
 
       if (pBar) pBar.style.width = pUsage + "%";
@@ -681,18 +703,25 @@
 
     if (weightInput && weightSlider) {
       weightSlider.addEventListener("input", function () { weightInput.value = this.value; runLiveCheck(); });
-      weightInput.addEventListener("input", function () { weightSlider.value = Math.min(150, parseFloat(this.value) || 0); runLiveCheck(); });
+      weightInput.addEventListener("input", function () { weightSlider.value = Math.min(200, parseFloat(this.value) || 0); runLiveCheck(); });
     }
     if (altInput && altSlider) {
       altSlider.addEventListener("input", function () { altInput.value = this.value; runLiveCheck(); });
       altInput.addEventListener("input", function () { altSlider.value = Math.min(8000, parseFloat(this.value) || 0); runLiveCheck(); });
     }
-    document.querySelectorAll(".js-flight-preset").forEach(function (presetBtn) {
+    var flightPresets = document.querySelectorAll(".js-flight-preset");
+    flightPresets.forEach(function (presetBtn) {
       presetBtn.addEventListener("click", function () {
         var w = presetBtn.getAttribute("data-weight");
         var a = presetBtn.getAttribute("data-alt");
         if (w && weightInput && weightSlider) { weightInput.value = w; weightSlider.value = w; }
         if (a && altInput && altSlider) { altInput.value = a; altSlider.value = a; }
+        flightPresets.forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        presetBtn.classList.add("active");
+        presetBtn.setAttribute("aria-pressed", "true");
         runLiveCheck();
       });
     });
@@ -766,3 +795,36 @@ window.switchCalcTab = function(tab) {
       }
     }
   };
+
+/* ── 7. Fleet Page Lightweight Calculator Adapter ───────────── */
+window.runFlightCalc = function () {
+  var weightEl = document.getElementById("calc-weight");
+  var altEl    = document.getElementById("calc-altitude");
+  var outEl    = document.getElementById("calc-result");
+  if (!weightEl || !altEl || !outEl || typeof window.evaluateFlightFeasibility !== "function") return;
+
+  var w = parseFloat(weightEl.value);
+  var a = parseFloat(altEl.value);
+  var res = window.evaluateFlightFeasibility(w, isNaN(a) ? 0 : a);
+
+  var palette = {
+    success: "background:#ECFDF5;border-color:#A7F3D0;color:#065F46;",
+    warning: "background:#FFFBEB;border-color:#FDE68A;color:#92400E;",
+    error:   "background:#FEF2F2;border-color:#FECACA;color:#991B1B;",
+    invalid: "background:#FFFBEB;border-color:#FDE68A;color:#92400E;"
+  };
+  outEl.className = "rounded-xl p-4 border text-sm font-semibold leading-relaxed";
+  outEl.style.cssText = palette[res.severity] || palette.invalid;
+  outEl.innerHTML = "";
+  var titleEl = document.createElement("div");
+  titleEl.style.fontWeight = "800";
+  titleEl.style.marginBottom = "0.35rem";
+  titleEl.textContent = res.status;
+  var msgEl = document.createElement("p");
+  msgEl.style.fontWeight = "500";
+  msgEl.style.margin = "0";
+  msgEl.textContent = res.message;
+  outEl.appendChild(titleEl);
+  outEl.appendChild(msgEl);
+  outEl.classList.remove("hidden");
+};

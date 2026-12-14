@@ -59,7 +59,7 @@
   </script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=39261214_v24" />
+  <link rel="stylesheet" href="css/styles.css?v=40261214_v25" />
   <!-- Hide Tawk.to branding footer -->
   <style>
     #tawk-tooltip-container, 
@@ -358,7 +358,7 @@
         <div class="p-4">
           <div class="text-4xl font-black text-orange-500 mb-1" style="font-family:'Outfit',sans-serif;letter-spacing:-0.03em;">85 kg</div>
           <div class="text-sm text-slate-500 font-semibold">Max Payload (Dual Battery)</div>
-          <div class="text-xs text-slate-400 mt-0.5">40 kg single battery</div>
+          <div class="text-xs text-slate-400 mt-0.5">100 kg single-battery cap</div>
         </div>
         <div class="p-4">
           <div class="text-4xl font-black text-sky-600 mb-1" style="font-family:'Outfit',sans-serif;letter-spacing:-0.03em;">6,000 m</div>
@@ -536,7 +536,11 @@
               </tr>
               <tr class="border-b border-slate-100">
                 <td class="px-6 py-3.5 text-slate-500 font-medium">Max Payload (Single Battery)</td>
-                <td class="px-6 py-3.5 font-bold text-slate-900 text-right">40 kg</td>
+                <td class="px-6 py-3.5 font-bold text-slate-900 text-right">100 kg</td>
+              </tr>
+              <tr class="border-b border-slate-100">
+                <td class="px-6 py-3.5 text-slate-500 font-medium">Future Capability Concept (FlyCart 200)</td>
+                <td class="px-6 py-3.5 font-bold text-sky-700 text-right">200 kg Single / 600 kg Multi</td>
               </tr>
               <tr class="border-b border-slate-100 bg-slate-50/60">
                 <td class="px-6 py-3.5 text-slate-500 font-medium">Max Flight Altitude (ASL)</td>
@@ -785,7 +789,7 @@
               <input
                 type="number"
                 id="calc-weight"
-                placeholder="e.g. 60"
+                placeholder="e.g. 68 (2× 650W PV + rigging)" inputmode="decimal"
                 min="0" max="500"
                 class="w-full px-4 py-3 border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition"
               />
@@ -1048,7 +1052,8 @@
   <!-- ========================================= -->
   <!-- MAIN JS (modals, navbar, form handlers)  -->
   <!-- ========================================= -->
-  <script src="js/main.js?v=39261214_v24"></script>
+  <script src="js/main.js?v=40261214_v25"></script>
+  <script src="js/payload-calculator.js?v=40261214_v16"></script>
 
   <!-- ========================================= -->
   <!-- UPGRADED DEVELOPER PORTFOLIO MODAL        -->

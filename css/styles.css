@@ -4782,3 +4782,106 @@ body.nav-floating #navbar {
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
 }
+
+/* ════════════════════════════════════════════════════════════
+   COMPANY PROFILE DECK & MOBILE POLISH (v40 - 2026-12-14)
+   ════════════════════════════════════════════════════════════ */
+
+/* Prevent sticky/floating navbar from clipping anchored sections */
+[id] {
+  scroll-margin-top: 88px;
+}
+
+.profile-slide-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(6, 11, 22, 0.06);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.profile-slide-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 18px 38px rgba(2, 132, 199, 0.14);
+}
+
+.profile-slide-card img {
+  transition: transform 0.45s var(--ease);
+}
+
+.profile-slide-card:hover img {
+  transform: scale(1.03);
+}
+
+.profile-slide-card:focus-visible {
+  outline: 2px solid #0284C7;
+  outline-offset: 2px;
+}
+
+@media (min-width: 480px) and (max-width: 768px) {
+  .sectors-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.85rem !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Prevent mobile iOS Safari zoom when focusing inputs/selects */
+  #calculator .calc-input,
+  #calculator select.calc-input,
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Tight 2x2 tile layout for Flight Limits presets on phones */
+  .flight-presets-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .flight-presets-grid button {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 7px 6px !important;
+    font-size: 11px !important;
+  }
+
+  /* Keep TIPC Tab Switcher evenly balanced side-by-side on phones */
+  .calc-tab-btn {
+    padding: 0.65rem 0.75rem !important;
+    font-size: 0.78rem !important;
+    justify-content: center !important;
+  }
+
+  /* Clean mobile caption focus in San Juan & Profile gallery tiles */
+  .summit-photo-meta {
+    padding: 0.65rem 0.75rem !important;
+  }
+
+  .summit-photo-meta p {
+    display: none !important;
+  }
+
+  /* Safe-area friendly mobile lightbox spacing */
+  #mediaLightbox {
+    padding: 0.75rem !important;
+  }
+
+  #lightboxCloseBtn {
+    width: 44px !important;
+    height: 44px !important;
+  }
+}
