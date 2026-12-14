@@ -55,7 +55,7 @@
   </script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=37261214_v22" />
+  <link rel="stylesheet" href="css/styles.css?v=38261214_v23" />
   <!-- Hide Tawk.to branding footer -->
   <style>
     #tawk-tooltip-container, 
@@ -618,16 +618,16 @@
 <section class="sc-section impact-highlight-section" id="featured-impact" aria-labelledby="impact-heading">
   <div class="sc-container">
 
-    <!-- Section Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-      <div class="max-w-3xl">
-        <p class="section-eyebrow reveal">Official Film &amp; Community Impact</p>
+    <!-- Section Header (Concise, Zero Repetition) -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+      <div class="max-w-2xl">
+        <p class="section-eyebrow reveal">Featured Film &amp; Advocacy</p>
         <h2 class="section-heading reveal" id="impact-heading">
-          Scaling Disaster Airlift &amp; <span style="color:var(--orange);">Empowering Communities</span>
+          Aerial Relief in Motion. <span style="color:var(--orange);">Empowering Scholars.</span>
         </h2>
         <div class="section-divider reveal"></div>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed reveal">
-          Watch how <strong>SkyCrane Mobility Corporation</strong> deploys heavy-lift cargo pallets and emergency rescue craft under our <strong>Rapid Emergency Supply &amp; Quick Response (RESQ) Program</strong> &mdash; while proudly supporting youth education through <strong>Hibla Mindanao</strong> and <strong>UP Mindanao scholarships</strong>.
+          Live cargo and water-rescue tests paired with community investment across the Philippine archipelago.
         </p>
       </div>
       <div class="flex flex-wrap gap-2 shrink-0 reveal stagger-1">
@@ -635,115 +635,111 @@
           <span>★</span> Gold Sponsor &bull; Hibla Mindanao
         </span>
         <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold shadow-sm">
-          🎬 0:45 Official Fleet Film
+          🎬 0:45 Continuous Film
         </span>
       </div>
     </div>
 
-    <!-- Main Highlight Grid: Video Theater + Sponsor & RESQ Cards -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <!-- Tight Proportioned Grid: items-start keeps video shell flush to 16:9 (Zero dead void!) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- LEFT (7 cols): Official Corporate & RESQ Film Player -->
-      <div class="lg:col-span-7 flex flex-col justify-between impact-video-shell reveal reveal-left">
-        <div>
-          <!-- Top Film Status Bar -->
-          <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b border-white/10 bg-slate-950/60">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-white">SkyCrane Mobility Official Film</span>
-            </div>
-            <span class="text-[11px] font-semibold text-sky-300">RESQ Program &bull; Jerry Dee, President</span>
+      <!-- LEFT (7 cols): Auto-Looping Video Stage -->
+      <div class="lg:col-span-7 impact-video-shell reveal reveal-left">
+        <!-- Top Header Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-slate-950/70">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-white">RESQ Fleet Film</span>
           </div>
-
-          <!-- Responsive 16:9 HTML5 Video Player -->
-          <div class="impact-video-frame">
-            <video
-              id="featured-impact-video"
-              controls
-              playsinline
-              webkit-playsinline
-              preload="metadata"
-              poster="assets/images/dji_flycart100_ops_11.jpg"
-              aria-label="SkyCrane Mobility Rapid Emergency Supply and Quick Response (RESQ) Program official film featuring President Jerry Dee"
-            >
-              <source src="assets/video/SkyCrane_Mobility_Video.mp4" type="video/mp4" />
-              Your browser does not support embedded video playback.
-            </video>
-          </div>
+          <button type="button" class="js-sound-toggle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/90 border border-sky-400/35 text-sky-200 cursor-pointer transition" data-video-target="featured-impact-video" aria-label="Toggle video audio">
+            <span class="sound-lbl">Auto-Loop &bull; Tap for Sound 🔊</span>
+          </button>
         </div>
 
-        <!-- Bottom Film Meta Strip -->
-        <div class="p-4 sm:p-5 bg-slate-950/50 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Crisp Exact 16:9 HTML5 Auto-Loop Video -->
+        <div class="impact-video-frame">
+          <video
+            id="featured-impact-video"
+            class="js-loop-video"
+            autoplay
+            loop
+            muted
+            controls
+            playsinline
+            webkit-playsinline
+            preload="auto"
+            poster="assets/images/dji_flycart100_ops_11.jpg"
+            aria-label="SkyCrane Mobility Rapid Emergency Supply and Quick Response (RESQ) Program film featuring President Jerry Dee"
+          >
+            <source src="assets/video/SkyCrane_Mobility_Video.mp4" type="video/mp4" />
+            Your browser does not support embedded video playback.
+          </video>
+        </div>
+
+        <!-- Flush Bottom Film Bar -->
+        <div class="p-4 bg-slate-950/65 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">
-              Rapid Emergency Supply &amp; Quick Response (RESQ) &mdash; Every Minute Counts
+              Rapid Emergency Supply &amp; Quick Response (RESQ)
             </h3>
-            <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-              Featuring <strong>President Jerry Dee</strong> alongside heavy-lift pallet drops, rescue kayak airlift demos, and our mission to expand fleet coverage across the Philippines.
+            <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+              Featuring President Jerry Dee alongside live pallet and rescue-boat hoist operations. Every minute counts.
             </p>
           </div>
           <a href="contact.html?subject=RESQ+Program+%26+Investment+Inquiry" class="btn btn-orange text-xs py-2.5 px-4 rounded-xl shrink-0">
-            Partner / Invest ↗
+            Investor Brief ↗
           </a>
         </div>
       </div>
 
-      <!-- RIGHT (5 cols): Hibla Mindanao Gold Sponsor Card + RESQ Expansion Card -->
-      <div class="lg:col-span-5 flex flex-col gap-5">
+      <!-- RIGHT (5 cols): Distinct Complementary Advocacy & Expansion Cards -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
 
-        <!-- Card 1: Hibla Mindanao Gold Sponsor & UP Mindanao Scholarship -->
-        <div class="hibla-sponsor-card sc-spotlight-card reveal reveal-right stagger-1 flex-1 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
-                ★ Gold Sponsor Spotlight
-              </span>
-              <span class="text-[11px] font-bold text-slate-400">Community Impact</span>
-            </div>
-
-            <h3 class="text-lg sm:text-xl font-black text-white leading-snug mb-2" style="font-family:'Outfit',sans-serif;">
-              Hibla Mindanao &amp; UP Mindanao Scholarship Fund
-            </h3>
-
-            <blockquote class="p-3.5 rounded-xl bg-white/5 border-l-4 border-amber-400 text-xs sm:text-sm text-slate-200 leading-relaxed mb-3">
-              &ldquo;Hibla Mindanao is brought to you in part by our <strong class="text-amber-300">Gold sponsor, SkyCrane</strong>. Hibla Mindanao supports students back home. One of its beneficiaries is a scholarship fund that goes to <strong class="text-white">UP Mindanao</strong>.&rdquo;
-            </blockquote>
-
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Guided by Founder &amp; President <strong>Jerry B. Dee</strong>, SkyCrane Mobility invests in Filipino students alongside building typhoon-resilient aerial infrastructure across Mindanao and the archipelago.
-            </p>
+        <!-- Card 1: Hibla Mindanao Gold Sponsor -->
+        <div class="hibla-sponsor-card sc-spotlight-card reveal reveal-right stagger-1">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
+              ★ Gold Sponsor
+            </span>
+            <span class="text-[11px] font-bold text-slate-400">UP Mindanao Scholars</span>
           </div>
 
-          <div class="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <span class="text-amber-300 font-bold">Beneficiary: UP Mindanao Scholars</span>
-            <span class="text-slate-400 font-semibold">CSR &amp; Community Advocacy</span>
+          <h3 class="text-lg font-black text-white leading-snug mb-2" style="font-family:'Outfit',sans-serif;">
+            Hibla Mindanao Scholarship Support
+          </h3>
+
+          <blockquote class="p-3 rounded-xl bg-white/5 border-l-4 border-amber-400 text-xs text-slate-200 leading-relaxed mb-3">
+            &ldquo;Hibla Mindanao is brought to you in part by our <strong class="text-amber-300">Gold sponsor, SkyCrane</strong>. One of its beneficiaries is a scholarship fund that goes to <strong class="text-white">UP Mindanao</strong>, supporting students back home.&rdquo;
+          </blockquote>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-white/10 text-[11px]">
+            <span class="text-amber-300 font-bold">Endorsed with Ryan Tejero &amp; Jerry Dee</span>
+            <span class="text-slate-400 font-semibold">Education Advocacy</span>
           </div>
         </div>
 
-        <!-- Card 2: Investment & Fleet Expansion Call (From Video) -->
-        <div class="resq-expansion-card sc-spotlight-card reveal reveal-right stagger-2 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[11px] font-extrabold uppercase tracking-wider">
-                ✈ Fleet Expansion Opportunity
-              </span>
-              <span class="text-[11px] font-bold text-emerald-400">Philippines-Wide</span>
-            </div>
-
-            <h3 class="text-base sm:text-lg font-extrabold text-white leading-snug mb-1.5">
-              Grow Heavy-Lift Aerial Response Across the Philippines
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed mb-4">
-              Join our effort to scale heavy-lift fleets, train specialized CAAP flight teams, and deliver life-saving supplies rapidly when disasters strike.
-            </p>
+        <!-- Card 2: Strategic Expansion Call -->
+        <div class="resq-expansion-card sc-spotlight-card reveal reveal-right stagger-2">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[11px] font-extrabold uppercase tracking-wider">
+              ✈ Fleet Expansion
+            </span>
+            <span class="text-[11px] font-bold text-emerald-400">281-961-6452</span>
           </div>
+
+          <h3 class="text-base font-extrabold text-white leading-snug mb-1.5">
+            Scale Nationwide Disaster Readiness
+          </h3>
+          <p class="text-xs text-slate-300 leading-relaxed mb-3.5">
+            Strategic capital partners help add active heavy-lift units, train flight crews, and deploy faster to isolated communities.
+          </p>
 
           <div class="flex flex-col sm:flex-row gap-2.5">
             <a href="contact.html?subject=RESQ+Program+%26+Investor+Inquiry" class="btn btn-orange text-xs py-2.5 px-4 rounded-xl flex-1 justify-center">
-              Investor &amp; RESQ Briefing →
+              Partner With Us →
             </a>
             <a href="mailto:info@skycranemobility.com?subject=RESQ%20Program%20%26%20Strategic%20Partnership" class="btn text-xs py-2.5 px-4 rounded-xl justify-center" style="background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.2);">
-              Email Desk
+              Email Office
             </a>
           </div>
         </div>
@@ -1852,11 +1848,11 @@
           Powering the 3rd Disaster Summit: <span style="color:var(--orange);">Rescue Olympics</span>
         </h2>
         <div class="section-divider reveal"></div>
-        <p class="text-slate-600 text-sm sm:text-base leading-relaxed reveal" style="margin-bottom:0.85rem;">
-          The <strong>3rd Disaster Summit: Rescue Olympics</strong> brought San Juan City's emergency responders together &mdash; and <strong>SkyCrane Mobility Corporation</strong> deployed our operational <strong>DJI FlyCart 100</strong> heavy-lift aircraft and mobile booth alongside <strong>DJI Delivery</strong> field demonstrations to show responders firsthand how unmanned airlift brings supplies where ground teams can't easily go.
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed reveal" style="margin-bottom:0.75rem;">
+          When San Juan City responders gathered for the <strong>3rd Disaster Summit: Rescue Olympics</strong>, we deployed our unit and mobile booth alongside <strong>DJI Delivery</strong> to demonstrate how the <strong>DJI FlyCart 100</strong> brings supplies where ground teams cannot easily go.
         </p>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed reveal">
-          Thank you to the <strong>City of San Juan CDRRMO</strong>, Barangay Emergency Response Teams (<strong>B.E.R.T.</strong>), and every rescue team who stopped by our SkyCrane Mobility booth to inspect our aircraft, discuss 85&nbsp;kg disaster payload capabilities, and explore rapid-response aerial logistics.
+          Thank you to the <strong>City of San Juan CDRRMO</strong>, Barangay Emergency Response Teams (<strong>B.E.R.T.</strong>), and every rescue unit who visited our station.
         </p>
       </div>
 
@@ -1884,7 +1880,7 @@
             Official Aircraft &amp; On-Site Fleet Attribution
           </div>
           <p class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl">
-            <strong class="text-white">Deployed Field Asset:</strong> The heavy-lift <strong class="text-orange-400">DJI FlyCart 100</strong> aircraft, solar charging rig, and ground demonstration booth featured at the event were proudly supplied from <strong class="text-white">SkyCrane Mobility Corporation's active Philippine fleet</strong> in support of DJI Delivery disaster-relief demonstrations for San Juan City responders.
+            <strong class="text-white">On-Site Fleet Credit:</strong> The airframe, field power kit, and ground exhibition tent showcased at the event were supplied from <strong class="text-white">SkyCrane Mobility Corporation's</strong> active fleet to equip San Juan City disaster demonstrations.
           </p>
         </div>
         <div class="flex flex-wrap gap-2.5 shrink-0">
@@ -2232,10 +2228,10 @@
 ═══════════════════════════════════════════════════════════ -->
 
 <!-- Shared Main Script -->
-<script src="js/main.js?v=37261214_v22"></script>
+<script src="js/main.js?v=38261214_v23"></script>
 
 <!-- Payload Calculator -->
-<script src="js/payload-calculator.js?v=37261214_v13"></script>
+<script src="js/payload-calculator.js?v=38261214_v14"></script>
 <!-- Calculator Tab Switcher -->
 <script>
   

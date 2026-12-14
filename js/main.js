@@ -106,18 +106,60 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     // ── Video Autoplay Guarantee (iOS / Android power saving fallback) ──
+    // ── Continuous Auto-Loop Video Failsafe + Sound Toggle ──
     var videos = document.querySelectorAll("video");
     videos.forEach(function (v) {
       v.muted = true;
       v.defaultMuted = true;
+      v.loop = true;
       var p = v.play();
       if (p !== undefined) {
         p.catch(function () {
-          // Autoplay blocked by mobile battery/data saver; poster image remains visible
+          // Autoplay blocked by battery/data saver; poster image remains visible
         });
       }
+      // Failsafe: guarantee continuous replay every time a looping video reaches ended
+      v.addEventListener("ended", function () {
+        v.currentTime = 0;
+        var rp = v.play();
+        if (rp !== undefined) rp.catch(function () {});
+      });
     });
 
+    // Sound toggle pills synced to looping showcase films (.js-sound-toggle)
+    document.querySelectorAll(".js-sound-toggle").forEach(function (btn) {
+      var targetId = btn.getAttribute("data-video-target");
+      var vid = targetId ? document.getElementById(targetId) : null;
+      if (!vid) return;
+
+      function syncSoundLabel() {
+        var lbl = btn.querySelector(".sound-lbl");
+        if (vid.muted || vid.volume === 0) {
+          if (lbl) lbl.textContent = "Auto-Loop • Tap for Sound 🔊";
+          btn.setAttribute("aria-pressed", "false");
+          btn.style.borderColor = "rgba(56,189,248,0.35)";
+          btn.style.color = "#bae6fd";
+        } else {
+          if (lbl) lbl.textContent = "Sound On • Auto-Loop 🔊";
+          btn.setAttribute("aria-pressed", "true");
+          btn.style.borderColor = "rgba(249,115,22,0.65)";
+          btn.style.color = "#fed7aa";
+        }
+      }
+
+      btn.addEventListener("click", function () {
+        vid.muted = !vid.muted;
+        if (!vid.muted && vid.volume === 0) vid.volume = 1;
+        if (vid.paused) {
+          var p = vid.play();
+          if (p !== undefined) p.catch(function () {});
+        }
+        syncSoundLabel();
+      });
+
+      vid.addEventListener("volumechange", syncSoundLabel);
+      syncSoundLabel();
+    });
 
     // ── 1. Scroll Progress Bar ───────────────────────────────
     var progressBar = document.getElementById("scroll-progress-bar");

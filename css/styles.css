@@ -4523,6 +4523,7 @@ body.nav-floating #navbar {
 
 .impact-video-shell {
   background: linear-gradient(160deg, var(--obsidian-950) 0%, var(--obsidian-900) 100%);
+  align-self: start;
   border: 1px solid rgba(56, 189, 248, 0.26);
   border-radius: 22px;
   overflow: hidden;
@@ -4550,7 +4551,7 @@ body.nav-floating #navbar {
     linear-gradient(150deg, var(--obsidian-950) 0%, #141E33 100%);
   border: 1px solid rgba(251, 191, 36, 0.34);
   border-radius: 20px;
-  padding: 1.5rem;
+  padding: 1.25rem 1.35rem;
   box-shadow: 0 18px 46px rgba(6, 11, 22, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
@@ -4560,7 +4561,7 @@ body.nav-floating #navbar {
     linear-gradient(150deg, var(--obsidian-950) 0%, var(--obsidian-800) 100%);
   border: 1px solid rgba(56, 189, 248, 0.26);
   border-radius: 20px;
-  padding: 1.5rem;
+  padding: 1.25rem 1.35rem;
   box-shadow: 0 16px 42px rgba(6, 11, 22, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
