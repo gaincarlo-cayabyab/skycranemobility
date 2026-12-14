@@ -150,6 +150,26 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
+    // Smart floating/scrolled navbar detection (Zero-CLS)
+    var navbarEl = document.getElementById("navbar");
+    var stickyHeaderEl = document.querySelector(".site-header-sticky");
+    var navSlotEl = navbarEl && navbarEl.closest ? navbarEl.closest(".nav-anchor-slot") : null;
+    if (!stickyHeaderEl && navbarEl && !navSlotEl) {
+      navSlotEl = document.createElement("div");
+      navSlotEl.className = "nav-anchor-slot";
+      navbarEl.parentNode.insertBefore(navSlotEl, navbarEl);
+      navSlotEl.appendChild(navbarEl);
+    }
+    function syncNavSlotHeight() {
+      if (navSlotEl && navbarEl && !document.body.classList.contains("nav-floating")) {
+        var rect = navbarEl.getBoundingClientRect();
+        var cs = window.getComputedStyle(navbarEl);
+        var totalH = rect.height + parseFloat(cs.marginTop || 0) + parseFloat(cs.marginBottom || 0);
+        if (totalH > 40) navSlotEl.style.minHeight = Math.round(totalH) + "px";
+      }
+    }
+    syncNavSlotHeight();
+
     // High-performance rAF-throttled scroll handler (zero lag on desktop & mobile)
     var _scrollTicking = false;
     function updateScrollEffects() {
@@ -158,6 +178,13 @@
       var scrollPercent = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
       if (progressBar) {
         progressBar.style.width = scrollPercent + "%";
+      }
+      if (stickyHeaderEl) {
+        stickyHeaderEl.classList.toggle("is-scrolled", scrollY > 24);
+      } else if (navbarEl) {
+        var shouldFloat = scrollY > 72;
+        if (!shouldFloat) syncNavSlotHeight();
+        document.body.classList.toggle("nav-floating", shouldFloat);
       }
       if (backToTop) {
         if (scrollY > 350) {
@@ -371,15 +398,120 @@
       tabBox.addEventListener("click", function () {
         tabBox.classList.add("active");
         tabWinch.classList.remove("active");
-        modeBoxView.classList.remove("hidden");
         modeWinchView.classList.add("hidden");
+        modeBoxView.classList.remove("hidden", "sc-panel-enter");
+        void modeBoxView.offsetWidth;
+        modeBoxView.classList.add("sc-panel-enter");
       });
 
       tabWinch.addEventListener("click", function () {
         tabWinch.classList.add("active");
         tabBox.classList.remove("active");
-        modeWinchView.classList.remove("hidden");
         modeBoxView.classList.add("hidden");
+        modeWinchView.classList.remove("hidden", "sc-panel-enter");
+        void modeWinchView.offsetWidth;
+        modeWinchView.classList.add("sc-panel-enter");
+      });
+    }
+
+    // ── 7B. Desktop Hover Pointer Spotlight (.sc-spotlight-card) ──
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      document.querySelectorAll(".sc-spotlight-card, .metric-card, .sector-card, .pillar-card, .b2b-program-card").forEach(function (card) {
+        card.classList.add("sc-spotlight-card");
+        card.addEventListener("mousemove", function (ev) {
+          var rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", (ev.clientX - rect.left) + "px");
+          card.style.setProperty("--my", (ev.clientY - rect.top) + "px");
+        }, { passive: true });
+      });
+    }
+
+    // ── 7C. Universal Event Gallery Lightbox (.js-gallery-item) ──
+    var galleryItems = Array.prototype.slice.call(document.querySelectorAll(".js-gallery-item"));
+    if (galleryItems.length > 0) {
+      var lbModal = document.getElementById("galleryLightboxModal");
+      if (!lbModal) {
+        lbModal = document.createElement("div");
+        lbModal.id = "galleryLightboxModal";
+        lbModal.setAttribute("role", "dialog");
+        lbModal.setAttribute("aria-modal", "true");
+        lbModal.setAttribute("aria-label", "Field Deployment Photo Viewer");
+        lbModal.innerHTML = [
+          '<div class="lightbox-shell">',
+          '  <button type="button" id="lb-close-btn" aria-label="Close photo viewer" style="position:absolute;top:0.9rem;right:0.9rem;z-index:10;width:38px;height:38px;border-radius:9999px;background:rgba(6,11,22,0.82);border:1px solid rgba(255,255,255,0.22);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;">',
+          '    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>',
+          '  </button>',
+          '  <div class="lightbox-media-wrap">',
+          '    <button type="button" id="lb-prev-btn" class="lightbox-nav-btn lightbox-prev" aria-label="Previous photo">',
+          '      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>',
+          '    </button>',
+          '    <img id="lb-img" src="" alt="" />',
+          '    <button type="button" id="lb-next-btn" class="lightbox-nav-btn lightbox-next" aria-label="Next photo">',
+          '      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>',
+          '    </button>',
+          '  </div>',
+          '  <div style="padding:1.15rem 1.4rem;border-top:1px solid rgba(255,255,255,0.08);background:#0A1121;color:#fff;">',
+          '    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.45rem;">',
+          '      <span id="lb-tag" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.68rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#38BDF8;background:rgba(2,132,199,0.16);border:1px solid rgba(56,189,248,0.35);padding:0.2rem 0.65rem;border-radius:999px;"></span>',
+          '      <span id="lb-counter" style="font-size:0.72rem;font-weight:700;color:#94A3B8;font-family:monospace;"></span>',
+          '    </div>',
+          '    <h4 id="lb-title" style="font-size:1.05rem;font-weight:800;margin:0 0 0.25rem;color:#fff;font-family:Outfit,Inter,sans-serif;"></h4>',
+          '    <p id="lb-caption" style="font-size:0.8125rem;color:#CBD5E1;margin:0 0 0.65rem;line-height:1.55;"></p>',
+          '    <div id="lb-credit" style="font-size:0.72rem;font-weight:700;color:#FB923C;display:flex;align-items:center;gap:0.4rem;"></div>',
+          '  </div>',
+          '</div>'
+        ].join('');
+        document.body.appendChild(lbModal);
+      }
+
+      var lbIndex = 0;
+      var lbImg = document.getElementById("lb-img");
+      var lbTag = document.getElementById("lb-tag");
+      var lbCounter = document.getElementById("lb-counter");
+      var lbTitle = document.getElementById("lb-title");
+      var lbCaption = document.getElementById("lb-caption");
+      var lbCredit = document.getElementById("lb-credit");
+
+      function renderLightbox(idx) {
+        lbIndex = (idx + galleryItems.length) % galleryItems.length;
+        var el = galleryItems[lbIndex];
+        lbImg.src = el.getAttribute("data-src") || "";
+        lbImg.alt = el.getAttribute("data-title") || "SkyCrane Mobility Field Event";
+        lbTag.textContent = el.getAttribute("data-tag") || "Field Deployment";
+        lbTitle.textContent = el.getAttribute("data-title") || "";
+        lbCaption.textContent = el.getAttribute("data-caption") || "";
+        lbCredit.textContent = el.getAttribute("data-credit") || "Aircraft Owner & Field Partner: SkyCrane Mobility Corporation";
+        lbCounter.textContent = (lbIndex + 1) + " / " + galleryItems.length;
+      }
+
+      window.openGalleryLightbox = function (idx) {
+        renderLightbox(idx);
+        lbModal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
+
+      window.closeGalleryLightbox = function () {
+        lbModal.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      galleryItems.forEach(function (item, idx) {
+        item.addEventListener("click", function () {
+          window.openGalleryLightbox(idx);
+        });
+      });
+
+      document.getElementById("lb-close-btn").addEventListener("click", window.closeGalleryLightbox);
+      document.getElementById("lb-prev-btn").addEventListener("click", function () { renderLightbox(lbIndex - 1); });
+      document.getElementById("lb-next-btn").addEventListener("click", function () { renderLightbox(lbIndex + 1); });
+      lbModal.addEventListener("click", function (ev) {
+        if (ev.target === lbModal) window.closeGalleryLightbox();
+      });
+
+      document.addEventListener("keydown", function (ev) {
+        if (!lbModal.classList.contains("open")) return;
+        if (ev.key === "ArrowLeft") renderLightbox(lbIndex - 1);
+        if (ev.key === "ArrowRight") renderLightbox(lbIndex + 1);
       });
     }
 
@@ -803,6 +935,7 @@
       window.closeDevModal();
       window.closeConsultationSuccessModal();
       if (typeof window.closeWhitepaperModal === "function") window.closeWhitepaperModal();
+      if (typeof window.closeGalleryLightbox === "function") window.closeGalleryLightbox();
     }
   });
 
