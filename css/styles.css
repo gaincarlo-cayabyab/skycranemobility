@@ -4885,3 +4885,67 @@ body.nav-floating #navbar {
     height: 44px !important;
   }
 }
+
+/* ════════════════════════════════════════════════════════════
+   SMART MISSION PLANNER & BAR FIXES (v41 - 2026-12-14)
+   ════════════════════════════════════════════════════════════ */
+
+/* Make progress bars visibly crisp on both index.html and contact.html */
+.bar-track,
+.calc-progress-track {
+  height: 7px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.10);
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.bar-fill,
+.calc-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38BDF8 0%, #F97316 100%);
+  transition: width 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.calc-progress-fill.alt {
+  background: linear-gradient(90deg, #0EA5E9 0%, #34D399 100%);
+}
+
+.plan-budget-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.plan-budget-check-label input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #38BDF8;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .mission-presets-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 6px !important;
+  }
+
+  .mission-presets-grid button {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 8px 6px !important;
+    font-size: 11px !important;
+  }
+
+  .mission-presets-grid .mission-preset-span-mobile {
+    grid-column: 1 / -1 !important;
+  }
+}

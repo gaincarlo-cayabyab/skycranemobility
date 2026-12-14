@@ -61,7 +61,7 @@
   </script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=40261214_v25" />
+  <link rel="stylesheet" href="css/styles.css?v=41261214_v26" />
   <!-- Hide Tawk.to branding footer -->
   <style>
     #tawk-tooltip-container,
@@ -917,8 +917,7 @@
           <h2 class="section-heading reveal" id="calc-heading">Calculate Cost Savings &amp; Flight Limits</h2>
           <div class="section-divider reveal"></div>
           <p class="reveal max-w-2xl text-slate-500 text-sm leading-relaxed mt-2">
-            Pick your site terrain and cargo load below &mdash; every cost figure, schedule gain, and flight limit
-            updates live with zero extra clicks.
+            Choose what service you need, your site type (if applicable), how many days, and your estimated budget &mdash; our planner adapts automatically across solar, rescue, construction, and utility flights.
           </p>
         </div>
 
@@ -947,199 +946,246 @@
       <div id="panel-tipc-savings" class="calc-panel visible" role="tabpanel" aria-labelledby="tab-btn-tipc">
         <div id="tipc-calculator-container">
 
-          <!-- Step 1 Quick SkyCrane Marketed Sample Missions -->
+          <!-- Step 1: 5 Everyday Quick Sample Scenarios (Zero Jargon) -->
           <div class="mb-6 pb-5 border-b border-white/10">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">
                 Quick Sample Missions (1 Tap to Load)
               </span>
-              <span class="text-[11px] font-semibold text-slate-400">Solar &bull; Construction &bull; Utilities &bull; Renewables</span>
+              <span class="text-[11px] font-semibold text-slate-400">Solar &bull; Rescue &bull; Building &bull; House &bull; Utilities</span>
             </div>
-            <div class="audit-presets-grid flex flex-wrap gap-2">
-              <button type="button" class="js-tipc-preset tipc-preset-pill active" data-terrain="luzon-highland-cordillera" data-panels="240" data-weight="33" data-unit-label="650W PV Modules" aria-pressed="true">☀️ Mountain Solar (650W PV)</button>
-              <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="urban-metro-manila-ncr" data-panels="300" data-weight="40" data-unit-label="High-Rise Construction Gear" data-road="260000" aria-pressed="false">🏢 High-Rise / Urban Site</button>
-              <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="luzon-jungle-sierra-madre" data-panels="180" data-weight="38" data-unit-label="Pilot Rope &amp; Utility Spares" data-road="540000" aria-pressed="false">⚡ Transmission Line &amp; Utility</button>
-              <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="luzon-agri-ilocos-coast" data-panels="140" data-weight="42" data-unit-label="Wind &amp; Turbine Supplies" data-road="310000" aria-pressed="false">🌬️ Wind &amp; Renewables</button>
-              <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="visayas-highland-panay-negros" data-panels="260" data-weight="40" data-unit-label="Bridge &amp; Civil Materials" data-road="440000" aria-pressed="false">🏗️ Civil Works &amp; Steep Slopes</button>
-              <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="urban-calabarzon-industrial" data-panels="420" data-weight="33" data-unit-label="Commercial Roof PV" data-road="185000" aria-pressed="false">🏭 Ecozone &amp; Factory Roof</button>
-              <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="palawan-mimaropa-island" data-panels="180" data-weight="33" data-unit-label="Island Microgrid Arrays" data-road="360000" aria-pressed="false">🏝️ Off-Grid Island Microgrid</button>
-              <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="mindanao-highland-bukidnon-kitanglad" data-panels="160" data-weight="35" data-unit-label="Upland Utility &amp; Solar" data-road="430000" aria-pressed="false">🗻 Mindanao Upland Site</button>
+            <div class="mission-presets-grid flex flex-wrap gap-2">
+              <button type="button" class="js-mission-preset tipc-preset-pill active"
+                data-service="solar" data-site="mountain" data-situation="no-road" data-weight-tier="solar" data-days="3" data-budget="250000" aria-pressed="true">
+                ☀️ Solar Delivery
+              </button>
+              <button type="button" class="js-mission-preset tipc-preset-pill"
+                data-service="rescue" data-site="island" data-situation="emergency" data-weight-tier="dual-max" data-days="2" data-budget="160000" aria-pressed="false">
+                🚑 Rescue &amp; Relief
+              </button>
+              <button type="button" class="js-mission-preset tipc-preset-pill"
+                data-service="heavy-lift" data-site="building" data-situation="crane-blocked" data-weight-tier="dual-max" data-days="3" data-budget="260000" aria-pressed="false">
+                🏗️ Building / High-Rise
+              </button>
+              <button type="button" class="js-mission-preset tipc-preset-pill"
+                data-service="heavy-lift" data-site="house" data-situation="no-road" data-weight-tier="solar" data-days="1" data-budget="85000" aria-pressed="false">
+                🏠 House / Hill Site
+              </button>
+              <button type="button" class="js-mission-preset tipc-preset-pill mission-preset-span-mobile"
+                data-service="utilities" data-site="hills" data-situation="no-road" data-weight-tier="light" data-days="3" data-budget="260000" aria-pressed="false">
+                ⚡ Power / Utility Stringing
+              </button>
             </div>
           </div>
 
-          <!-- Clean 3-Control Input Row -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-7">
+          <!-- Row 1: Service Needed, Installation / Site Type, Current Situation -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
 
-            <!-- Control 1: Project Sector & Corridor -->
+            <!-- 1. Service Needed -->
             <div>
-              <label class="calc-label" for="tipc-select-terrain">1. Project Sector &amp; Site Corridor</label>
-              <select id="tipc-select-terrain" class="calc-input text-sm cursor-pointer pr-10" style="background-color:#0f172a;color:#ffffff;">
-                <optgroup label="── 🏗️ Mountain Construction &amp; Steep Slopes ──" style="background:#0a101f;color:#38bdf8;font-weight:800;">
-                  <option value="luzon-highland-cordillera" selected style="background-color:#0f172a;color:#ffffff;">🏔️ Cordillera Highland Construction — Luzon (Benguet / Mt. Province / Ifugao)</option>
-                  <option value="luzon-highland-zambales-pinatubo" style="background-color:#0f172a;color:#ffffff;">🌋 Zambales–Pinatubo Volcanic Corridor — Luzon (Clark / Zambales)</option>
-                  <option value="luzon-highland-bicol-volcano" style="background-color:#0f172a;color:#ffffff;">🌋 Bicol Utility &amp; Slope Corridor — Luzon (Albay / Sorsogon)</option>
-                  <option value="visayas-highland-panay-negros" style="background-color:#0f172a;color:#ffffff;">🏔️ Panay &amp; Negros Ridge Construction — Visayas (Antique / Capiz / Negros)</option>
-                  <option value="visayas-highland-leyte-samar" style="background-color:#0f172a;color:#ffffff;">🏔️ Leyte &amp; Samar Highland Interior — Eastern Visayas</option>
-                  <option value="mindanao-highland-bukidnon-kitanglad" style="background-color:#0f172a;color:#ffffff;">🏔️ Bukidnon–Kitanglad Upland Corridor — Mindanao</option>
-                  <option value="mindanao-highland-davao-apo" style="background-color:#0f172a;color:#ffffff;">🌋 Mt. Apo Massif Utility &amp; Tower Corridor — Mindanao (Davao / Cotabato)</option>
-                  <option value="mindanao-highland-hamiguitan-lanao" style="background-color:#0f172a;color:#ffffff;">🏔️ Lanao–Hamiguitan Highland Site — Mindanao</option>
-                </optgroup>
-                <optgroup label="── 🏢 High-Rise Buildings, Ecozones &amp; Congested Urban Sites ──" style="background:#0a101f;color:#fb923c;font-weight:800;">
-                  <option value="urban-metro-manila-ncr" style="background-color:#0f172a;color:#ffffff;">🏢 Metro Manila High-Rise &amp; Rooftop Staging (BGC / Makati / Pasig / MMDA Zone)</option>
-                  <option value="urban-calabarzon-industrial" style="background-color:#0f172a;color:#ffffff;">🏭 CALABARZON Factory &amp; Industrial Rooftops (Laguna / LIMA / Cavite)</option>
-                  <option value="urban-clark-subic-ecozones" style="background-color:#0f172a;color:#ffffff;">🏭 Clark / Subic Freeport — Hangar, Warehouse Roof &amp; Yard Staging</option>
-                  <option value="urban-cebu-davao-cdo" style="background-color:#0f172a;color:#ffffff;">🏢 Metro Cebu / Metro Davao / CDO Commercial High-Rise &amp; Rooftops</option>
-                  <option value="urban-iloilo-bacolod-city" style="background-color:#0f172a;color:#ffffff;">🏢 Iloilo / Bacolod Commercial &amp; Elevated Workfronts (Western Visayas)</option>
-                </optgroup>
-                <optgroup label="── ⚡ Power Line Corridors, Pilot Rope &amp; Protected Forests ──" style="background:#0a101f;color:#34d399;font-weight:800;">
-                  <option value="luzon-jungle-sierra-madre" style="background-color:#0f172a;color:#ffffff;">⚡ Sierra Madre Power &amp; Protected Canopy — Luzon (Cagayan / Aurora / Quezon)</option>
-                  <option value="mindanao-jungle-pantaron-agusan" style="background-color:#0f172a;color:#ffffff;">⚡ Pantaron–Agusan Span &amp; Forest Crossing — Mindanao</option>
-                  <option value="mindanao-jungle-liguasan-cotabato" style="background-color:#0f172a;color:#ffffff;">🌾 Liguasan Marsh Seasonal Flood Crossing — Mindanao</option>
-                </optgroup>
-                <optgroup label="── 🏝️ Wind / Offshore Support &amp; Off-Grid Island Microgrids ──" style="background:#0a101f;color:#38bdf8;font-weight:800;">
-                  <option value="palawan-mimaropa-island" style="background-color:#0f172a;color:#ffffff;">🏝️ Palawan / MIMAROPA Off-Grid Resorts &amp; Microgrids</option>
-                  <option value="visayas-island-leyte-samar-siargao" style="background-color:#0f172a;color:#ffffff;">🏝️ Eastern Visayas, Leyte Gulf &amp; Siargao Island Utility Sites</option>
-                  <option value="cebu-bohol-negros-island" style="background-color:#0f172a;color:#ffffff;">🏝️ Central Visayas Coastal Wind &amp; Island Resorts (Cebu / Bohol / Negros)</option>
-                  <option value="barmm-basulta-island" style="background-color:#0f172a;color:#ffffff;">🏝️ BARMM / Sulu–Tawi-Tawi Remote Archipelago (NPC-SPUG Sites)</option>
-                </optgroup>
-                <optgroup label="── ☀️ Commercial Solar Ground-Mount &amp; Coastal Wind Corridors ──" style="background:#0a101f;color:#facc15;font-weight:800;">
-                  <option value="luzon-agri-ilocos-coast" style="background-color:#0f172a;color:#ffffff;">🌬️ Ilocos &amp; Pangasinan Coastal Wind / Ground Solar Belt (Region I)</option>
-                  <option value="luzon-agri-central-luzon" style="background-color:#0f172a;color:#ffffff;">☀️ Central Luzon Ground-Mount Solar &amp; Canal Crossing (Pampanga / Tarlac)</option>
-                  <option value="luzon-agri-cagayan-valley" style="background-color:#0f172a;color:#ffffff;">☀️ Cagayan Valley River Basin Utility &amp; Solar Belt</option>
-                  <option value="visayas-agri-iloilo-capiz" style="background-color:#0f172a;color:#ffffff;">☀️ Panay Agricultural Plain Solar Staging (Iloilo / Capiz)</option>
-                  <option value="mindanao-agri-davao-cotabato" style="background-color:#0f172a;color:#ffffff;">☀️ Davao–Cotabato Commercial Solar &amp; Plantation Access</option>
-                </optgroup>
+              <label class="calc-label" for="plan-service">1. Service Needed</label>
+              <select id="plan-service" class="calc-input text-sm cursor-pointer pr-10" style="background-color:#0f172a;color:#ffffff;">
+                <option value="solar" selected style="background-color:#0f172a;color:#ffffff;">☀️ Solar &amp; Renewable Energy</option>
+                <option value="rescue" style="background-color:#0f172a;color:#ffffff;">🚑 Rescue &amp; Disaster Response</option>
+                <option value="heavy-lift" style="background-color:#0f172a;color:#ffffff;">🏗️ Heavy Lift &amp; Construction</option>
+                <option value="utilities" style="background-color:#0f172a;color:#ffffff;">⚡ Power &amp; Utilities (Pilot Rope)</option>
+                <option value="other" style="background-color:#0f172a;color:#ffffff;">📦 Other / Custom Aerial Delivery</option>
               </select>
-              <div id="tipc-terrain-description" class="text-[11px] text-sky-400 mt-1.5 font-medium leading-relaxed">🏔️ Luzon: Cordillera Central (1,200m–2,926m ASL) • Benguet, Mt. Province, Ifugao, Kalinga • ₱480k road infill eliminated</div>
-            </div>
-
-            <!-- Control 2: Cargo / Panel Units -->
-            <div>
-              <div class="flex justify-between items-center mb-1 gap-2">
-                <label class="calc-label mb-0" for="tipc-input-panels">2. Cargo Units / Panels</label>
-                <input type="number" inputmode="numeric" id="tipc-input-panels" class="w-20 bg-slate-800 text-center text-white font-bold text-xs py-1.5 rounded border border-slate-700" value="240" min="20" max="1000" />
-              </div>
-              <input type="range" id="tipc-slider-panels" class="calc-slider" min="20" max="1000" step="10" value="240" aria-label="Number of cargo units or PV modules" />
-              <div id="tipc-val-scope-meta" class="text-[11px] text-orange-300 mt-1.5 font-bold">
-                33 kg/unit (650W PV Modules) &bull; 7.9 Tons &bull; 117 Drone Lifts
-              </div>
-            </div>
-
-            <!-- Control 3: Avoided Road / Crane Cost -->
-            <div>
-              <div class="flex justify-between items-center mb-1 gap-2">
-                <label class="calc-label mb-0" for="tipc-input-roads">3. Road / Crane Cost Saved (₱)</label>
-                <input type="number" inputmode="numeric" id="tipc-input-roads" class="w-24 bg-slate-800 text-center text-white font-bold text-xs py-1.5 rounded border border-slate-700" value="480000" step="25000" />
-              </div>
-              <input type="range" id="tipc-slider-roads" class="calc-slider" min="0" max="1200000" step="25000" value="480000" aria-label="Avoided access road or mobile crane rental cost" />
               <div class="text-[11px] text-slate-400 mt-1.5 font-medium">
-                Avoided road grading, crane rental, or street-closure fees.
+                Select what SkyCrane will transport or deploy.
+              </div>
+            </div>
+
+            <!-- 2. Type of Installation / Site (If Applicable) -->
+            <div>
+              <label class="calc-label" for="plan-site-type">
+                2. Installation / Site Type <span class="text-sky-400 font-semibold normal-case">(if applicable)</span>
+              </label>
+              <select id="plan-site-type" class="calc-input text-sm cursor-pointer pr-10" style="background-color:#0f172a;color:#ffffff;">
+                <option value="general" style="background-color:#0f172a;color:#ffffff;">Not Sure / General Site</option>
+                <option value="mountain" selected style="background-color:#0f172a;color:#ffffff;">🏔️ Mountain / Highland Ridge</option>
+                <option value="hills" style="background-color:#0f172a;color:#ffffff;">⛰️ Hills / Steep Slope / Forest</option>
+                <option value="building" style="background-color:#0f172a;color:#ffffff;">🏢 Building / High-Rise Rooftop</option>
+                <option value="house" style="background-color:#0f172a;color:#ffffff;">🏠 House / Residential Property</option>
+                <option value="island" style="background-color:#0f172a;color:#ffffff;">🏝️ Island / Across River or Water</option>
+                <option value="flat" style="background-color:#0f172a;color:#ffffff;">🌾 Flatland / Muddy / Flooded Field</option>
+                <option value="other-site" style="background-color:#0f172a;color:#ffffff;">📍 Other Specialized Site</option>
+              </select>
+              <div class="text-[11px] text-slate-400 mt-1.5 font-medium">
+                Helps select winch drop vs. landing zone setup.
+              </div>
+            </div>
+
+            <!-- 3. Current Situation (If Applicable) -->
+            <div>
+              <label class="calc-label" for="plan-situation">
+                3. Current Situation <span class="text-sky-400 font-semibold normal-case">(if applicable)</span>
+              </label>
+              <select id="plan-situation" class="calc-input text-sm cursor-pointer pr-10" style="background-color:#0f172a;color:#ffffff;">
+                <option value="general" style="background-color:#0f172a;color:#ffffff;">Exploring / Standard Comparison</option>
+                <option value="no-road" selected style="background-color:#0f172a;color:#ffffff;">🚧 No Road / Blocked Access</option>
+                <option value="emergency" style="background-color:#0f172a;color:#ffffff;">🚨 Emergency / Landslide / Disaster Cutoff</option>
+                <option value="crane-blocked" style="background-color:#0f172a;color:#ffffff;">🏗️ Crane Can't Reach / Tight Urban Street</option>
+                <option value="tight-deadline" style="background-color:#0f172a;color:#ffffff;">⏱️ Tight Deadline / Need Fast Completion</option>
+                <option value="budget-compare" style="background-color:#0f172a;color:#ffffff;">💰 Strict Budget / Compare Alternatives</option>
+              </select>
+              <div class="text-[11px] text-slate-400 mt-1.5 font-medium">
+                Optional — tailors urgency &amp; avoided ground hurdles.
               </div>
             </div>
 
           </div>
 
-          <!-- Instant Live Savings Summary Banner -->
+          <!-- Row 2: How Many Days, Estimated Budget, Payload Weight Tier -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7 pb-2">
+
+            <!-- 4. How Many Days -->
+            <div>
+              <div class="flex justify-between items-center mb-1 gap-2">
+                <label class="calc-label mb-0" for="plan-days-input">4. How Many Days?</label>
+                <input type="number" inputmode="numeric" id="plan-days-input" class="w-20 bg-slate-800 text-center text-white font-bold text-xs py-1.5 rounded border border-slate-700" value="3" min="1" max="30" />
+              </div>
+              <input type="range" id="plan-days-slider" class="calc-slider" min="1" max="30" step="1" value="3" aria-label="Planned operation duration in days" />
+              <div id="plan-days-meta" class="text-[11px] text-orange-300 mt-1.5 font-bold">
+                3 Days &bull; ~78 Est. Lifts (~5.3 Tons Capacity)
+              </div>
+            </div>
+
+            <!-- 5. Estimated Budget (Optional) -->
+            <div>
+              <div class="flex justify-between items-center mb-1 gap-2">
+                <label class="calc-label mb-0" for="plan-budget-input">5. Est. Budget (₱)</label>
+                <input type="number" inputmode="numeric" id="plan-budget-input" class="w-28 bg-slate-800 text-center text-white font-bold text-xs py-1.5 rounded border border-slate-700" value="250000" min="0" max="1500000" step="10000" />
+              </div>
+              <input type="range" id="plan-budget-slider" class="calc-slider" min="0" max="1500000" step="10000" value="250000" aria-label="Estimated budget in Philippine Pesos" />
+              <label class="plan-budget-check-label mt-1.5">
+                <input type="checkbox" id="plan-budget-skip" />
+                <span>Not sure yet — show indicative estimate</span>
+              </label>
+            </div>
+
+            <!-- 6. Typical Lift Weight (If Known) -->
+            <div>
+              <label class="calc-label" for="plan-weight-tier">
+                6. Load per Lift <span class="text-sky-400 font-semibold normal-case">(if known)</span>
+              </label>
+              <select id="plan-weight-tier" class="calc-input text-sm cursor-pointer pr-10" style="background-color:#0f172a;color:#ffffff;">
+                <option value="light" style="background-color:#0f172a;color:#ffffff;">Light (≤ 40 kg / lift)</option>
+                <option value="solar" selected style="background-color:#0f172a;color:#ffffff;">Standard (~68 kg · e.g. 2× 650W PV)</option>
+                <option value="dual-max" style="background-color:#0f172a;color:#ffffff;">Heavy Dual-Batt (70–85 kg / lift)</option>
+                <option value="single-max" style="background-color:#0f172a;color:#ffffff;">Single-Batt Cap (86–100 kg Short-Hop)</option>
+                <option value="heavy-multi" style="background-color:#0f172a;color:#ffffff;">Over 100 kg (Split / Future FlyCart 200)</option>
+              </select>
+              <div id="plan-out-aircraft" class="text-[11px] text-sky-400 mt-1.5 font-semibold">
+                FlyCart 100 &bull; Dual-Battery Nominal (85 kg Cap)
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Instant Smart Plan Summary Banner -->
           <div class="tipc-savings-card">
             <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div>
-                <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1">Estimated Net Project
-                  Savings (TIPC Model)</div>
-                <div id="tipc-val-net-savings" class="tipc-savings-value">Save ₱422,720</div>
-                <p id="tipc-val-savings-pct" class="text-xs text-emerald-300 font-semibold mt-1">42.6% Net TIPC Cost
-                  Reduction</p>
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Estimated SkyCrane Mission Band</span>
+                  <span id="plan-out-budget-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
+                    style="background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#34D399;">
+                    On Target With Scope ✓
+                  </span>
+                </div>
+                <div id="plan-out-headline" class="tipc-savings-value">₱230,000 – ₱281,000</div>
+                <p id="plan-out-budget-note" class="text-xs text-slate-200 font-medium mt-1.5 leading-relaxed">
+                  Your ₱250,000 budget aligns directly with the indicative SkyCrane charter range (₱230,000–₱281,000).
+                </p>
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full md:w-auto text-xs">
-                <div class="bg-slate-900/80 p-3 rounded-xl border border-emerald-500/25">
-                  <div class="text-slate-400 text-[10px] uppercase font-bold">Time Saved</div>
-                  <div id="tipc-val-days-saved" class="text-emerald-400 font-extrabold mt-0.5">11 Days Saved (69%
-                    Faster)</div>
-                </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full md:w-auto text-xs shrink-0">
                 <div class="bg-slate-900/80 p-3 rounded-xl border border-sky-500/25">
-                  <div class="text-slate-400 text-[10px] uppercase font-bold">Aerial Sorties</div>
-                  <div id="tipc-val-flights" class="text-sky-400 font-extrabold mt-0.5">117 Aerial Lifts (7.9 Tons)
-                  </div>
+                  <div class="text-slate-400 text-[10px] uppercase font-bold">Capacity / Scope</div>
+                  <div id="plan-out-lifts" class="text-sky-400 font-extrabold mt-0.5">~78 Lifts (~5.3 Tons)</div>
                 </div>
                 <div class="bg-slate-900/80 p-3 rounded-xl border border-emerald-500/25">
-                  <div class="text-slate-400 text-[10px] uppercase font-bold">Road Work</div>
-                  <div class="text-emerald-400 font-extrabold mt-0.5">₱0 Needed</div>
+                  <div class="text-slate-400 text-[10px] uppercase font-bold">Time Advantage</div>
+                  <div id="plan-out-time" class="text-emerald-400 font-extrabold mt-0.5">8 Days Faster (73% Quicker)</div>
+                </div>
+                <div class="bg-slate-900/80 p-3 rounded-xl border border-orange-500/25">
+                  <div class="text-slate-400 text-[10px] uppercase font-bold">Recommended Setup</div>
+                  <div id="plan-out-rigging" class="text-orange-300 font-extrabold mt-0.5">20 m Precision Winch + Dual Batt</div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Clean Side-by-Side Ground vs. Drone Cost Comparison (No Cluttered Spreadsheet Scroll) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <!-- Clean Side-by-Side Traditional Alternative vs. SkyCrane Comparison -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
 
             <!-- Conventional Ground Card -->
-            <div
-              class="p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-slate-700/80 flex flex-col justify-between">
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-slate-700/80 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-red-300">Conventional Trucks &amp;
-                    Crew</span>
-                  <span id="tipc-conv-total" class="text-base sm:text-lg font-black text-white">₱992,000</span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-red-300">Conventional Crew / Ground Est.</span>
+                  <span id="plan-out-conv-total" class="text-base sm:text-lg font-black text-white">₱787,570</span>
                 </div>
                 <div class="space-y-2 text-xs text-slate-300 mb-4">
                   <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span>Ground Freight &amp; Labor</span>
-                    <span id="tipc-conv-direct" class="font-semibold text-white">₱192,000</span>
+                    <span>Trucks, Haulers &amp; Site Days</span>
+                    <span id="plan-out-conv-crew" class="font-semibold text-white">₱371,070</span>
                   </div>
                   <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span>Daily Site Overhead</span>
-                    <span id="tipc-conv-prelims" class="font-semibold text-white">₱320,000 (16d)</span>
+                    <span>Avoided Road, Crane or Delay Cost</span>
+                    <span id="plan-out-conv-infra" class="font-semibold text-red-300">₱416,500</span>
                   </div>
                   <div class="flex justify-between">
-                    <span>Access Road / Crane Permits</span>
-                    <span id="tipc-conv-roads" class="font-semibold text-red-300">₱480,000</span>
+                    <span>Estimated Ground Timeline</span>
+                    <span id="plan-out-conv-days" class="font-semibold text-slate-300">~11 Days (Ground/Manual)</span>
                   </div>
                 </div>
               </div>
               <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-                <div id="tipc-bar-conv" class="h-full bg-slate-400 rounded-full transition-all duration-500"
-                  style="width:100%;"></div>
+                <div id="tipc-bar-conv" class="h-full bg-slate-400 rounded-full transition-all duration-500" style="width:100%;"></div>
               </div>
             </div>
 
             <!-- SkyCrane Aerial Card -->
-            <div
-              class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-sky-500/40 flex flex-col justify-between shadow-lg">
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-sky-500/40 flex flex-col justify-between shadow-lg">
               <div>
                 <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">SkyCrane Aerial
-                    Delivery</span>
-                  <span id="tipc-sky-total" class="text-base sm:text-lg font-black text-emerald-400">₱569,280</span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">SkyCrane Aerial Dispatch</span>
+                  <span id="plan-out-sky-range" class="text-base sm:text-lg font-black text-emerald-400">₱255,000 Est.</span>
                 </div>
                 <div class="space-y-2 text-xs text-slate-300 mb-4">
                   <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span>Heavy-Lift Drone Sorties</span>
-                    <span id="tipc-sky-direct" class="font-semibold text-orange-300">₱469,280</span>
+                    <span>Operational Window</span>
+                    <span id="plan-out-sky-days" class="font-semibold text-sky-300">3 Days Aerial Dispatch</span>
                   </div>
                   <div class="flex justify-between border-b border-white/5 pb-1.5">
-                    <span>Daily Site Overhead</span>
-                    <span id="tipc-sky-prelims" class="font-semibold text-emerald-300">₱100,000 (5d)</span>
+                    <span>Access Road / Street Blocking</span>
+                    <span class="font-bold text-emerald-400">₱0 (Eliminated)</span>
                   </div>
                   <div class="flex justify-between">
-                    <span>Access Road Construction</span>
-                    <span id="tipc-sky-roads" class="font-bold text-emerald-400">₱0 (Eliminated)</span>
+                    <span>Operational Strategy</span>
+                    <span class="font-semibold text-emerald-300">Direct Point-to-Point</span>
                   </div>
                 </div>
               </div>
               <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
-                <div id="tipc-bar-sky"
-                  class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 rounded-full transition-all duration-500"
-                  style="width:57.4%;"></div>
+                <div id="tipc-bar-sky" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 rounded-full transition-all duration-500" style="width:33%;"></div>
               </div>
             </div>
 
           </div>
 
-          <!-- Clean Single Action Row -->
-          <div
-            class="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            <a href="contact.html?subject=Cost+%26+Flight+Feasibility+Quote" id="btn-tipc-consult-cta"
+          <!-- Smart Engineering Recommendation Strip -->
+          <div class="p-3.5 rounded-xl bg-slate-900/70 border border-white/10 text-xs text-slate-300 leading-relaxed mb-6">
+            <span class="text-sky-400 font-extrabold uppercase tracking-wider mr-1.5">Flight Desk Insight:</span>
+            <span id="plan-out-advice">Eliminates panel micro-cracking from rough hand-carrying and avoids temporary mountain access road grading. Bypasses switchbacks, steep grades, and expensive temporary bulldozer/road clearing. Avoids costly temporary trail/road work or long manual carry bottlenecks.</span>
+          </div>
+
+          <!-- Clean Action Row -->
+          <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <a href="contact.html?subject=Solar+%26+Renewables+Flight+Quote" id="btn-tipc-consult-cta"
               class="btn btn-orange rounded-xl font-extrabold justify-center flex-1">
-              Get Official Quote With These Numbers ↗
+              Send This Plan to Flight Desk ↗
             </a>
             <div class="flex gap-2.5 flex-wrap sm:flex-nowrap">
               <button type="button" onclick="openWhitepaperModal()"
@@ -1172,9 +1218,8 @@
               </svg>
             </div>
             <div>
-              <div style="font-weight:800;color:#fff;font-size:1.05rem;">DJI FlyCart 100 Weight &amp; Altitude Check
-              </div>
-              <div style="font-size:0.72rem;color:#94A3B8;">Adjust any slider for instant Go / No-Go verification</div>
+              <div style="font-weight:800;color:#fff;font-size:1.05rem;">DJI FlyCart 100 Weight &amp; Altitude Check</div>
+              <div id="calc-mode-badge" style="font-size:0.72rem;color:#38BDF8;font-weight:700;">DJI FLYCART 100 &middot; DUAL-BATTERY MODE (&le;85 KG)</div>
             </div>
           </div>
           <!-- 4 Quick Scenarios Matching Company Profile Capabilities -->
@@ -2049,10 +2094,10 @@
 ═══════════════════════════════════════════════════════════ -->
 
   <!-- Shared Main Script -->
-  <script src="js/main.js?v=40261214_v25"></script>
+  <script src="js/main.js?v=41261214_v26"></script>
 
   <!-- Payload Calculator -->
-  <script src="js/payload-calculator.js?v=40261214_v16"></script>
+  <script src="js/payload-calculator.js?v=41261214_v17"></script>
   <!-- Calculator Tab Switcher -->
   <script>
 

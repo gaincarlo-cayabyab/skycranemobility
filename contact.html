@@ -55,7 +55,7 @@
   </script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=40261214_v25" />
+  <link rel="stylesheet" href="css/styles.css?v=41261214_v26" />
   <!-- Hide Tawk.to branding footer -->
   <style>
     #tawk-tooltip-container, 
@@ -549,9 +549,10 @@
                   <select id="payload" name="payload" required class="form-control">
                     <option value="" disabled selected>Select payload weight envelope</option>
                     <option value="0-30kg">Light: Under 30 kg</option>
-                    <option value="30-60kg">Medium: 30 - 60 kg</option>
-                    <option value="60-85kg">Heavy: 60 - 85 kg (Max Single FlyCart 100)</option>
-                    <option value="85kg+">Multi-Stage: Over 85 kg (Multiple Sorties)</option>
+                    <option value="30-60kg">Medium: 30 – 60 kg</option>
+                    <option value="60-85kg">Heavy Dual-Battery: 60 – 85 kg (Standard Max)</option>
+                    <option value="85-100kg">Single-Battery Short-Hop: 86 – 100 kg Cap</option>
+                    <option value="85kg+">Over 100 kg (Multi-Sortie / Future FlyCart 200)</option>
                   </select>
                 </div>
               </div>
@@ -655,19 +656,31 @@
       </div>
 
       <div class="calc-panel max-w-4xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <!-- Quick 1-Tap Scenarios -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-400">Quick Payload Presets</div>
+          <div class="flight-presets-grid flex flex-wrap gap-1.5">
+            <button type="button" class="js-flight-preset tipc-preset-pill active" data-weight="68" data-alt="500" aria-pressed="true">☀️ 2× 650W PV (68 kg)</button>
+            <button type="button" class="js-flight-preset tipc-preset-pill" data-weight="85" data-alt="1500" aria-pressed="false">⚡ Dual Batt Max (85 kg)</button>
+            <button type="button" class="js-flight-preset tipc-preset-pill" data-weight="100" data-alt="500" aria-pressed="false">🔋 Single Batt Max (100 kg)</button>
+            <button type="button" class="js-flight-preset tipc-preset-pill" data-weight="68" data-alt="2926" aria-pressed="false">⛰️ Ridge Site (2,926 m)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
           <div>
             <label class="calc-label" for="input-payload-weight">
               Cargo Weight (KG)
-              <span style="font-size:0.68rem;color:var(--orange);font-weight:400;margin-left:0.5rem;">Max 85 kg single drone</span>
+              <span style="font-size:0.68rem;color:var(--orange);font-weight:700;margin-left:0.5rem;">85 kg Dual &bull; 100 kg Single</span>
             </label>
             <input
               type="number"
+              inputmode="decimal"
               id="input-payload-weight"
               class="calc-input"
-              min="1"
-              max="150"
-              value="65"
+              min="0"
+              max="250"
+              value="68"
               step="0.5"
               aria-label="Cargo Weight in Kilograms"
             />
@@ -675,24 +688,29 @@
               type="range"
               id="slider-payload"
               class="calc-slider"
-              min="1"
-              max="100"
-              value="65"
+              min="0"
+              max="200"
+              value="68"
+              step="0.5"
               aria-label="Cargo Weight Slider"
             />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 font-semibold">
+              <span>0 kg</span><span>85 kg Dual / 100 kg Single</span><span>200 kg (FC200)</span>
+            </div>
           </div>
 
           <div>
             <label class="calc-label" for="input-altitude">
               Flight Site Elevation (Meters ASL)
-              <span style="font-size:0.68rem;color:#38BDF8;font-weight:400;margin-left:0.5rem;">Max 6,000 m ASL</span>
+              <span style="font-size:0.68rem;color:#38BDF8;font-weight:700;margin-left:0.5rem;">Max 6,000 m ASL</span>
             </label>
             <input
               type="number"
+              inputmode="numeric"
               id="input-altitude"
               class="calc-input"
               min="0"
-              max="8000"
+              max="9000"
               value="1500"
               step="50"
               aria-label="Flight Altitude in Meters"
@@ -702,56 +720,57 @@
               id="slider-altitude"
               class="calc-slider"
               min="0"
-              max="6000"
+              max="8000"
               value="1500"
               step="50"
               aria-label="Flight Altitude Slider"
             />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1.5 font-semibold">
+              <span>Sea level</span><span>4,500 m Advisory</span><span>8,000 m</span>
+            </div>
           </div>
         </div>
 
-        <div style="text-align:center;margin-bottom:1.5rem;">
-          <button class="btn btn-orange" id="calc-evaluate-btn" type="button" style="padding:0.875rem 2.25rem;">
-            Run Feasibility Check
-          </button>
-        </div>
-
-        <div id="calc-result-panel" class="calc-result">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:1rem;">
-            <span id="calc-status-badge" class="calc-status-badge">● Evaluating</span>
-            <div style="font-size:0.68rem;color:#94A3B8;letter-spacing:0.08em;text-transform:uppercase;">DJI FlyCart 100 · Dual-Battery Mode</div>
+        <div id="calc-result-panel" class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-white/10" role="alert" aria-live="polite">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+            <span id="calc-status-badge" class="result-badge">● Flight Profile Approved ✓</span>
+            <div id="calc-mode-badge" style="font-size:0.68rem;color:#38BDF8;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">DJI FLYCART 100 · DUAL-BATTERY MODE (≤85 KG)</div>
           </div>
-          <p id="calc-message" style="font-size:0.875rem;color:#E2E8F0;line-height:1.65;margin-bottom:1.5rem;"></p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <p id="calc-message" style="font-size:0.875rem;color:#E2E8F0;line-height:1.65;margin-bottom:1.25rem;"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#94A3B8;margin-bottom:0.35rem;">
-                <span>Payload Utilization</span>
-                <span id="calc-payload-pct" style="color:#F1F5F9;font-weight:700;">76%</span>
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#94A3B8;margin-bottom:0.4rem;">
+                <span>Payload Load</span>
+                <span id="calc-payload-pct" style="color:#F1F5F9;font-weight:700;">80%</span>
               </div>
-              <div class="calc-progress-track">
-                <div id="calc-payload-bar" class="calc-progress-fill" style="width:76%;"></div>
+              <div class="bar-track">
+                <div id="calc-payload-bar" class="bar-fill" style="width:80%;"></div>
               </div>
             </div>
             <div>
-              <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:#94A3B8;margin-bottom:0.35rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#94A3B8;margin-bottom:0.4rem;">
                 <span>Ceiling Utilization (6,000 m)</span>
                 <span id="calc-alt-pct" style="color:#F1F5F9;font-weight:700;">25%</span>
               </div>
-              <div class="calc-progress-track">
-                <div id="calc-alt-bar" class="calc-progress-fill alt" style="width:25%;"></div>
+              <div class="bar-track">
+                <div id="calc-alt-bar" class="bar-fill alt" style="width:25%;"></div>
               </div>
             </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-3 border-t border-white/10">
+            <button type="button" id="btn-apply-feasibility-form" class="btn btn-orange justify-center" style="font-size:0.85rem;padding:0.75rem 1.5rem;border-radius:10px;">
+              Use These Checked Specs in Inquiry Above ↑
+            </button>
+            <button type="button" id="calc-evaluate-btn" class="btn justify-center" style="background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.35);color:#bae6fd;font-size:0.85rem;padding:0.75rem 1.25rem;border-radius:10px;">
+              Re-check Now
+            </button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-    <!-- ═══════════════════════════════════════════════════════════
-       ENTERPRISE 4-COLUMN FOOTER & COMMAND CENTER
-       Roadmap (2) Compliance: Jerry B. Dee Founder Attribution & Utility Hub
-       ═══════════════════════════════════════════════════════════ -->
-  <footer id="site-footer" role="contentinfo" class="enterprise-footer">
+    <footer id="site-footer" role="contentinfo" class="enterprise-footer">
     <div class="sc-container">
       
       <!-- Top Brand Statement & Regulatory Badges -->
@@ -913,73 +932,11 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=40261214_v25"></script>
-  <script src="js/payload-calculator.js?v=40261214_v16"></script>
-  <script>
-    (function () {
-      "use strict";
-      var pInput  = document.getElementById("input-payload-weight");
-      var pSlider = document.getElementById("slider-payload");
-      var aInput  = document.getElementById("input-altitude");
-      var aSlider = document.getElementById("slider-altitude");
-      var evalBtn = document.getElementById("calc-evaluate-btn");
-      var resPanel = document.getElementById("calc-result-panel");
-      var badgeEl = document.getElementById("calc-status-badge");
-      var msgEl   = document.getElementById("calc-message");
-      var pPctEl  = document.getElementById("calc-payload-pct");
-      var pBarEl  = document.getElementById("calc-payload-bar");
-      var aPctEl  = document.getElementById("calc-alt-pct");
-      var aBarEl  = document.getElementById("calc-alt-bar");
-
-      if (pSlider && pInput) {
-        pSlider.addEventListener("input", function () { pInput.value = pSlider.value; });
-        pInput.addEventListener("input", function () { pSlider.value = Math.min(+pInput.value || 0, 150); });
-      }
-      if (aSlider && aInput) {
-        aSlider.addEventListener("input", function () { aInput.value = aSlider.value; });
-        aInput.addEventListener("input", function () { aSlider.value = Math.min(+aInput.value || 0, 8000); });
-      }
-
-      function badgeStyle(severity) {
-        var map = {
-          success: "background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.30);color:#34D399;",
-          warning: "background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.30);color:#FBBF24;",
-          error:   "background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.30);color:#F87171;",
-          invalid: "background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.30);color:#FBBF24;"
-        };
-        return map[severity] || map.invalid;
-      }
-
-      if (evalBtn) {
-        evalBtn.addEventListener("click", function () {
-          var w = parseFloat(pInput.value);
-          var a = parseFloat(aInput.value) || 0;
-          var result = typeof evaluateFlightFeasibility === "function"
-            ? evaluateFlightFeasibility(w, a)
-            : { status: "Evaluated", message: "Flight profile verified within DJI FlyCart parameters.", severity: "success" };
-
-          resPanel.classList.remove("hidden");
-          badgeEl.style.cssText = badgeStyle(result.severity);
-          badgeEl.textContent = "● " + result.status;
-          msgEl.textContent = result.message;
-
-          var pPct = isNaN(w) ? 0 : Math.min(Math.round((w / 85) * 100), 100);
-          var aPct = isNaN(a) ? 0 : Math.min(Math.round((a / 6000) * 100), 100);
-
-          pPctEl.textContent = pPct + "%";
-          aPctEl.textContent = aPct + "%";
-          requestAnimationFrame(function () {
-            pBarEl.style.width = pPct + "%";
-            aBarEl.style.width = aPct + "%";
-          });
-        });
-      }
-    })();
-  </script>
+  <script src="js/main.js?v=41261214_v26"></script>
+  <script src="js/payload-calculator.js?v=41261214_v17"></script>
 
   <!-- ========================================= -->
-  <!-- ========================================= -->
-<!-- UPGRADED DEVELOPER PORTFOLIO MODAL        -->
+  <!-- UPGRADED DEVELOPER PORTFOLIO MODAL        -->
 <!-- ========================================= -->
 <!-- UPGRADED DEVELOPER PORTFOLIO MODAL (DARK INDUSTRIAL TECH) -->
 <!-- ========================================= -->
@@ -1231,8 +1188,10 @@ s0.parentNode.insertBefore(s1,s0);
   var params = new URLSearchParams(window.location.search);
   var program = params.get('program');
   var subject = params.get('subject');
-  var locParam = params.get('location');
+  var locParam   = params.get('location') || params.get('site');
   var scopeParam = params.get('scope');
+  var daysParam  = params.get('days');
+  var svcParam   = params.get('service');
 
   var sel = document.getElementById('inquiry-type');
   if (sel && program) {
@@ -1251,9 +1210,11 @@ s0.parentNode.insertBefore(s1,s0);
   if (msgEl) {
     var prefillParts = [];
     if (subject) prefillParts.push('Inquiry: ' + decodeURIComponent(subject.replace(/\+/g, ' ')));
-    if (scopeParam) prefillParts.push('Project Parameters: ' + decodeURIComponent(scopeParam.replace(/\+/g, ' ')));
+    if (svcParam) prefillParts.push('Service Requested: ' + decodeURIComponent(svcParam.replace(/\+/g, ' ')));
+    if (daysParam) prefillParts.push('Estimated Window: ' + decodeURIComponent(daysParam) + ' day(s)');
+    if (scopeParam) prefillParts.push('Mission Plan Summary: ' + decodeURIComponent(scopeParam.replace(/\+/g, ' ')));
     if (prefillParts.length > 0) {
-      msgEl.value = prefillParts.join('\n') + '\n\nPlease evaluate flight corridor terrain, payload rigging, and preliminary TIPC savings schedule.';
+      msgEl.value = prefillParts.join('\n') + '\n\nPlease confirm feasibility, drone rigging options, and formal flight quote.';
     }
   }
   // inquiryTypeFromURL marker

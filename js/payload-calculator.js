@@ -1,23 +1,22 @@
 /**
  * SkyCrane Mobility — js/payload-calculator.js
- * Dual Mission Engineering & Economic Calculator Engine:
- * 1. Flight Feasibility Analyzer (Payload Weight & Altitude Limits)
- * 2. Total Installed Project Cost (TIPC) Economic Model (EPC Solar & Remote Cargo)
+ * Unified Mission Cost, Feasibility & Dispatch Estimator:
+ * 1. Universal Mission & Budget Planner (Service, Site/Install Type, Situation, Days, Budget, Weight Tier)
+ * 2. Pre-Flight Weight & Altitude Checker (index.html Tab 2 & contact.html Pre-Flight Engine)
+ * 3. Fleet Page Calculator Adapter (fleet-dji-fc100.html)
+ * 4. TIPC Legacy Economic Model Export (backward-compatible)
  *
- * Roadmap Specification Compliance:
- * Section 3 & 4.3 — Total Installed Project Cost (TIPC) Savings Engine
- * Company: SkyCrane Mobility Corporation (OPC)
- * Lead Architect: Gain Carlo Cayabyab
+ * Company: SkyCrane Mobility Corporation
  */
 
 (function (global) {
   "use strict";
 
-  /* ── 1. Flight Feasibility Constants (DJI FlyCart 100 Official Specs) ── */
+  /* ── 1. Official DJI FlyCart 100 & Roadmap Specs ───────────── */
   var LIMITS = {
     MAX_DUAL_BATTERY_PAYLOAD_KG   : 85,    // Standard Dual-Battery Endurance Mode
     MAX_SINGLE_BATTERY_PAYLOAD_KG : 100,   // Maximum Single-Battery Short-Hop Lift
-    FUTURE_FLYCART_200_KG         : 200,   // Upcoming DJI FlyCart 200 Single-Aircraft Tier
+    FUTURE_FLYCART_200_KG         : 200,   // Upcoming DJI FlyCart 200 Single-Aircraft Target
     MAX_ALTITUDE_METERS           : 6000,
     WARNING_PAYLOAD_THRESHOLD_KG  : 70,
     WARNING_ALTITUDE_THRESHOLD_M  : 4500
@@ -34,18 +33,20 @@
 
     if (isNaN(cargoWeightKg) || cargoWeightKg <= 0) {
       return {
-        status    : "Invalid Input",
+        status    : "Invalid Cargo Weight",
+        modeLabel : "Awaiting Payload Input",
         badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
-        message   : "Please enter a valid positive cargo weight in kilograms.",
+        message   : "Enter a cargo lift weight above 0 kg to check DJI FlyCart 100 parameters.",
         severity  : "invalid"
       };
     }
 
     if (flightAltitudeMeters < 0) {
       return {
-        status    : "Invalid Input",
+        status    : "Invalid Elevation",
+        modeLabel : "Check Elevation Input",
         badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
-        message   : "Site elevation cannot be negative. Enter a valid altitude in meters above sea level.",
+        message   : "Site elevation cannot be negative. Enter elevation in meters above sea level (m ASL).",
         severity  : "invalid"
       };
     }
@@ -56,30 +57,35 @@
         : "Requires multi-sortie breakdown under 85 kg/100 kg or coordinated heavy-lift flight engineering.";
       return {
         status    : "Multi-Sortie / Exceeds 100 kg Cap",
+        modeLabel : cargoWeightKg <= LIMITS.FUTURE_FLYCART_200_KG
+          ? "MULTI-SORTIE / FUTURE FLYCART 200 CLASS (200 KG TARGET)"
+          : "CUSTOM MULTI-SORTIE ENGINEERING REQUIRED",
         badgeColor: "bg-red-100 text-red-800 border-red-300",
         message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) exceeds DJI FlyCart 100 max single-battery lift (" + LIMITS.MAX_SINGLE_BATTERY_PAYLOAD_KG + " kg). " + extraNote,
         severity  : "error"
       };
     }
 
-    if (cargoWeightKg > LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG && flightAltitudeMeters <= LIMITS.MAX_ALTITUDE_METERS) {
-      return {
-        status    : "Approved — Single-Battery Lift (100 kg Cap) ⚡",
-        badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
-        message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) at " + flightAltitudeMeters.toFixed(0) + " m ASL is within the FlyCart 100 Single-Battery cap (100 kg). " +
-                    "Recommended for shorter-hop lifts near the staging zone; long-range routes stay capped at 85 kg (Dual Battery).",
-        severity  : "warning"
-      };
-    }
-
     if (flightAltitudeMeters > LIMITS.MAX_ALTITUDE_METERS) {
       return {
         status    : "Altitude Ceiling Exceeded",
+        modeLabel : "EXCEEDS 6,000 M SERVICE CEILING",
         badgeColor: "bg-red-100 text-red-800 border-red-300",
         message   : "Site elevation (" + flightAltitudeMeters.toFixed(0) + " m ASL) exceeds the DJI FlyCart 100 " +
                     "operational ceiling of " + LIMITS.MAX_ALTITUDE_METERS.toLocaleString() + " m. " +
-                    "This mission is outside standard flight parameters. Please contact us for specialist assessment.",
+                    "Please contact flight operations for specialist mountain mission assessment.",
         severity  : "error"
+      };
+    }
+
+    if (cargoWeightKg > LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG) {
+      return {
+        status    : "Approved — Single-Battery Lift (100 kg Cap) ⚡",
+        modeLabel : "DJI FLYCART 100 · SINGLE-BATTERY SHORT-HOP (100 KG CAP)",
+        badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
+        message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) at " + flightAltitudeMeters.toFixed(0) + " m ASL fits within the FlyCart 100 Single-Battery cap (100 kg). " +
+                    "Best for shorter-hop lifts near the staging zone; long-distance corridors stay capped at 85 kg (Dual Battery).",
+        severity  : "warning"
       };
     }
 
@@ -87,10 +93,11 @@
         flightAltitudeMeters > LIMITS.WARNING_ALTITUDE_THRESHOLD_M) {
       return {
         status    : "Advisory — High Load at Altitude",
+        modeLabel : "DJI FLYCART 100 · HIGH-ALTITUDE DUAL-BATTERY (≤85 KG)",
         badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
-        message   : "Cargo weight (" + cargoWeightKg.toFixed(1) + " kg) and site elevation (" +
-                    flightAltitudeMeters.toFixed(0) + " m) are both approaching operational limits. " +
-                    "This configuration is technically within specifications but requires detailed mission planning.",
+        message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) and elevation (" +
+                    flightAltitudeMeters.toFixed(0) + " m ASL) are both near upper operational limits. " +
+                    "Feasible within spec with battery derating margin and pre-flight telemetry check.",
         severity  : "warning"
       };
     }
@@ -98,9 +105,10 @@
     if (cargoWeightKg > LIMITS.WARNING_PAYLOAD_THRESHOLD_KG) {
       return {
         status    : "Advisory — Heavy Payload",
+        modeLabel : "DJI FLYCART 100 · HEAVY DUAL-BATTERY (70–85 KG)",
         badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
-        message   : "Cargo weight (" + cargoWeightKg.toFixed(1) + " kg) is within the operational envelope but " +
-                    "above " + LIMITS.WARNING_PAYLOAD_THRESHOLD_KG + " kg. Flight range and battery life will be reduced.",
+        message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) is within the 85 kg dual-battery envelope " +
+                    "(above " + LIMITS.WARNING_PAYLOAD_THRESHOLD_KG + " kg). Expect tighter battery cycle turnaround on long spans.",
         severity  : "warning"
       };
     }
@@ -108,569 +116,588 @@
     if (flightAltitudeMeters > LIMITS.WARNING_ALTITUDE_THRESHOLD_M) {
       return {
         status    : "Advisory — High Elevation",
+        modeLabel : "DJI FLYCART 100 · HIGH-ELEVATION DUAL-BATTERY",
         badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
         message   : "Site elevation (" + flightAltitudeMeters.toFixed(0) + " m ASL) is within limits but above " +
-                    LIMITS.WARNING_ALTITUDE_THRESHOLD_M.toLocaleString() + " m. " +
-                    "Air density reduction may affect lift performance.",
+                    LIMITS.WARNING_ALTITUDE_THRESHOLD_M.toLocaleString() + " m. Reduced air density is factored into rotor endurance.",
         severity  : "warning"
       };
     }
 
     return {
       status    : "Flight Profile Approved ✓",
+      modeLabel : "DJI FLYCART 100 · DUAL-BATTERY MODE (≤85 KG)",
       badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
-      message   : "Payload weight (" + cargoWeightKg.toFixed(1) + " kg) and operational altitude (" +
-                  flightAltitudeMeters.toFixed(0) + " m ASL) are within approved DJI FlyCart 100 dual-battery " +
-                  "flight parameters. Proceed to schedule your consultation.",
+      message   : "Payload (" + cargoWeightKg.toFixed(1) + " kg) and elevation (" +
+                  flightAltitudeMeters.toFixed(0) + " m ASL) fall comfortably inside approved DJI FlyCart 100 dual-battery parameters.",
       severity  : "success"
     };
   }
 
-  /* ── 3. TIPC (Total Installed Project Cost) Economic Engine ── */
-  /**
-   * Calculates Total Installed Project Cost comparison between conventional
-   * ground transport and SkyCrane aerial logistics based on the economic
-   * roadmap model (Section 3).
-   *
-   * Baseline (132 kWp Solar / 240 modules / 500m elevation / ₱300k road):
-   * Conventional TIPC: ₱150k Direct + ₱200k Prelims (10d) + ₱300k Roads = ₱650,000
-   * SkyCrane TIPC:     ₱419k Direct + ₱100k Prelims (5d)  + ₱0 Roads    = ₱519,000
-   * Net Savings:       ₱131,000 (20.2% Net TIPC Reduction), 5 days saved (50% compression)
-   */
-  var terrainMultipliers = {
-    // ══════════════════════════════════════════════════════════════════════════
-    // 🇵🇭 1. HIGHLAND MOUNTAIN RIDGES (LUZON, VISAYAS, MINDANAO)
-    // ══════════════════════════════════════════════════════════════════════════
-    "luzon-highland-cordillera": {
-      name: "Cordillera Central Mountain Ridge (Benguet / Mt. Province / Baguio 1,200m–2,926m ASL)",
-      label: "🏔️ Cordillera Highland Ridge — Luzon (Benguet / Mt. Province / Ifugao)",
-      convDays: 1.55, convDirect: 1.28, skyDays: 0.95, skyDirect: 1.12,
-      defaultRoad: 480000,
-      challenge: "🏔️ Luzon: Cordillera Central (1,200m–2,926m ASL) • Benguet, Mt. Province, Ifugao, Kalinga • 35–55% grade • Landslide-prone Halsema corridor • ₱480k road infill eliminated"
+  /* ── 3. Smart Universal Mission Planner Engine ────────────── */
+  var SERVICE_PROFILES = {
+    "solar": {
+      label: "Solar & Renewable Energy",
+      shortLabel: "Solar & Renewables",
+      cargoDesc: "PV panels, inverters, mounting rails & off-grid battery banks",
+      defaultLiftKg: 68,
+      baseDailyPhp: 76000,
+      liftsPerDay: 28,
+      defaultDelivery: "650W PV Modules / Microgrid Gear",
+      benefit: "Eliminates panel micro-cracking from rough hand-carrying and avoids temporary mountain access road grading."
     },
-    "luzon-highland-zambales-pinatubo": {
-      name: "Zambales Mountain Range / Mt. Pinatubo Lahar Corridor (Clark–Pampanga–Zambales)",
-      label: "🌋 Zambales–Pinatubo Lahar & Volcanic Corridor — Luzon (Clark / Zambales)",
-      convDays: 1.35, convDirect: 1.20, skyDays: 0.85, skyDirect: 1.05,
-      defaultRoad: 380000,
-      challenge: "🌋 Luzon: Zambales & Pinatubo Lahar Zone • Active seasonal lahar channels sever roads • Mt. Tapulao slope (2,037m ASL) • ₱380k lahar road construction eliminated"
+    "rescue": {
+      label: "Rescue & Disaster Response",
+      shortLabel: "Rescue & Relief",
+      cargoDesc: "Food packs, potable water, medical kits & light rescue gear",
+      defaultLiftKg: 75,
+      baseDailyPhp: 68000,
+      liftsPerDay: 32,
+      defaultDelivery: "Emergency Relief Pallets & Meds",
+      benefit: "Crosses floodwaters, washed-out bridges, and landslides rapidly without risking ground team lives."
     },
-    "luzon-highland-bicol-volcano": {
-      name: "Bicol Volcanic Arc — Mayon Danger Zones, Mt. Isarog & Mt. Bulusan (Albay / Sorsogon)",
-      label: "🌋 Bicol Volcanic Belt — Luzon (Mayon / Mt. Isarog / Mt. Bulusan)",
-      convDays: 1.40, convDirect: 1.22, skyDays: 0.90, skyDirect: 1.08,
-      defaultRoad: 420000,
-      challenge: "🌋 Luzon–Bicol: Mayon Permanent Danger Zone (6km radius) • Volcanic debris & steep pyroclastic slopes sever access routes • ₱420k road works bypassed"
+    "heavy-lift": {
+      label: "Heavy Lift & Construction",
+      shortLabel: "Heavy Lift Construction",
+      cargoDesc: "Cement, rebar, steel brackets, roofing, HVAC & site materials",
+      defaultLiftKg: 80,
+      baseDailyPhp: 82000,
+      liftsPerDay: 26,
+      defaultDelivery: "Construction Materials Direct to Deck",
+      benefit: "Moves bulk materials straight to the exact installation point without mobile crane setup or street closures."
     },
-    "visayas-highland-panay-negros": {
-      name: "Panay Central Mountain Range / Negros Volcanic Belt (Mt. Madja-as / Mt. Kanlaon 2,465m)",
-      label: "🏔️ Panay & Negros Highland Ridge — Visayas (Antique / Capiz / Negros)",
-      convDays: 1.45, convDirect: 1.22, skyDays: 0.92, skyDirect: 1.08,
-      defaultRoad: 440000,
-      challenge: "🏔️ Visayas: Mt. Madja-as (Antique) & Mt. Kanlaon (Negros) • Covers Antique, Capiz, Iloilo uplands & Negros Occidental ridges • Trail-only access • ₱440k road infill bypassed"
+    "utilities": {
+      label: "Power & Utilities (Stringing)",
+      shortLabel: "Power & Utilities",
+      cargoDesc: "Transmission pilot rope, insulators, tower hardware & spares",
+      defaultLiftKg: 55,
+      baseDailyPhp: 80000,
+      liftsPerDay: 24,
+      defaultDelivery: "Pilot Rope & Line Hardware",
+      benefit: "Pulls pilot ropes cleanly over canyons, highways, rivers, and live corridors with 20m precision tether control."
     },
-    "visayas-highland-leyte-samar": {
-      name: "Eastern Samar & Leyte Central Ridgeline — Elevated Interior Terrain (400m–1,100m ASL)",
-      label: "🏔️ Leyte & Samar Highland Interior — Eastern Visayas (400m–1,100m ASL)",
-      convDays: 1.35, convDirect: 1.18, skyDays: 0.88, skyDirect: 1.05,
-      defaultRoad: 350000,
-      challenge: "🏔️ Eastern Visayas: Leyte central ridge & Samar forested highlands • Post-typhoon road washouts, unstable clay embankments • ₱350k road reinforcement eliminated"
-    },
-    "mindanao-highland-bukidnon-kitanglad": {
-      name: "Kitanglad–Kalatungan Mountain Range (Bukidnon / Lanao del Sur 1,400m–2,938m ASL)",
-      label: "🏔️ Bukidnon–Kitanglad Highland Plateau — Mindanao (1,400m–2,938m ASL)",
-      convDays: 1.45, convDirect: 1.22, skyDays: 0.90, skyDirect: 1.05,
-      defaultRoad: 430000,
-      challenge: "🏔️ Mindanao: Mt. Dulang-dulang & Mt. Kitanglad Protected Landscape (2,938m ASL) • DENR Protected Area, zero heavy machinery access • ₱430k mountain track bypassed"
-    },
-    "mindanao-highland-davao-apo": {
-      name: "Mount Apo Massif — Davao del Sur / North Cotabato BTS Tower & Solar Slopes (2,954m ASL)",
-      label: "🌋 Mt. Apo Massif — Mindanao (Davao del Sur / Cotabato — 2,954m PH Highest)",
-      convDays: 1.55, convDirect: 1.30, skyDays: 0.95, skyDirect: 1.12,
-      defaultRoad: 500000,
-      challenge: "🌋 Mindanao: Mt. Apo (2,954m — PH Highest Peak) • Davao del Sur & Cotabato telecom BTS summits • Solfataric volcanic terrain & NIPAS protected slopes • ₱500k road bypass"
-    },
-    "mindanao-highland-hamiguitan-lanao": {
-      name: "Mt. Hamiguitan UNESCO Range / Lanao del Norte–Sur Elevated Terrain (1,100m–1,620m ASL)",
-      label: "🏔️ Lanao–Mt. Hamiguitan Highland — Mindanao (Davao Oriental / Lanao)",
-      convDays: 1.30, convDirect: 1.15, skyDays: 0.85, skyDirect: 1.02,
-      defaultRoad: 370000,
-      challenge: "🏔️ Mindanao: Mt. Hamiguitan UNESCO World Heritage Range (Davao Oriental) & Lanao ridge • Protected pygmy forest canopy prohibits bulldozing • ₱370k road cost bypassed"
-    },
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // 🌴 2. DENSE JUNGLE & PROTECTED FOREST CORRIDORS
-    // ══════════════════════════════════════════════════════════════════════════
-    "luzon-jungle-sierra-madre": {
-      name: "Sierra Madre Mountain Range — Dense Rainforest Corridor (Cagayan / Aurora / Quezon)",
-      label: "🌴 Sierra Madre Rainforest — Luzon (Cagayan / Aurora / Quezon — Zero Road / DENR)",
-      convDays: 1.75, convDirect: 1.38, skyDays: 1.08, skyDirect: 1.18,
-      defaultRoad: 620000,
-      challenge: "🌴 Luzon: Sierra Madre (longest range in PH) • Cagayan to Quezon • 100% DENR NIPAS • Zero bulldozer clearance allowed • Typhoon river flash-floods • ₱620k road cutting bypassed"
-    },
-    "mindanao-jungle-pantaron-agusan": {
-      name: "Pantaron Mountain Range / Agusan Marsh Wildlife Sanctuary — Central Mindanao Forest",
-      label: "🌴 Pantaron–Agusan Marsh Jungle — Mindanao (Undisturbed Canopy / Swamp Basin)",
-      convDays: 1.80, convDirect: 1.40, skyDays: 1.10, skyDirect: 1.20,
-      defaultRoad: 650000,
-      challenge: "🌴 Mindanao: Pantaron Range + Agusan Marsh (PH deepest swamp forest) • Floating peat bogs block trucks • 100% aerial vertical winch delivery • ₱650k civil works eliminated"
-    },
-    "mindanao-jungle-liguasan-cotabato": {
-      name: "Liguasan Marsh / Cotabato River Basin — Maguindanao / Sultan Kudarat Flood Wetland",
-      label: "🌾 Liguasan Marsh Flood Basin — Mindanao (Maguindanao / Cotabato — Seasonal Wetland)",
-      convDays: 1.55, convDirect: 1.28, skyDays: 1.00, skyDirect: 1.10,
-      defaultRoad: 520000,
-      challenge: "🌾 Mindanao: Liguasan Marsh (2nd largest freshwater wetland in PH) • 4–6 months seasonal flooding blocks ground freight • Floating solar array logistics • ₱520k road bypass"
-    },
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // 🌾 3. AGRICULTURAL FLATLANDS & FARMLAND PLAINS
-    // ══════════════════════════════════════════════════════════════════════════
-    "luzon-agri-central-luzon": {
-      name: "Central Luzon Agricultural Plain — Pampanga / Nueva Ecija / Tarlac / Bulacan",
-      label: "🌾 Central Luzon Grain Belt Flatlands (Pampanga / Nueva Ecija / Tarlac / Bulacan)",
-      convDays: 0.75, convDirect: 0.88, skyDays: 0.65, skyDirect: 0.90,
-      defaultRoad: 180000,
-      challenge: "🌾 Luzon: Central Luzon Grain Belt • Unpaved farm-to-market clay tracks • Zero soil compaction on irrigation embankments & rice table arrays • ₱180k track infill saved"
-    },
-    "luzon-agri-cagayan-valley": {
-      name: "Cagayan Valley River Basin Lowland Plains — Cagayan / Isabela / Quirino / Nueva Vizcaya",
-      label: "🌾 Cagayan Valley River Basin Plains (Cagayan / Isabela / Quirino / Nueva Vizcaya)",
-      convDays: 0.78, convDirect: 0.87, skyDays: 0.68, skyDirect: 0.90,
-      defaultRoad: 175000,
-      challenge: "🌾 Luzon: Cagayan Valley (widest river basin in PH) • Isabela & Cagayan agri-solar corridor • Seasonal Cagayan River overflow submerges farm roads • ₱175k road grading saved"
-    },
-    "luzon-agri-ilocos-coast": {
-      name: "Ilocos Coastal Plain & Pangasinan Lowlands — Region I Agri & Wind/Solar Belt",
-      label: "🌾 Ilocos Coastal Plain & Pangasinan Lowlands — Northern Luzon (Region I)",
-      convDays: 0.72, convDirect: 0.88, skyDays: 0.62, skyDirect: 0.90,
-      defaultRoad: 190000,
-      challenge: "🌾 Luzon: Ilocos Region & Pangasinan coastal plains • Narrow farm bridges unable to support heavy mobile crane trucks • Direct field staging • ₱190k road reinforcement saved"
-    },
-    "visayas-agri-iloilo-capiz": {
-      name: "Iloilo & Capiz Lowland Agricultural Plains — Panay Island Agri-Solar Belt",
-      label: "🌾 Iloilo & Capiz Agricultural Plains — Visayas (Panay Island Agri-Solar Belt)",
-      convDays: 0.75, convDirect: 0.87, skyDays: 0.65, skyDirect: 0.90,
-      defaultRoad: 170000,
-      challenge: "🌾 Visayas–Panay: Iloilo & Capiz rice/sugarcane plains • Soft alluvial soil collapses under heavy wheeled trucks • Zero crop damage during harvest season • ₱170k saved"
-    },
-    "mindanao-agri-davao-cotabato": {
-      name: "Davao del Norte & South Cotabato Agricultural Lowlands — Fruit Plantation Corridor",
-      label: "🌾 Davao–Cotabato Agricultural Basin — Mindanao (Banana / Pineapple / Corn Flatlands)",
-      convDays: 0.78, convDirect: 0.88, skyDays: 0.68, skyDirect: 0.90,
-      defaultRoad: 185000,
-      challenge: "🌾 Mindanao: Davao del Norte–South Cotabato agri-basin • Plantation access lane congestion • Pre-harvest solar array installation with zero road blockages • ₱185k saved"
-    },
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // 🏝️ 4. OFF-GRID ISLANDS & INTER-ISLAND CHANNELS
-    // ══════════════════════════════════════════════════════════════════════════
-    "palawan-mimaropa-island": {
-      name: "Palawan & MIMAROPA Off-Grid Island — El Nido / Coron / Romblon / Mindoro Coral Coast",
-      label: "🏝️ Palawan / MIMAROPA Off-Grid Island (El Nido / Coron / Romblon / Mindoro Coast)",
-      convDays: 1.45, convDirect: 1.22, skyDays: 0.90, skyDirect: 1.05,
-      defaultRoad: 360000,
-      challenge: "🏝️ Palawan–MIMAROPA: Coral reef barriers prevent LCT barge landing • Karst lagoons <1m depth • Bypasses shallow barge grounding & banca re-handling • ₱360k saved"
-    },
-    "visayas-island-leyte-samar-siargao": {
-      name: "Eastern Visayas & CARAGA Off-Grid Island Clusters — Leyte Gulf / Samar / Siargao / Dinagat",
-      label: "🏝️ Eastern Visayas & Siargao Island Chain (Leyte Gulf / Samar / Dinagat / CARAGA)",
-      convDays: 1.38, convDirect: 1.18, skyDays: 0.88, skyDirect: 1.05,
-      defaultRoad: 330000,
-      challenge: "🏝️ Eastern Visayas–CARAGA: Leyte Gulf islands, Samar islets & Siargao off-grid microgrids • Remote island barangays without cargo piers • ₱330k marine charter cost eliminated"
-    },
-    "barmm-basulta-island": {
-      name: "BARMM — Sulu Archipelago & Tawi-Tawi Island Chains: Sitangkai / Sibutu / Basilan",
-      label: "🏝️ BARMM / Sulu–Tawi-Tawi Off-Grid Island (BASULTA Archipelago — Southernmost PH)",
-      convDays: 1.65, convDirect: 1.35, skyDays: 1.05, skyDirect: 1.15,
-      defaultRoad: 580000,
-      challenge: "🏝️ BARMM–BASULTA: Tawi-Tawi & Sulu archipelago (Sitangkai/Sibutu) • NPC-SPUG diesel replacement solar microgrids • Extreme inter-island freight distance • ₱580k freight saved"
-    },
-    "cebu-bohol-negros-island": {
-      name: "Central Visayas Off-Grid Island & Highland Resort Access — Cebu Outlying / Bohol / Negros",
-      label: "🏝️ Cebu / Bohol / Negros Oriental Off-Grid Island & Highland Resort (Central Visayas)",
-      convDays: 1.35, convDirect: 1.18, skyDays: 0.85, skyDirect: 1.03,
-      defaultRoad: 320000,
-      challenge: "🏝️ Central Visayas: Cebu outlying islands, Bohol remote upland barangays & Negros Oriental coastal solar • Shallow-draft passenger boat only routes • ₱320k barge costs bypassed"
-    },
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // 🏢 5. URBAN ELEVATED ROOFTOP & INDUSTRIAL SPECIAL ECOZONES
-    // ══════════════════════════════════════════════════════════════════════════
-    "urban-metro-manila-ncr": {
-      name: "Metro Manila NCR — Industrial, Commercial & High-Rise Rooftop Solar (BGC / Makati / Caloocan)",
-      label: "🏢 Metro Manila / NCR Industrial Rooftop (BGC / Makati / Pasig / Caloocan / MMDA Zone)",
-      convDays: 0.65, convDirect: 0.95, skyDays: 0.45, skyDirect: 0.82,
-      defaultRoad: 140000,
-      challenge: "🏢 NCR: Metro Manila 15m–45m rooftop delivery • MMDA-mandated street closure permits (₱80k+) • Eliminates overnight crane lane closures & overhead line hazards • ₱140k saved"
-    },
-    "urban-cebu-davao-cdo": {
-      name: "Metro Cebu (Mandaue/Lapu-Lapu) / Metro Davao / Cagayan de Oro — Commercial Rooftops",
-      label: "🏢 Metro Cebu / Metro Davao / CDO Commercial Rooftop (MEPZ / Davao Industrial / CDO)",
-      convDays: 0.70, convDirect: 0.94, skyDays: 0.50, skyDirect: 0.85,
-      defaultRoad: 150000,
-      challenge: "🏢 Visayas–Mindanao Urban: Cebu MEPZ II, Davao Industrial & CDO Uptown rooftops • City street heavy crane restrictions • Direct rooftop staging via flight sortie • ₱150k saved"
-    },
-    "urban-calabarzon-industrial": {
-      name: "CALABARZON Special Economic Zone Rooftops — Laguna Technopark / First PHIP / LIMA / Cavite",
-      label: "🏢 CALABARZON Industrial Estate Rooftop (Laguna Technopark / First PHIP / LIMA / Cavite)",
-      convDays: 0.68, convDirect: 0.94, skyDays: 0.48, skyDirect: 0.83,
-      defaultRoad: 145000,
-      challenge: "🏢 CALABARZON: Laguna Technopark / LIMA / Cavite Ecozone manufacturing roofs • Multi-tenant park traffic coordination • 15m–40m vertical staging • ₱145k crane costs eliminated"
-    },
-    "urban-clark-subic-ecozones": {
-      name: "Clark Freeport Zone / Subic Bay Freeport — Warehouse Roof, Hangar & Elevated Solar Platform",
-      label: "🏢 Clark Freeport Zone / Subic Bay Freeport — Warehouse Roof, Hangar & Platform (Luzon)",
-      convDays: 0.70, convDirect: 0.93, skyDays: 0.50, skyDirect: 0.84,
-      defaultRoad: 150000,
-      challenge: "🏢 Clark–Subic: CEZA & SBMA economic zone platforms • Wide-span aviation hangars & warehouse roofs • Direct aerial drop with zero forklift mast height limits • ₱150k saved"
-    },
-    "urban-iloilo-bacolod-city": {
-      name: "Iloilo City CBD & Bacolod City Industrial Park — Commercial & Mixed-Use Building Rooftops",
-      label: "🏢 Iloilo City / Bacolod City Rooftop & Mixed-Use Building (Western Visayas)",
-      convDays: 0.72, convDirect: 0.95, skyDays: 0.52, skyDirect: 0.86,
-      defaultRoad: 148000,
-      challenge: "🏢 Western Visayas Urban: Iloilo CBD & Bacolod City commercial rooftop solar • Hospital, mall & school installations • Zero city traffic disruption & zero crane permits • ₱148k saved"
-    },
-
-    // ══════════════════════════════════════════════════════════════════════════
-    // BACKWARD COMPATIBILITY ALIASES
-    // ══════════════════════════════════════════════════════════════════════════
-    "moderate": {
-      name: "Central Luzon Agricultural Plain (Tarlac / Pampanga)",
-      label: "",
-      convDays: 0.75, convDirect: 0.88, skyDays: 0.65, skyDirect: 0.90,
-      defaultRoad: 180000,
-      challenge: "🌾 Central Luzon agricultural corridor"
-    },
-    "steep": {
-      name: "Cordillera Mountain Ridge (Benguet / Mt. Province)",
-      label: "",
-      convDays: 1.20, convDirect: 1.10, skyDays: 0.95, skyDirect: 1.00,
-      defaultRoad: 450000,
-      challenge: "🏔️ Cordillera highland ridge (Benguet / Mt. Province)"
-    },
-    "extreme": {
-      name: "Sierra Madre Rainforest (Zero Road Access / DENR)",
-      label: "",
-      convDays: 1.65, convDirect: 1.30, skyDays: 1.15, skyDirect: 1.15,
-      defaultRoad: 600000,
-      challenge: "🌴 Sierra Madre rainforest basin (Zero road access)"
-    },
-    "cordillera-highland": {
-      name: "Cordillera Central Mountain Ridge",
-      label: "",
-      convDays: 1.55, convDirect: 1.28, skyDays: 0.95, skyDirect: 1.12,
-      defaultRoad: 480000,
-      challenge: "🏔️ Luzon: Cordillera Central (1,200m–2,926m ASL)"
-    },
-    "sierra-madre-jungle": {
-      name: "Sierra Madre Mountain Range",
-      label: "",
-      convDays: 1.75, convDirect: 1.38, skyDays: 1.08, skyDirect: 1.18,
-      defaultRoad: 620000,
-      challenge: "🌴 Luzon: Sierra Madre (Zero road access / DENR NIPAS)"
-    },
-    "visayas-island": {
-      name: "Palawan & MIMAROPA Off-Grid Island",
-      label: "",
-      convDays: 1.45, convDirect: 1.22, skyDays: 0.90, skyDirect: 1.05,
-      defaultRoad: 360000,
-      challenge: "🏝️ Palawan–MIMAROPA: Coral reef barrier"
-    },
-    "mindanao-volcanic": {
-      name: "Mindanao Highland / Mt. Apo BTS Slope",
-      label: "",
-      convDays: 1.45, convDirect: 1.22, skyDays: 0.90, skyDirect: 1.05,
-      defaultRoad: 430000,
-      challenge: "🌋 Mindanao: Highland Plateau / Mt. Apo BTS Slopes"
-    },
-    "central-luzon-foothills": {
-      name: "Central & Northern Luzon Rolling Foothills",
-      label: "",
-      convDays: 0.75, convDirect: 0.88, skyDays: 0.65, skyDirect: 0.90,
-      defaultRoad: 180000,
-      challenge: "🌾 Pangasinan & Central Luzon agricultural plain"
-    },
-    "urban-rooftop": {
-      name: "Metro Manila & CALABARZON Industrial Rooftop",
-      label: "",
-      convDays: 0.65, convDirect: 0.95, skyDays: 0.45, skyDirect: 0.82,
-      defaultRoad: 140000,
-      challenge: "🏢 Metro Manila & CALABARZON industrial rooftops"
+    "other": {
+      label: "Other / Custom Aerial Delivery",
+      shortLabel: "Custom Cargo",
+      cargoDesc: "Telecom tower parts, island resort supplies, farm inputs & bespoke gear",
+      defaultLiftKg: 65,
+      baseDailyPhp: 74000,
+      liftsPerDay: 26,
+      defaultDelivery: "Custom Cargo Payloads",
+      benefit: "Tailored point-to-point heavy aerial transport wherever trucks, barges, or forklifts cannot reach efficiently."
     }
   };
 
-  function calculateTIPC(params) {
-    var p = params || {};
-    var panels       = Math.max(10, parseInt(p.panelsCount, 10) || 240);
-    var panelWeight  = Math.max(10, parseFloat(p.panelWeightKg) || 33); // 33 kg baseline = 650W PV module / standard construction bundle
-    var terrain      = p.terrainType || "luzon-highland-cordillera";
-    var roadCost     = (p.roadCost !== undefined && p.roadCost !== null) ? Math.max(0, parseFloat(p.roadCost)) : 300000;
-    var prelimDaily  = (p.prelimDaily !== undefined && p.prelimDaily !== null) ? Math.max(0, parseFloat(p.prelimDaily)) : 20000;
+  var SITE_PROFILES = {
+    "general": {
+      label: "Not Sure / General Site",
+      convMult: 1.20,
+      skyMult: 1.00,
+      avoidedInfraPhp: 85000,
+      speedGainPct: 55,
+      rigging: "Adaptive (Cargo Box or 20 m Winch)",
+      note: "Our flight planner will confirm ideal landing zone or hover winch release from your site pin."
+    },
+    "mountain": {
+      label: "Mountain / Highland Ridge",
+      convMult: 1.75,
+      skyMult: 1.12,
+      avoidedInfraPhp: 280000,
+      speedGainPct: 70,
+      rigging: "20 m Precision Winch + High-Altitude Dual Battery",
+      note: "Bypasses switchbacks, steep grades, and expensive temporary bulldozer/road clearing."
+    },
+    "hills": {
+      label: "Hills / Steep Slope / Forest",
+      convMult: 1.50,
+      skyMult: 1.06,
+      avoidedInfraPhp: 190000,
+      speedGainPct: 65,
+      rigging: "20 m Precision Winch (Tree Canopy Drop)",
+      note: "Lowers materials between trees or onto terraced hillsides without clearing slopes or hiring manual haulers."
+    },
+    "building": {
+      label: "Building / High-Rise Rooftop",
+      convMult: 1.38,
+      skyMult: 0.96,
+      avoidedInfraPhp: 145000,
+      speedGainPct: 60,
+      rigging: "Vertical Rooftop Winch Staging",
+      note: "Delivers directly onto roofs or upper floors—skipping mobile crane blocking, lane closures, and freight elevator bottlenecks."
+    },
+    "house": {
+      label: "House / Residential Lot",
+      convMult: 1.18,
+      skyMult: 0.92,
+      avoidedInfraPhp: 65000,
+      speedGainPct: 55,
+      rigging: "Compact Residential Curbside -> Roof/Yard Drop",
+      note: "Quick, clean lifts over fences, tight subdivision streets, or steep driveways (solar panels, tanks, roofing) without lawn damage."
+    },
+    "island": {
+      label: "Island / Across River or Water",
+      convMult: 1.65,
+      skyMult: 1.08,
+      avoidedInfraPhp: 220000,
+      speedGainPct: 68,
+      rigging: "IP55 All-Weather Shore-to-Site Aerial Shuttle",
+      note: "Flies over coral reefs, flooded rivers, and zero-pier coves—no shallow barge grounding or double handling."
+    },
+    "flat": {
+      label: "Flatland / Muddy / Flooded Field",
+      convMult: 1.25,
+      skyMult: 0.90,
+      avoidedInfraPhp: 95000,
+      speedGainPct: 58,
+      rigging: "Rapid Dual-Battery Shuttle Configuration",
+      note: "Fastest cycle rate over wet clay or planted farmland with zero soil rutting or crop damage."
+    },
+    "other-site": {
+      label: "Other Specialized Site",
+      convMult: 1.30,
+      skyMult: 1.00,
+      avoidedInfraPhp: 110000,
+      speedGainPct: 58,
+      rigging: "Mission-Specific Rigging & Exclusion Zone",
+      note: "Configured individually for quarry ledges, viaducts, resorts, or restricted industrial compounds."
+    }
+  };
 
-    // Terrain Multipliers
-    
-    var mult = terrainMultipliers[terrain] || terrainMultipliers.steep;
+  var SITUATION_PROFILES = {
+    "general": {
+      label: "Exploring / Standard Comparison",
+      convPenaltyPhp: 0,
+      daysStretchMult: 1.00,
+      tag: "Direct Cost & Schedule Comparison",
+      note: "Clear side-by-side estimate vs conventional crew, trucking, or crane hire."
+    },
+    "no-road": {
+      label: "No Road / Blocked Access",
+      convPenaltyPhp: 210000,
+      daysStretchMult: 1.50,
+      tag: "Eliminates Road Grading & Hauling",
+      note: "Avoids costly temporary trail/road work or long manual carry bottlenecks."
+    },
+    "emergency": {
+      label: "Emergency / Landslide / Disaster Cutoff",
+      convPenaltyPhp: 120000,
+      daysStretchMult: 1.75,
+      tag: "Urgent Aerial Relief Corridor",
+      note: "Priority mobilization when washed-out roads, mudslides, or floods sever normal vehicle routes."
+    },
+    "crane-blocked": {
+      label: "Crane Can't Reach / Tight Urban Street",
+      convPenaltyPhp: 145000,
+      daysStretchMult: 1.30,
+      tag: "Zero Street Closures / Zero Crane Setup",
+      note: "Avoids MMDA/city road closure fees, overhead wire interference, and oversized crane pads."
+    },
+    "tight-deadline": {
+      label: "Tight Deadline / Need Fast Completion",
+      convPenaltyPhp: 115000,
+      daysStretchMult: 1.40,
+      tag: "Schedule Compression Priority",
+      note: "Compresses multi-week manual staging into focused high-sortie flight days."
+    },
+    "budget-compare": {
+      label: "Strict Budget Check / Comparing Alternatives",
+      convPenaltyPhp: 60000,
+      daysStretchMult: 1.15,
+      tag: "ROI & Budget Optimization Focus",
+      note: "Focuses on highest-impact critical lifts first so you maximize value within your target budget."
+    }
+  };
 
-    // Scale Factor based on baseline 240 panels
-    var scale = panels / 240;
+  var WEIGHT_TIERS = {
+    "light": {
+      label: "Light (≤ 40 kg / lift)",
+      liftKg: 35,
+      rateMult: 0.94,
+      sortieMult: 1.15,
+      aircraft: "FlyCart 100 · Extended-Range Dual Battery (≤40 kg)"
+    },
+    "solar": {
+      label: "Standard (~68 kg · e.g. 2× 650W PV)",
+      liftKg: 68,
+      rateMult: 1.00,
+      sortieMult: 1.00,
+      aircraft: "FlyCart 100 · Dual-Battery Nominal (85 kg Cap)"
+    },
+    "dual-max": {
+      label: "Heavy Dual-Battery (70–85 kg / lift)",
+      liftKg: 85,
+      rateMult: 1.06,
+      sortieMult: 0.92,
+      aircraft: "FlyCart 100 · Max Dual-Battery Endurance (85 kg)"
+    },
+    "single-max": {
+      label: "Max Single-Battery (86–100 kg Short-Hop)",
+      liftKg: 100,
+      rateMult: 1.12,
+      sortieMult: 0.85,
+      aircraft: "FlyCart 100 · Single-Battery Short-Hop (100 kg Cap)"
+    },
+    "heavy-multi": {
+      label: "Over 100 kg (Split Lifts / Future FlyCart 200)",
+      liftKg: 140,
+      rateMult: 1.18,
+      sortieMult: 1.35,
+      aircraft: "Multi-Sortie Under 85 kg Now • Future FlyCart 200 (200 kg)"
+    }
+  };
 
-    // Aerial Lifts Calculation (e.g., 2 x 33 kg 650W PV modules + 2 kg rigging = 68 kg within 85 kg dual-battery cap)
-    var totalCargoKg = panels * panelWeight;
-    var maxLiftKg    = 68;
-    var totalFlights = Math.ceil(totalCargoKg / maxLiftKg);
+  function calculateSmartMissionPlan(params) {
+    var p         = params || {};
+    var service   = SERVICE_PROFILES[p.service]   ? p.service   : "solar";
+    var siteType  = SITE_PROFILES[p.siteType]     ? p.siteType  : "general";
+    var situation = SITUATION_PROFILES[p.situation] ? p.situation : "general";
+    var weightKey = WEIGHT_TIERS[p.weightTier]    ? p.weightTier : "solar";
 
-    // 1. Conventional Ground Transport
-    var convDays    = Math.max(3, Math.round(10 * scale * mult.convDays));
-    var convPrelims = convDays * prelimDaily;
-    var convDirect  = Math.round(150000 * scale * mult.convDirect);
-    var convRoads   = Math.round(roadCost);
-    var convTIPC    = convDirect + convPrelims + convRoads;
+    var days      = Math.max(1, Math.min(30, parseInt(p.days, 10) || 3));
+    var hasBudget = !p.budgetUnsure && p.budget !== undefined && p.budget !== null && p.budget !== "" && Number(p.budget) > 0;
+    var userBudget = hasBudget ? Math.max(10000, parseFloat(p.budget)) : 0;
 
-    // 2. SkyCrane Aerial Logistics (50% Schedule Compression, Zero Road Construction)
-    var skyDays     = Math.max(2, Math.round(5 * scale * mult.skyDays));
-    var skyPrelims  = skyDays * prelimDaily;
-    var skyDirect   = Math.round(419000 * scale * mult.skyDirect);
-    var skyRoads    = 0; // ZERO ROAD BUILDING
-    var skyTIPC     = skyDirect + skyPrelims + skyRoads;
+    var svc  = SERVICE_PROFILES[service];
+    var site = SITE_PROFILES[siteType];
+    var sit  = SITUATION_PROFILES[situation];
+    var wt   = WEIGHT_TIERS[weightKey];
 
-    // 3. Financial Net Variances
-    var directPremium   = skyDirect - convDirect;
-    var prelimSavings   = convPrelims - skyPrelims;
-    var roadSavings     = convRoads - skyRoads;
-    var netSavings      = convTIPC - skyTIPC;
-    var netSavingsPct   = convTIPC > 0 ? (netSavings / convTIPC) * 100 : 0;
-    var daysSaved       = Math.max(0, convDays - skyDays);
-    var compressionPct  = convDays > 0 ? Math.round((daysSaved / convDays) * 100) : 50;
+    // Effective per-lift payload & daily throughput
+    var effectiveLiftKg = (p.customWeightKg && Number(p.customWeightKg) > 0)
+      ? Math.min(200, Number(p.customWeightKg))
+      : wt.liftKg;
+
+    var liftsPerDay = Math.max(14, Math.round(svc.liftsPerDay * wt.sortieMult / (site.skyMult * 0.97)));
+    var totalLifts  = liftsPerDay * days;
+    var capSingle   = Math.min(100, effectiveLiftKg);
+    var totalTons   = (totalLifts * capSingle) / 1000;
+
+    // Multi-day operational efficiency discount (up to 22% daily rate efficiency on multi-day charters)
+    var multiDayEfficiency = days === 1 ? 1.08 : (days <= 3 ? 1.00 : (days <= 7 ? 0.92 : 0.85));
+
+    // SkyCrane Indicative Estimate Range (transparent engineering band ±10%)
+    var dailyFlightPhp = svc.baseDailyPhp * site.skyMult * wt.rateMult * multiDayEfficiency;
+    var estMidPhp = Math.round((dailyFlightPhp * days) / 1000) * 1000;
+    var estMinPhp = Math.round((estMidPhp * 0.90) / 1000) * 1000;
+    var estMaxPhp = Math.round((estMidPhp * 1.10) / 1000) * 1000;
+
+    // Conventional ground alternative cost for equivalent scope & site conditions
+    var convDailyCrewAndFreight = svc.baseDailyPhp * 0.62 * site.convMult;
+    var convCrewTotal  = Math.round(convDailyCrewAndFreight * days * sit.daysStretchMult);
+    var convInfraAvoided = Math.round((site.avoidedInfraPhp + sit.convPenaltyPhp) * (days >= 4 ? 1.15 : 0.85));
+    var convDays = Math.max(days + 1, Math.round(days * site.convMult * sit.daysStretchMult * 1.45));
+    var daysSaved = Math.max(1, convDays - days);
+    var convTotalPhp = convCrewTotal + convInfraAvoided;
+    var netSavingsPhp = convTotalPhp - estMidPhp;
+    var savingsPct = convTotalPhp > 0 ? Math.round((netSavingsPhp / convTotalPhp) * 100) : 0;
+
+    // Smart Budget Alignment Analysis
+    var budgetFitStatus = "Indicative Quote (No Budget Limit Entered)";
+    var budgetFitColor  = "sky";
+    var budgetGuidance  = "Projected mission investment is ₱" + estMinPhp.toLocaleString() + " – ₱" + estMaxPhp.toLocaleString() + " for " + days + (days === 1 ? " day" : " days") + " (" + totalLifts + " lifts / ~" + totalTons.toFixed(1) + " Tons capacity).";
+    var affordableDays  = days;
+
+    if (hasBudget) {
+      affordableDays = Math.max(1, Math.floor(userBudget / dailyFlightPhp));
+      if (userBudget >= estMaxPhp) {
+        budgetFitStatus = "Fits Budget Comfortably ✓";
+        budgetFitColor  = "emerald";
+        var bufferLeft  = Math.round(userBudget - estMidPhp);
+        budgetGuidance  = "Your ₱" + Math.round(userBudget).toLocaleString() + " budget covers the full " + days + "-day mission with ~₱" + bufferLeft.toLocaleString() + " buffer remaining for contingency sorties.";
+      } else if (userBudget >= estMinPhp) {
+        budgetFitStatus = "On Target With Scope ✓";
+        budgetFitColor  = "emerald";
+        budgetGuidance  = "Your ₱" + Math.round(userBudget).toLocaleString() + " budget aligns directly with the indicative SkyCrane charter range (₱" + estMinPhp.toLocaleString() + "–₱" + estMaxPhp.toLocaleString() + ").";
+      } else if (userBudget >= estMidPhp * 0.65) {
+        budgetFitStatus = "Close — Flexible Phasing Available ⚡";
+        budgetFitColor  = "amber";
+        budgetGuidance  = "Tip: Within ₱" + Math.round(userBudget).toLocaleString() + ", we can execute ~" + affordableDays + " focused flight day(s) (~" + (affordableDays * liftsPerDay) + " priority lifts) or prioritize critical heavy/high zones first.";
+      } else {
+        budgetFitStatus = "Scaled / Mini-Deployment Fit ⚡";
+        budgetFitColor  = "amber";
+        var fittedLifts = Math.max(8, Math.round((userBudget / estMidPhp) * totalLifts));
+        budgetGuidance  = "For a ₱" + Math.round(userBudget).toLocaleString() + " budget, consider a focused " + affordableDays + "-day rapid sortie package (~" + fittedLifts + " high-value lifts) on only the hardest-to-reach zone.";
+      }
+    }
 
     return {
       inputs: {
-        panels       : panels,
-        panelWeight  : panelWeight,
-        terrain      : terrain,
-        roadCost     : roadCost,
-        prelimDaily  : prelimDaily,
-        totalCargoKg : totalCargoKg,
-        totalFlights : totalFlights
+        service: service,
+        siteType: siteType,
+        situation: situation,
+        days: days,
+        weightTier: weightKey,
+        hasBudget: hasBudget,
+        userBudget: userBudget
       },
-      conventional: {
-        days       : convDays,
-        direct     : convDirect,
-        prelims    : convPrelims,
-        roads      : convRoads,
-        totalTIPC  : convTIPC
+      profiles: {
+        serviceLabel: svc.label,
+        serviceShort: svc.shortLabel,
+        cargoDesc: svc.cargoDesc,
+        siteLabel: site.label,
+        rigging: site.rigging,
+        situationLabel: sit.label,
+        aircraftMode: wt.aircraft
       },
-      skycrane: {
-        days       : skyDays,
-        direct     : skyDirect,
-        prelims    : skyPrelims,
-        roads      : skyRoads,
-        totalTIPC  : skyTIPC,
-        totalFlights: totalFlights
+      operations: {
+        liftsPerDay: liftsPerDay,
+        totalLifts: totalLifts,
+        effectiveLiftKg: effectiveLiftKg,
+        totalTons: totalTons,
+        skyDays: days,
+        convDays: convDays,
+        daysSaved: daysSaved,
+        speedGainPct: Math.min(82, Math.max(35, Math.round((daysSaved / convDays) * 100)))
       },
-      impact: {
-        directPremium : directPremium,
-        prelimSavings : prelimSavings,
-        roadSavings   : roadSavings,
-        netSavings    : netSavings,
-        netSavingsPct : netSavingsPct,
-        daysSaved     : daysSaved,
-        compressionPct: compressionPct,
-        isSavings     : netSavings > 0
-      }
+      economics: {
+        estMinPhp: estMinPhp,
+        estMidPhp: estMidPhp,
+        estMaxPhp: estMaxPhp,
+        convCrewTotal: convCrewTotal,
+        convInfraAvoided: convInfraAvoided,
+        convTotalPhp: convTotalPhp,
+        netSavingsPhp: netSavingsPhp,
+        savingsPct: savingsPct,
+        hasPositiveSavings: netSavingsPhp > 0
+      },
+      budget: {
+        status: budgetFitStatus,
+        color: budgetFitColor,
+        guidance: budgetGuidance,
+        affordableDays: affordableDays
+      },
+      advice: svc.benefit + " " + site.note + " " + sit.note
     };
   }
 
-  /* ── 4. UI Wiring Helpers ─────────────────────────────────── */
+  /* ── 4. Formatting Helpers ────────────────────────────────── */
   function formatPHP(amount) {
-    return '₱' + Math.abs(Math.round(amount)).toLocaleString();
+    return "₱" + Math.abs(Math.round(amount)).toLocaleString();
   }
 
-  function initTIPCCalculatorUI() {
+  /* ── 5. Smart Mission Planner UI Wiring (index.html Tab 1) ── */
+  function initSmartMissionPlannerUI() {
     var root = document.getElementById("tipc-calculator-container");
     if (!root) return;
 
-    var inputPanels   = document.getElementById("tipc-input-panels");
-    var sliderPanels  = document.getElementById("tipc-slider-panels");
-    var selectTerrain = document.getElementById("tipc-select-terrain");
-    var inputRoads    = document.getElementById("tipc-input-roads");
-    var sliderRoads   = document.getElementById("tipc-slider-roads");
-    var activeUnitWeight = 33;
-    var activeUnitName   = "650W PV / Cargo Units";
+    var selService   = document.getElementById("plan-service");
+    var selSite      = document.getElementById("plan-site-type");
+    var selSituation = document.getElementById("plan-situation");
+    var selWeight    = document.getElementById("plan-weight-tier");
+    var inputDays    = document.getElementById("plan-days-input");
+    var sliderDays   = document.getElementById("plan-days-slider");
+    var inputBudget  = document.getElementById("plan-budget-input");
+    var sliderBudget = document.getElementById("plan-budget-slider");
+    var chkNoBudget  = document.getElementById("plan-budget-skip");
 
-    if (!inputPanels || !sliderPanels) return;
+    // If new planner controls aren't present on this page, skip cleanly
+    if (!selService || !inputDays) return;
 
-    function refreshTIPC() {
-      var panels   = Math.max(10, parseInt(inputPanels.value, 10) || 240);
-      var terrain  = selectTerrain ? selectTerrain.value : "luzon-highland-cordillera";
-      var mult     = terrainMultipliers[terrain] || terrainMultipliers["luzon-highland-cordillera"] || terrainMultipliers.steep;
-      var roadCost = inputRoads ? (parseFloat(inputRoads.value) || 0) : 300000;
+    function syncBudgetState() {
+      var skipped = chkNoBudget && chkNoBudget.checked;
+      if (inputBudget) {
+        inputBudget.disabled = skipped;
+        inputBudget.style.opacity = skipped ? "0.45" : "1";
+      }
+      if (sliderBudget) {
+        sliderBudget.disabled = skipped;
+        sliderBudget.style.opacity = skipped ? "0.45" : "1";
+      }
+    }
 
-      var result = calculateTIPC({
-        panelsCount  : panels,
-        panelWeightKg: activeUnitWeight,
-        terrainType  : terrain,
-        roadCost     : roadCost
+    function refreshPlanner() {
+      syncBudgetState();
+      var service   = selService.value;
+      var siteType  = selSite      ? selSite.value      : "general";
+      var situation = selSituation ? selSituation.value : "general";
+      var weightTier = selWeight   ? selWeight.value    : "solar";
+      var days      = Math.max(1, Math.min(30, parseInt(inputDays.value, 10) || 3));
+      var budgetUnsure = chkNoBudget ? chkNoBudget.checked : false;
+      var budgetVal = (!budgetUnsure && inputBudget) ? (parseFloat(inputBudget.value) || 0) : 0;
+
+      var plan = calculateSmartMissionPlan({
+        service: service,
+        siteType: siteType,
+        situation: situation,
+        weightTier: weightTier,
+        days: days,
+        budget: budgetVal,
+        budgetUnsure: budgetUnsure
       });
 
-      // Update Net Savings Banner & Plain-Language Translations
-      var netSavingsEl  = document.getElementById("tipc-val-net-savings");
-      var savingsPctEl  = document.getElementById("tipc-val-savings-pct");
-      var daysSavedEl   = document.getElementById("tipc-val-days-saved");
-      var flightsEl     = document.getElementById("tipc-val-flights");
-      var scopeMetaEl   = document.getElementById("tipc-val-scope-meta");
-      var terrainDescEl = document.getElementById("tipc-terrain-description");
-      if (terrainDescEl && mult && mult.challenge) {
-        terrainDescEl.textContent = mult.challenge;
-      }
-      if (scopeMetaEl) {
-        scopeMetaEl.textContent = activeUnitWeight + " kg/unit (" + activeUnitName + ") • " + (result.inputs.totalCargoKg / 1000).toFixed(1) + " Tons • " + result.skycrane.totalFlights + " Drone Lifts";
-      }
+      // Populate Output Nodes
+      var headlineEl    = document.getElementById("plan-out-headline");
+      var subBadgeEl    = document.getElementById("plan-out-budget-badge");
+      var budgetNoteEl  = document.getElementById("plan-out-budget-note");
+      var liftsEl       = document.getElementById("plan-out-lifts");
+      var timeEl        = document.getElementById("plan-out-time");
+      var aircraftEl    = document.getElementById("plan-out-aircraft");
+      var riggingEl     = document.getElementById("plan-out-rigging");
 
-      if (netSavingsEl) {
-        netSavingsEl.textContent = (result.impact.isSavings ? "Save " : "+") + formatPHP(result.impact.netSavings);
-      }
-      if (savingsPctEl) {
-        savingsPctEl.textContent = result.impact.isSavings
-          ? result.impact.netSavingsPct.toFixed(1) + "% Net TIPC Cost Reduction"
-          : "Direct Freight Configuration";
-      }
-      if (daysSavedEl) {
-        daysSavedEl.textContent = result.impact.daysSaved + " Days Saved (" + result.impact.compressionPct + "% Faster)";
-      }
-      if (flightsEl) {
-        flightsEl.textContent = result.skycrane.totalFlights + " Aerial Lifts (" + (result.inputs.totalCargoKg / 1000).toFixed(1) + " Tons)";
+      var skyRangeEl    = document.getElementById("plan-out-sky-range");
+      var convTotalEl   = document.getElementById("plan-out-conv-total");
+      var convCrewEl    = document.getElementById("plan-out-conv-crew");
+      var convInfraEl   = document.getElementById("plan-out-conv-infra");
+      var convDaysEl    = document.getElementById("plan-out-conv-days");
+      var skyDaysEl     = document.getElementById("plan-out-sky-days");
+      var adviceEl      = document.getElementById("plan-out-advice");
+      var daysMetaEl    = document.getElementById("plan-days-meta");
+
+      var barSkyEl      = document.getElementById("tipc-bar-sky");
+      var barConvEl     = document.getElementById("tipc-bar-conv");
+
+      if (daysMetaEl) {
+        daysMetaEl.textContent = plan.operations.skyDays + (plan.operations.skyDays === 1 ? " Day" : " Days") + " • ~" + plan.operations.totalLifts + " Est. Lifts (~" + plan.operations.totalTons.toFixed(1) + " Tons Capacity)";
       }
 
-      // Update Breakdown Table / Cards
-      var convDirectEl  = document.getElementById("tipc-conv-direct");
-      var convPrelimEl  = document.getElementById("tipc-conv-prelims");
-      var convRoadsEl   = document.getElementById("tipc-conv-roads");
-      var convTotalEl   = document.getElementById("tipc-conv-total");
+      if (headlineEl) {
+        headlineEl.textContent = formatPHP(plan.economics.estMinPhp) + " – " + formatPHP(plan.economics.estMaxPhp);
+      }
 
-      var skyDirectEl   = document.getElementById("tipc-sky-direct");
-      var skyPrelimEl   = document.getElementById("tipc-sky-prelims");
-      var skyRoadsEl    = document.getElementById("tipc-sky-roads");
-      var skyTotalEl    = document.getElementById("tipc-sky-total");
+      if (subBadgeEl) {
+        var bPalette = {
+          emerald: "background:rgba(16,185,129,0.18);border:1px solid rgba(16,185,129,0.45);color:#34D399;",
+          amber:   "background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.45);color:#FBBF24;",
+          sky:     "background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.45);color:#38BDF8;"
+        };
+        subBadgeEl.style.cssText = bPalette[plan.budget.color] || bPalette.sky;
+        subBadgeEl.textContent = plan.budget.status;
+      }
 
-      if (convDirectEl) convDirectEl.textContent = formatPHP(result.conventional.direct);
-      if (convPrelimEl) convPrelimEl.textContent = formatPHP(result.conventional.prelims) + " (" + result.conventional.days + "d)";
-      if (convRoadsEl)  convRoadsEl.textContent  = formatPHP(result.conventional.roads);
-      if (convTotalEl)  convTotalEl.textContent  = formatPHP(result.conventional.totalTIPC);
+      if (budgetNoteEl) budgetNoteEl.textContent = plan.budget.guidance;
+      if (liftsEl)      liftsEl.textContent = "~" + plan.operations.totalLifts + " Lifts (~" + plan.operations.totalTons.toFixed(1) + " Tons)";
+      if (timeEl)       timeEl.textContent = plan.operations.daysSaved + " Days Faster (" + plan.operations.speedGainPct + "% Quicker)";
+      if (aircraftEl)   aircraftEl.textContent = plan.profiles.aircraftMode;
+      if (riggingEl)    riggingEl.textContent = plan.profiles.rigging;
 
-      if (skyDirectEl) skyDirectEl.textContent = formatPHP(result.skycrane.direct);
-      if (skyPrelimEl) skyPrelimEl.textContent = formatPHP(result.skycrane.prelims) + " (" + result.skycrane.days + "d)";
-      if (skyRoadsEl)  skyRoadsEl.textContent  = "₱0 (Eliminated)";
-      if (skyTotalEl)  skyTotalEl.textContent  = formatPHP(result.skycrane.totalTIPC);
+      if (skyRangeEl)   skyRangeEl.textContent = formatPHP(plan.economics.estMidPhp) + " Est.";
+      if (convTotalEl)  convTotalEl.textContent = formatPHP(plan.economics.convTotalPhp);
+      if (convCrewEl)   convCrewEl.textContent = formatPHP(plan.economics.convCrewTotal);
+      if (convInfraEl)  convInfraEl.textContent = formatPHP(plan.economics.convInfraAvoided);
+      if (convDaysEl)   convDaysEl.textContent = "~" + plan.operations.convDays + " Days (Ground/Manual)";
+      if (skyDaysEl)    skyDaysEl.textContent = plan.operations.skyDays + (plan.operations.skyDays === 1 ? " Day Aerial Dispatch" : " Days Aerial Dispatch");
+      if (adviceEl)     adviceEl.textContent = plan.advice;
 
-      // Comparison Visual Bars
-      var maxTIPC = Math.max(result.conventional.totalTIPC, result.skycrane.totalTIPC, 1);
-      var convBar = document.getElementById("tipc-bar-conv");
-      var skyBar  = document.getElementById("tipc-bar-sky");
-      if (convBar) convBar.style.width = Math.min(100, (result.conventional.totalTIPC / maxTIPC) * 100) + "%";
-      if (skyBar)  skyBar.style.width  = Math.min(100, (result.skycrane.totalTIPC / maxTIPC) * 100) + "%";
+      var maxCost = Math.max(plan.economics.convTotalPhp, plan.economics.estMidPhp, 1);
+      if (barConvEl) barConvEl.style.width = Math.min(100, Math.round((plan.economics.convTotalPhp / maxCost) * 100)) + "%";
+      if (barSkyEl)  barSkyEl.style.width  = Math.min(100, Math.round((plan.economics.estMidPhp / maxCost) * 100)) + "%";
 
-      // CTA Link with prefilled params
+      // Wire Direct Pre-Filled Quote CTA -> contact.html
       var ctaBtn = document.getElementById("btn-tipc-consult-cta");
       if (ctaBtn) {
-        var locName = (mult && mult.name) ? mult.name : terrain;
-        var summary = panels + " Units (" + (result.inputs.totalCargoKg / 1000).toFixed(1) + " Tons) | Avoided Road: ₱" + Math.round(roadCost).toLocaleString() + " | Projected Net Savings: ₱" + Math.round(result.impact.netSavings).toLocaleString();
-        var query = "?subject=" + encodeURIComponent("Cost & Flight Feasibility Quote") + "&location=" + encodeURIComponent(locName) + "&scope=" + encodeURIComponent(summary);
-        ctaBtn.setAttribute("href", "contact.html" + query);
+        var budgetTxt = plan.inputs.hasBudget ? ("Budget: ₱" + Math.round(plan.inputs.userBudget).toLocaleString()) : "Open Budget (Request Quote)";
+        var summary = [
+          "Service: " + plan.profiles.serviceLabel,
+          "Site/Install Type: " + plan.profiles.siteLabel,
+          "Situation: " + plan.profiles.situationLabel,
+          "Planned Duration: " + plan.operations.skyDays + " day(s) (~" + plan.operations.totalLifts + " lifts)",
+          "Lift Tier: " + plan.profiles.aircraftMode,
+          budgetTxt,
+          "Est. Mission Band: " + formatPHP(plan.economics.estMinPhp) + " - " + formatPHP(plan.economics.estMaxPhp)
+        ].join(" | ");
+        var q = "?subject=" + encodeURIComponent(plan.profiles.serviceShort + " Flight Quote") +
+                "&service=" + encodeURIComponent(service) +
+                "&site=" + encodeURIComponent(plan.profiles.siteLabel) +
+                "&days=" + encodeURIComponent(String(plan.operations.skyDays)) +
+                "&scope=" + encodeURIComponent(summary);
+        ctaBtn.setAttribute("href", "contact.html" + q);
       }
-
-      // Active highlight state on quick corridor preset pills
-      document.querySelectorAll(".js-tipc-preset").forEach(function (btn) {
-        var presetTerrain = btn.getAttribute("data-terrain");
-        var isActive = presetTerrain === terrain;
-        btn.classList.toggle("active", isActive);
-        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
-      });
     }
 
-    // Sync input <-> slider for panels
-    sliderPanels.addEventListener("input", function () {
-      inputPanels.value = this.value;
-      refreshTIPC();
-    });
-    inputPanels.addEventListener("input", function () {
-      sliderPanels.value = this.value;
-      refreshTIPC();
+    // Event bindings
+    [selService, selSite, selSituation, selWeight].forEach(function (el) {
+      if (el) el.addEventListener("change", refreshPlanner);
     });
 
-    // Sync input <-> slider for roads
-    if (sliderRoads && inputRoads) {
-      sliderRoads.addEventListener("input", function () {
-        inputRoads.value = this.value;
-        refreshTIPC();
+    if (inputDays && sliderDays) {
+      sliderDays.addEventListener("input", function () {
+        inputDays.value = this.value;
+        refreshPlanner();
       });
-      inputRoads.addEventListener("input", function () {
-        sliderRoads.value = this.value;
-        refreshTIPC();
-      });
-    }
-
-    if (selectTerrain) {
-      selectTerrain.addEventListener("change", function () {
-        var terrain = selectTerrain.value;
-        var mult = terrainMultipliers[terrain] || terrainMultipliers["cordillera-highland"] || terrainMultipliers.steep;
-        if (mult && mult.defaultRoad !== undefined && inputRoads && sliderRoads) {
-          inputRoads.value = mult.defaultRoad;
-          sliderRoads.value = mult.defaultRoad;
-        }
-        refreshTIPC();
+      inputDays.addEventListener("input", function () {
+        sliderDays.value = Math.max(1, Math.min(30, parseInt(this.value, 10) || 1));
+        refreshPlanner();
       });
     }
 
-    // Quick 1-click SkyCrane marketed mission presets (Solar, High-Rise Construction, Utilities, Wind, Civil, Island)
-    document.querySelectorAll(".js-tipc-preset").forEach(function (btn) {
+    if (inputBudget && sliderBudget) {
+      sliderBudget.addEventListener("input", function () {
+        if (chkNoBudget && chkNoBudget.checked) chkNoBudget.checked = false;
+        inputBudget.value = this.value;
+        refreshPlanner();
+      });
+      inputBudget.addEventListener("input", function () {
+        if (chkNoBudget && chkNoBudget.checked && Number(this.value) > 0) chkNoBudget.checked = false;
+        sliderBudget.value = Math.min(1500000, Math.max(0, parseFloat(this.value) || 0));
+        refreshPlanner();
+      });
+    }
+
+    if (chkNoBudget) {
+      chkNoBudget.addEventListener("change", refreshPlanner);
+    }
+
+    // 1-Tap Quick Mission Presets
+    var missionPresets = document.querySelectorAll(".js-mission-preset");
+    missionPresets.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var t = btn.getAttribute("data-terrain");
-        var p = btn.getAttribute("data-panels");
-        var w = parseFloat(btn.getAttribute("data-weight"));
-        var u = btn.getAttribute("data-unit-label");
-        var r = btn.getAttribute("data-road");
-        if (!isNaN(w) && w >= 10) activeUnitWeight = w;
-        if (u) activeUnitName = u;
-        if (t && selectTerrain) {
-          selectTerrain.value = t;
-          var mult = terrainMultipliers[t] || terrainMultipliers["luzon-highland-cordillera"] || terrainMultipliers.steep;
-          var roadVal = r !== null ? parseFloat(r) : (mult && mult.defaultRoad !== undefined ? mult.defaultRoad : 300000);
-          if (inputRoads && sliderRoads && !isNaN(roadVal)) {
-            inputRoads.value = roadVal;
-            sliderRoads.value = roadVal;
-          }
+        missionPresets.forEach(function (b) {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+
+        var s   = btn.getAttribute("data-service");
+        var st  = btn.getAttribute("data-site");
+        var sit = btn.getAttribute("data-situation");
+        var wt  = btn.getAttribute("data-weight-tier");
+        var d   = btn.getAttribute("data-days");
+        var bdg = btn.getAttribute("data-budget");
+
+        if (s && selService)     selService.value = s;
+        if (st && selSite)       selSite.value = st;
+        if (sit && selSituation) selSituation.value = sit;
+        if (wt && selWeight)     selWeight.value = wt;
+        if (d && inputDays && sliderDays) {
+          inputDays.value = d;
+          sliderDays.value = d;
         }
-        if (p && inputPanels && sliderPanels) {
-          inputPanels.value = p;
-          sliderPanels.value = p;
+        if (bdg !== null && inputBudget && sliderBudget) {
+          if (chkNoBudget) chkNoBudget.checked = false;
+          inputBudget.value = bdg;
+          sliderBudget.value = bdg;
         }
-        refreshTIPC();
+        refreshPlanner();
       });
     });
 
-    // Run initial calculation immediately
-    refreshTIPC();
+    // Run live right away
+    refreshPlanner();
   }
 
-  /* ── 5. Live Flight Feasibility UI Helper (Zero Extra Clicks) ── */
+  /* ── 6. Live Flight Feasibility UI (index.html Tab 2 & contact.html) ── */
   function initFlightFeasibilityUI() {
-    var btn = document.getElementById("calc-evaluate-btn");
-    var weightInput   = document.getElementById("input-payload-weight");
-    var weightSlider  = document.getElementById("slider-payload");
-    var altInput      = document.getElementById("input-altitude");
-    var altSlider     = document.getElementById("slider-altitude");
+    var btn          = document.getElementById("calc-evaluate-btn");
+    var weightInput  = document.getElementById("input-payload-weight");
+    var weightSlider = document.getElementById("slider-payload");
+    var altInput     = document.getElementById("input-altitude");
+    var altSlider    = document.getElementById("slider-altitude");
 
     if (!weightInput && !altInput) return;
 
     function runLiveCheck() {
-      var weight   = parseFloat((weightInput || {}).value) || 0;
-      var altitude = parseFloat((altInput || {}).value) || 0;
-      var result   = evaluateFlightFeasibility(weight, altitude);
+      var rawW = weightInput ? weightInput.value : "";
+      var rawA = altInput ? altInput.value : "0";
+      var weight   = rawW === "" ? 0 : parseFloat(rawW);
+      var altitude = rawA === "" ? 0 : parseFloat(rawA);
+      if (isNaN(weight)) weight = 0;
+      if (isNaN(altitude)) altitude = 0;
 
+      var result   = evaluateFlightFeasibility(weight, altitude);
       var panel    = document.getElementById("calc-result-panel");
       var badge    = document.getElementById("calc-status-badge");
+      var modeEl   = document.getElementById("calc-mode-badge");
       var msgEl    = document.getElementById("calc-message");
       var pBar     = document.getElementById("calc-payload-bar");
       var pPct     = document.getElementById("calc-payload-pct");
@@ -680,20 +707,21 @@
       if (panel) panel.classList.remove("hidden");
       if (badge) {
         var styleMap = {
-          success: "background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);color:#34D399;",
-          warning: "background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);color:#FBBF24;",
-          error:   "background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.35);color:#F87171;",
-          invalid: "background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);color:#FBBF24;"
+          success: "background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.38);color:#34D399;",
+          warning: "background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.38);color:#FBBF24;",
+          error:   "background:rgba(239,68,68,0.16);border:1px solid rgba(239,68,68,0.38);color:#F87171;",
+          invalid: "background:rgba(251,191,36,0.16);border:1px solid rgba(251,191,36,0.38);color:#FBBF24;"
         };
         badge.className = "result-badge";
         badge.style.cssText = styleMap[result.severity] || styleMap.invalid;
         badge.textContent = "● " + result.status;
       }
+      if (modeEl && result.modeLabel) modeEl.textContent = result.modeLabel;
       if (msgEl) msgEl.textContent = result.message;
 
       var pCap = weight > LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG ? LIMITS.MAX_SINGLE_BATTERY_PAYLOAD_KG : LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG;
-      var pUsage = Math.min(100, Math.round((weight / pCap) * 100));
-      var aUsage = Math.min(100, Math.round((altitude / LIMITS.MAX_ALTITUDE_METERS) * 100));
+      var pUsage = weight > 0 ? Math.min(100, Math.round((weight / pCap) * 100)) : 0;
+      var aUsage = altitude > 0 ? Math.min(100, Math.round((altitude / LIMITS.MAX_ALTITUDE_METERS) * 100)) : 0;
 
       if (pBar) pBar.style.width = pUsage + "%";
       if (pPct) pPct.textContent = pUsage + "%";
@@ -701,25 +729,47 @@
       if (aPct) aPct.textContent = aUsage + "%";
     }
 
-    if (weightInput && weightSlider) {
-      weightSlider.addEventListener("input", function () { weightInput.value = this.value; runLiveCheck(); });
-      weightInput.addEventListener("input", function () { weightSlider.value = Math.min(200, parseFloat(this.value) || 0); runLiveCheck(); });
-    }
-    if (altInput && altSlider) {
-      altSlider.addEventListener("input", function () { altInput.value = this.value; runLiveCheck(); });
-      altInput.addEventListener("input", function () { altSlider.value = Math.min(8000, parseFloat(this.value) || 0); runLiveCheck(); });
-    }
     var flightPresets = document.querySelectorAll(".js-flight-preset");
+    function clearPresetHighlight() {
+      flightPresets.forEach(function (b) {
+        b.classList.remove("active");
+        b.setAttribute("aria-pressed", "false");
+      });
+    }
+
+    if (weightInput && weightSlider) {
+      weightSlider.addEventListener("input", function () {
+        weightInput.value = this.value;
+        clearPresetHighlight();
+        runLiveCheck();
+      });
+      weightInput.addEventListener("input", function () {
+        weightSlider.value = Math.min(200, Math.max(0, parseFloat(this.value) || 0));
+        clearPresetHighlight();
+        runLiveCheck();
+      });
+    }
+
+    if (altInput && altSlider) {
+      altSlider.addEventListener("input", function () {
+        altInput.value = this.value;
+        clearPresetHighlight();
+        runLiveCheck();
+      });
+      altInput.addEventListener("input", function () {
+        altSlider.value = Math.min(8000, Math.max(0, parseFloat(this.value) || 0));
+        clearPresetHighlight();
+        runLiveCheck();
+      });
+    }
+
     flightPresets.forEach(function (presetBtn) {
       presetBtn.addEventListener("click", function () {
         var w = presetBtn.getAttribute("data-weight");
         var a = presetBtn.getAttribute("data-alt");
         if (w && weightInput && weightSlider) { weightInput.value = w; weightSlider.value = w; }
         if (a && altInput && altSlider) { altInput.value = a; altSlider.value = a; }
-        flightPresets.forEach(function (b) {
-          b.classList.remove("active");
-          b.setAttribute("aria-pressed", "false");
-        });
+        clearPresetHighlight();
         presetBtn.classList.add("active");
         presetBtn.setAttribute("aria-pressed", "true");
         runLiveCheck();
@@ -727,76 +777,162 @@
     });
 
     if (btn) btn.addEventListener("click", runLiveCheck);
+
+    // Contact Page Helper: "Apply Checked Specs to Form ↑"
+    var applyFormBtn = document.getElementById("btn-apply-feasibility-form");
+    if (applyFormBtn) {
+      applyFormBtn.addEventListener("click", function () {
+        var w = parseFloat((weightInput || {}).value) || 0;
+        var a = parseFloat((altInput || {}).value) || 0;
+        var res = evaluateFlightFeasibility(w, a);
+
+        var payloadSelect = document.getElementById("payload");
+        if (payloadSelect) {
+          if (w <= 30)       payloadSelect.value = "0-30kg";
+          else if (w <= 60)  payloadSelect.value = "30-60kg";
+          else if (w <= 85)  payloadSelect.value = "60-85kg";
+          else if (w <= 100 && payloadSelect.querySelector('option[value="85-100kg"]')) payloadSelect.value = "85-100kg";
+          else               payloadSelect.value = "85kg+";
+        }
+
+        var msgBox = document.getElementById("message");
+        if (msgBox) {
+          var line = "Pre-Flight Check: " + w.toFixed(1) + " kg per lift @ " + a.toFixed(0) + " m ASL (" + res.status + ").";
+          var existing = msgBox.value.trim();
+          if (!existing.includes("Pre-Flight Check:")) {
+            msgBox.value = existing ? (existing + "\n" + line) : line;
+          } else {
+            msgBox.value = existing.replace(/Pre-Flight Check:[^\n]*/g, line);
+          }
+        }
+
+        var formEl = document.getElementById("consultation-form");
+        if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (typeof global.showToast === "function") {
+          global.showToast("Pre-flight cargo weight & elevation applied to your inquiry form above.", "info");
+        }
+      });
+    }
+
     runLiveCheck();
   }
 
-  /* ── 6. Exports & Auto-Init ───────────────────────────────── */
+  /* ── 7. Backward-Compatible Legacy TIPC Engine ────────────── */
+  var terrainMultipliers = {
+    "luzon-highland-cordillera": { name: "Cordillera Central Mountain Ridge", convDays: 1.55, convDirect: 1.28, skyDays: 0.95, skyDirect: 1.12, defaultRoad: 480000 },
+    "steep": { name: "Cordillera Mountain Ridge", convDays: 1.20, convDirect: 1.10, skyDays: 0.95, skyDirect: 1.00, defaultRoad: 450000 },
+    "moderate": { name: "Central Luzon Plains", convDays: 0.75, convDirect: 0.88, skyDays: 0.65, skyDirect: 0.90, defaultRoad: 180000 },
+    "extreme": { name: "Sierra Madre Rainforest", convDays: 1.65, convDirect: 1.30, skyDays: 1.15, skyDirect: 1.15, defaultRoad: 600000 }
+  };
+
+  function calculateTIPC(params) {
+    var p = params || {};
+    var panels      = Math.max(10, parseInt(p.panelsCount, 10) || 240);
+    var panelWeight = Math.max(10, parseFloat(p.panelWeightKg) || 33);
+    var terrain     = p.terrainType || "luzon-highland-cordillera";
+    var roadCost    = (p.roadCost !== undefined && p.roadCost !== null) ? Math.max(0, parseFloat(p.roadCost)) : 300000;
+    var prelimDaily = (p.prelimDaily !== undefined && p.prelimDaily !== null) ? Math.max(0, parseFloat(p.prelimDaily)) : 20000;
+    var mult        = terrainMultipliers[terrain] || terrainMultipliers.steep;
+    var scale       = panels / 240;
+    var totalCargoKg = panels * panelWeight;
+    var totalFlights = Math.ceil(totalCargoKg / 68);
+    var convDays    = Math.max(3, Math.round(10 * scale * mult.convDays));
+    var convPrelims = convDays * prelimDaily;
+    var convDirect  = Math.round(150000 * scale * mult.convDirect);
+    var convRoads   = Math.round(roadCost);
+    var convTIPC    = convDirect + convPrelims + convRoads;
+    var skyDays     = Math.max(2, Math.round(5 * scale * mult.skyDays));
+    var skyPrelims  = skyDays * prelimDaily;
+    var skyDirect   = Math.round(419000 * scale * mult.skyDirect);
+    var skyTIPC     = skyDirect + skyPrelims;
+    var netSavings  = convTIPC - skyTIPC;
+    return {
+      inputs: { panels: panels, panelWeight: panelWeight, terrain: terrain, roadCost: roadCost, totalCargoKg: totalCargoKg, totalFlights: totalFlights },
+      conventional: { days: convDays, direct: convDirect, prelims: convPrelims, roads: convRoads, totalTIPC: convTIPC },
+      skycrane: { days: skyDays, direct: skyDirect, prelims: skyPrelims, roads: 0, totalTIPC: skyTIPC, totalFlights: totalFlights },
+      impact: {
+        netSavings: netSavings,
+        netSavingsPct: convTIPC > 0 ? (netSavings / convTIPC) * 100 : 0,
+        daysSaved: Math.max(0, convDays - skyDays),
+        compressionPct: convDays > 0 ? Math.round(((convDays - skyDays) / convDays) * 100) : 50,
+        isSavings: netSavings > 0
+      }
+    };
+  }
+
+  /* ── 8. Exports & Auto-Init ───────────────────────────────── */
   global.evaluateFlightFeasibility = evaluateFlightFeasibility;
+  global.calculateSmartMissionPlan = calculateSmartMissionPlan;
   global.calculateTIPC             = calculateTIPC;
   global.formatPHP                 = formatPHP;
 
   global.SkyCraneCalc = {
     terrainMultipliers: terrainMultipliers,
-    evaluate     : evaluateFlightFeasibility,
-    calculateTIPC: calculateTIPC,
-    formatPHP    : formatPHP,
-    LIMITS       : LIMITS
+    SERVICE_PROFILES  : SERVICE_PROFILES,
+    SITE_PROFILES     : SITE_PROFILES,
+    SITUATION_PROFILES: SITUATION_PROFILES,
+    WEIGHT_TIERS      : WEIGHT_TIERS,
+    evaluate          : evaluateFlightFeasibility,
+    planMission       : calculateSmartMissionPlan,
+    calculateTIPC     : calculateTIPC,
+    formatPHP         : formatPHP,
+    LIMITS            : LIMITS
   };
 
   document.addEventListener("DOMContentLoaded", function () {
+    initSmartMissionPlannerUI();
     initFlightFeasibilityUI();
-    initTIPCCalculatorUI();
   });
 
 })(window);
 
+/* ── 9. Tab Switcher (index.html) ──────────────────────────── */
+window.switchCalcTab = function (tab) {
+  var tipcPanel      = document.getElementById("panel-tipc-savings");
+  var profilePanel   = document.getElementById("panel-flight-profile");
+  var btnTipc        = document.getElementById("tab-btn-tipc");
+  var btnFeasibility = document.getElementById("tab-btn-feasibility");
+  if (!tipcPanel || !profilePanel) return;
 
-window.switchCalcTab = function(tab) {
-    var tipcPanel      = document.getElementById('panel-tipc-savings');
-    var profilePanel   = document.getElementById('panel-flight-profile');
-    var btnTipc        = document.getElementById('tab-btn-tipc');
-    var btnFeasibility = document.getElementById('tab-btn-feasibility');
-    if (!tipcPanel || !profilePanel) return;
+  if (tab === "tipc") {
+    profilePanel.classList.add("hidden");
+    profilePanel.style.display = "none";
+    tipcPanel.classList.remove("hidden");
+    tipcPanel.classList.add("visible");
+    tipcPanel.style.display = "block";
+    tipcPanel.style.opacity = "1";
+    tipcPanel.style.transform = "none";
 
-    if (tab === 'tipc') {
-      profilePanel.classList.add('hidden');
-      profilePanel.style.display = 'none';
-      tipcPanel.classList.remove('hidden');
-      tipcPanel.classList.add('visible');
-      tipcPanel.style.display = 'block';
-      tipcPanel.style.opacity = '1';
-      tipcPanel.style.transform = 'none';
-
-      if (btnTipc) {
-        btnTipc.classList.add('active', 'tab-orange');
-        btnTipc.setAttribute('aria-selected', 'true');
-      }
-      if (btnFeasibility) {
-        btnFeasibility.classList.remove('active', 'tab-orange');
-        btnFeasibility.setAttribute('aria-selected', 'false');
-      }
-    } else {
-      tipcPanel.classList.add('hidden');
-      tipcPanel.style.display = 'none';
-      profilePanel.classList.remove('hidden');
-      profilePanel.classList.add('visible');
-      profilePanel.style.display = 'block';
-      profilePanel.style.opacity = '1';
-      profilePanel.style.transform = 'none';
-
-      if (btnFeasibility) {
-        btnFeasibility.classList.add('active');
-        btnFeasibility.classList.remove('tab-orange');
-        btnFeasibility.setAttribute('aria-selected', 'true');
-      }
-      if (btnTipc) {
-        btnTipc.classList.remove('active', 'tab-orange');
-        btnTipc.setAttribute('aria-selected', 'false');
-      }
+    if (btnTipc) {
+      btnTipc.classList.add("active", "tab-orange");
+      btnTipc.setAttribute("aria-selected", "true");
     }
-  };
+    if (btnFeasibility) {
+      btnFeasibility.classList.remove("active", "tab-orange");
+      btnFeasibility.setAttribute("aria-selected", "false");
+    }
+  } else {
+    tipcPanel.classList.add("hidden");
+    tipcPanel.style.display = "none";
+    profilePanel.classList.remove("hidden");
+    profilePanel.classList.add("visible");
+    profilePanel.style.display = "block";
+    profilePanel.style.opacity = "1";
+    profilePanel.style.transform = "none";
 
-/* ── 7. Fleet Page Lightweight Calculator Adapter ───────────── */
+    if (btnFeasibility) {
+      btnFeasibility.classList.add("active");
+      btnFeasibility.classList.remove("tab-orange");
+      btnFeasibility.setAttribute("aria-selected", "true");
+    }
+    if (btnTipc) {
+      btnTipc.classList.remove("active", "tab-orange");
+      btnTipc.setAttribute("aria-selected", "false");
+    }
+  }
+};
+
+/* ── 10. Fleet Page Lightweight Calculator Adapter ─────────── */
 window.runFlightCalc = function () {
   var weightEl = document.getElementById("calc-weight");
   var altEl    = document.getElementById("calc-altitude");
