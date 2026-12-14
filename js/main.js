@@ -10,9 +10,9 @@
     var existing = document.getElementById('skycrane-toast');
     if (existing) existing.remove();
     var colors = {
-      error: { bg: 'rgba(239,68,68,0.97)', border: '#EF4444', icon: '⚠️' },
-      warning: { bg: 'rgba(245,158,11,0.97)', border: '#F59E0B', icon: '⚡' },
-      info: { bg: 'rgba(14,165,233,0.97)', border: '#0EA5E9', icon: 'ℹ️' }
+      error: { bg: 'rgba(239,68,68,0.97)', border: '#EF4444', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' },
+      warning: { bg: 'rgba(245,158,11,0.97)', border: '#F59E0B', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>' },
+      info: { bg: 'rgba(14,165,233,0.97)', border: '#0EA5E9', icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>' }
     };
     var c = colors[type] || colors.error;
     var toast = document.createElement('div');
@@ -36,7 +36,8 @@
     }
     toast.innerHTML = '<span style="font-size:1.1rem;flex-shrink:0;margin-top:1px">' + c.icon + '</span><span>' + message + '</span>';
     var closeBtn = document.createElement('button');
-    closeBtn.innerHTML = '✕';
+    closeBtn.setAttribute('aria-label', 'Dismiss notification');
+    closeBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
     closeBtn.style.cssText = 'background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;font-size:1rem;margin-left:0.75rem;flex-shrink:0;line-height:1;';
     closeBtn.onclick = function () { toast.remove(); };
     toast.appendChild(closeBtn);
@@ -135,12 +136,12 @@
       function syncSoundLabel() {
         var lbl = btn.querySelector(".sound-lbl");
         if (vid.muted || vid.volume === 0) {
-          if (lbl) lbl.textContent = "Tap for Sound 🔊";
+          if (lbl) lbl.textContent = "Tap for Sound";
           btn.setAttribute("aria-pressed", "false");
           btn.style.borderColor = "rgba(56,189,248,0.35)";
           btn.style.color = "#bae6fd";
         } else {
-          if (lbl) lbl.textContent = "Sound On 🔊";
+          if (lbl) lbl.textContent = "Sound On";
           btn.setAttribute("aria-pressed", "true");
           btn.style.borderColor = "rgba(249,115,22,0.65)";
           btn.style.color = "#fed7aa";

@@ -5036,3 +5036,17 @@ body.nav-floating #navbar {
     max-width: 100%;
   }
 }
+
+/* ════════════════════════════════════════════════════════════
+   SVG ICON ALIGNMENT IN PILLS & BUTTONS (v43 - 2026-12-14)
+   ════════════════════════════════════════════════════════════ */
+.tipc-preset-pill,
+.telemetry-badge,
+.compliance-badge,
+.filter-pill,
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}

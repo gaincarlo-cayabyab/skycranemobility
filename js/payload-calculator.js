@@ -80,7 +80,7 @@
 
     if (cargoWeightKg > LIMITS.MAX_DUAL_BATTERY_PAYLOAD_KG) {
       return {
-        status    : "Approved — Single-Battery Lift (100 kg Cap) ⚡",
+        status    : "Approved — Single-Battery Lift (100 kg Cap)",
         modeLabel : "DJI FLYCART 100 · SINGLE-BATTERY SHORT-HOP (100 KG CAP)",
         badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
         message   : "Load (" + cargoWeightKg.toFixed(1) + " kg) at " + flightAltitudeMeters.toFixed(0) + " m ASL fits within the FlyCart 100 Single-Battery cap (100 kg). " +
@@ -409,11 +409,11 @@
         budgetFitColor  = "emerald";
         budgetGuidance  = "Your ₱" + Math.round(userBudget).toLocaleString() + " budget aligns directly with the indicative SkyCrane charter range (₱" + estMinPhp.toLocaleString() + "–₱" + estMaxPhp.toLocaleString() + ").";
       } else if (userBudget >= estMidPhp * 0.65) {
-        budgetFitStatus = "Close — Flexible Phasing Available ⚡";
+        budgetFitStatus = "Close — Flexible Phasing Available";
         budgetFitColor  = "amber";
         budgetGuidance  = "Tip: Within ₱" + Math.round(userBudget).toLocaleString() + ", we can execute ~" + affordableDays + " focused flight day(s) (~" + (affordableDays * liftsPerDay) + " priority lifts) or prioritize critical heavy/high zones first.";
       } else {
-        budgetFitStatus = "Scaled / Mini-Deployment Fit ⚡";
+        budgetFitStatus = "Scaled / Mini-Deployment Fit";
         budgetFitColor  = "amber";
         var fittedLifts = Math.max(8, Math.round((userBudget / estMidPhp) * totalLifts));
         budgetGuidance  = "For a ₱" + Math.round(userBudget).toLocaleString() + " budget, consider a focused " + affordableDays + "-day rapid sortie package (~" + fittedLifts + " high-value lifts) on only the hardest-to-reach zone.";
