@@ -4755,3 +4755,30 @@ body.nav-floating #navbar {
     grid-template-columns: 1fr !important;
   }
 }
+
+
+/* ── Unified Quick Sample Preset Pills (TIPC & Flight Check) ── */
+.tipc-preset-pill {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #cbd5e1;
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.tipc-preset-pill:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: rgba(2, 132, 199, 0.2);
+}
+
+.tipc-preset-pill.active {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}

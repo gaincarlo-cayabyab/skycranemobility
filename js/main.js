@@ -135,12 +135,12 @@
       function syncSoundLabel() {
         var lbl = btn.querySelector(".sound-lbl");
         if (vid.muted || vid.volume === 0) {
-          if (lbl) lbl.textContent = "Auto-Loop • Tap for Sound 🔊";
+          if (lbl) lbl.textContent = "Tap for Sound 🔊";
           btn.setAttribute("aria-pressed", "false");
           btn.style.borderColor = "rgba(56,189,248,0.35)";
           btn.style.color = "#bae6fd";
         } else {
-          if (lbl) lbl.textContent = "Sound On • Auto-Loop 🔊";
+          if (lbl) lbl.textContent = "Sound On 🔊";
           btn.setAttribute("aria-pressed", "true");
           btn.style.borderColor = "rgba(249,115,22,0.65)";
           btn.style.color = "#fed7aa";

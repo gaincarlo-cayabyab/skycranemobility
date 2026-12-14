@@ -487,8 +487,9 @@
     if (!inputPanels || !sliderPanels) return;
 
     function refreshTIPC() {
-      var panels   = parseInt(inputPanels.value, 10) || 240;
-      var terrain  = selectTerrain ? selectTerrain.value : "steep";
+      var panels   = Math.max(10, parseInt(inputPanels.value, 10) || 240);
+      var terrain  = selectTerrain ? selectTerrain.value : "luzon-highland-cordillera";
+      var mult     = terrainMultipliers[terrain] || terrainMultipliers["luzon-highland-cordillera"] || terrainMultipliers.steep;
       var roadCost = inputRoads ? (parseFloat(inputRoads.value) || 0) : 300000;
 
       var result = calculateTIPC({
@@ -497,14 +498,19 @@
         roadCost   : roadCost
       });
 
-      // Update Net Savings Banner
-      var netSavingsEl = document.getElementById("tipc-val-net-savings");
-      var savingsPctEl = document.getElementById("tipc-val-savings-pct");
-      var daysSavedEl  = document.getElementById("tipc-val-days-saved");
-      var flightsEl    = document.getElementById("tipc-val-flights");
+      // Update Net Savings Banner & Plain-Language Translations
+      var netSavingsEl  = document.getElementById("tipc-val-net-savings");
+      var savingsPctEl  = document.getElementById("tipc-val-savings-pct");
+      var daysSavedEl   = document.getElementById("tipc-val-days-saved");
+      var flightsEl     = document.getElementById("tipc-val-flights");
+      var scopeMetaEl   = document.getElementById("tipc-val-scope-meta");
       var terrainDescEl = document.getElementById("tipc-terrain-description");
       if (terrainDescEl && mult && mult.challenge) {
         terrainDescEl.textContent = mult.challenge;
+      }
+      if (scopeMetaEl) {
+        var kwp = (panels * 0.55).toFixed(0);
+        scopeMetaEl.textContent = "≈ " + kwp + " kWp • " + (result.inputs.totalCargoKg / 1000).toFixed(1) + " Tons • " + result.skycrane.totalFlights + " Drone Lifts";
       }
 
       if (netSavingsEl) {
@@ -553,9 +559,19 @@
       // CTA Link with prefilled params
       var ctaBtn = document.getElementById("btn-tipc-consult-cta");
       if (ctaBtn) {
-        var query = "?panels=" + panels + "&terrain=" + encodeURIComponent(terrain) + "&savings=" + Math.round(result.impact.netSavings);
+        var locName = (mult && mult.name) ? mult.name : terrain;
+        var summary = panels + " Units (" + (result.inputs.totalCargoKg / 1000).toFixed(1) + " Tons) | Avoided Road: ₱" + Math.round(roadCost).toLocaleString() + " | Projected Net Savings: ₱" + Math.round(result.impact.netSavings).toLocaleString();
+        var query = "?subject=" + encodeURIComponent("Cost & Flight Feasibility Quote") + "&location=" + encodeURIComponent(locName) + "&scope=" + encodeURIComponent(summary);
         ctaBtn.setAttribute("href", "contact.html" + query);
       }
+
+      // Active highlight state on quick corridor preset pills
+      document.querySelectorAll(".js-tipc-preset").forEach(function (btn) {
+        var presetTerrain = btn.getAttribute("data-terrain");
+        var isActive = presetTerrain === terrain;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
     }
 
     // Sync input <-> slider for panels
@@ -592,11 +608,32 @@
       });
     }
 
-    // Run initial calculation
+    // Quick 1-click location presets inside simplified calculator
+    document.querySelectorAll(".js-tipc-preset").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var t = btn.getAttribute("data-terrain");
+        var p = btn.getAttribute("data-panels");
+        if (t && selectTerrain) {
+          selectTerrain.value = t;
+          var mult = terrainMultipliers[t] || terrainMultipliers["luzon-highland-cordillera"] || terrainMultipliers.steep;
+          if (mult && mult.defaultRoad !== undefined && inputRoads && sliderRoads) {
+            inputRoads.value = mult.defaultRoad;
+            sliderRoads.value = mult.defaultRoad;
+          }
+        }
+        if (p && inputPanels && sliderPanels) {
+          inputPanels.value = p;
+          sliderPanels.value = p;
+        }
+        refreshTIPC();
+      });
+    });
+
+    // Run initial calculation immediately
     refreshTIPC();
   }
 
-  /* ── 5. Flight Feasibility UI Helper ──────────────────────── */
+  /* ── 5. Live Flight Feasibility UI Helper (Zero Extra Clicks) ── */
   function initFlightFeasibilityUI() {
     var btn = document.getElementById("calc-evaluate-btn");
     var weightInput   = document.getElementById("input-payload-weight");
@@ -604,22 +641,11 @@
     var altInput      = document.getElementById("input-altitude");
     var altSlider     = document.getElementById("slider-altitude");
 
-    // Sync weight input & slider
-    if (weightInput && weightSlider) {
-      weightSlider.addEventListener("input", function () { weightInput.value = this.value; });
-      weightInput.addEventListener("input", function () { weightSlider.value = this.value; });
-    }
-    // Sync altitude input & slider
-    if (altInput && altSlider) {
-      altSlider.addEventListener("input", function () { altInput.value = this.value; });
-      altInput.addEventListener("input", function () { altSlider.value = this.value; });
-    }
+    if (!weightInput && !altInput) return;
 
-    if (!btn) return;
-
-    btn.addEventListener("click", function () {
-      var weight   = parseFloat((document.getElementById("input-payload-weight") || {}).value) || 0;
-      var altitude = parseFloat((document.getElementById("input-altitude") || {}).value) || 0;
+    function runLiveCheck() {
+      var weight   = parseFloat((weightInput || {}).value) || 0;
+      var altitude = parseFloat((altInput || {}).value) || 0;
       var result   = evaluateFlightFeasibility(weight, altitude);
 
       var panel    = document.getElementById("calc-result-panel");
@@ -632,8 +658,15 @@
 
       if (panel) panel.classList.remove("hidden");
       if (badge) {
-        badge.className = "result-badge " + result.badgeColor;
-        badge.textContent = result.status;
+        var styleMap = {
+          success: "background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);color:#34D399;",
+          warning: "background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);color:#FBBF24;",
+          error:   "background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.35);color:#F87171;",
+          invalid: "background:rgba(251,191,36,0.14);border:1px solid rgba(251,191,36,0.35);color:#FBBF24;"
+        };
+        badge.className = "result-badge";
+        badge.style.cssText = styleMap[result.severity] || styleMap.invalid;
+        badge.textContent = "● " + result.status;
       }
       if (msgEl) msgEl.textContent = result.message;
 
@@ -644,7 +677,28 @@
       if (pPct) pPct.textContent = pUsage + "%";
       if (aBar) aBar.style.width = aUsage + "%";
       if (aPct) aPct.textContent = aUsage + "%";
+    }
+
+    if (weightInput && weightSlider) {
+      weightSlider.addEventListener("input", function () { weightInput.value = this.value; runLiveCheck(); });
+      weightInput.addEventListener("input", function () { weightSlider.value = Math.min(150, parseFloat(this.value) || 0); runLiveCheck(); });
+    }
+    if (altInput && altSlider) {
+      altSlider.addEventListener("input", function () { altInput.value = this.value; runLiveCheck(); });
+      altInput.addEventListener("input", function () { altSlider.value = Math.min(8000, parseFloat(this.value) || 0); runLiveCheck(); });
+    }
+    document.querySelectorAll(".js-flight-preset").forEach(function (presetBtn) {
+      presetBtn.addEventListener("click", function () {
+        var w = presetBtn.getAttribute("data-weight");
+        var a = presetBtn.getAttribute("data-alt");
+        if (w && weightInput && weightSlider) { weightInput.value = w; weightSlider.value = w; }
+        if (a && altInput && altSlider) { altInput.value = a; altSlider.value = a; }
+        runLiveCheck();
+      });
     });
+
+    if (btn) btn.addEventListener("click", runLiveCheck);
+    runLiveCheck();
   }
 
   /* ── 6. Exports & Auto-Init ───────────────────────────────── */

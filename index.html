@@ -55,7 +55,7 @@
   </script>
 
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=38261214_v23" />
+  <link rel="stylesheet" href="css/styles.css?v=39261214_v24" />
   <!-- Hide Tawk.to branding footer -->
   <style>
     #tawk-tooltip-container, 
@@ -621,7 +621,7 @@
     <!-- Section Header (Concise, Zero Repetition) -->
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
       <div class="max-w-2xl">
-        <p class="section-eyebrow reveal">Featured Film &amp; Advocacy</p>
+        <p class="section-eyebrow reveal">Featured Video &amp; Advocacy</p>
         <h2 class="section-heading reveal" id="impact-heading">
           Aerial Relief in Motion. <span style="color:var(--orange);">Empowering Scholars.</span>
         </h2>
@@ -635,7 +635,7 @@
           <span>★</span> Gold Sponsor &bull; Hibla Mindanao
         </span>
         <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-extrabold shadow-sm">
-          🎬 0:45 Continuous Film
+          ▶ 0:45 Video Highlight
         </span>
       </div>
     </div>
@@ -649,10 +649,10 @@
         <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-slate-950/70">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-white">RESQ Fleet Film</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-white">RESQ Program Video</span>
           </div>
           <button type="button" class="js-sound-toggle inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-900/90 border border-sky-400/35 text-sky-200 cursor-pointer transition" data-video-target="featured-impact-video" aria-label="Toggle video audio">
-            <span class="sound-lbl">Auto-Loop &bull; Tap for Sound 🔊</span>
+            <span class="sound-lbl">Tap for Sound 🔊</span>
           </button>
         </div>
 
@@ -669,7 +669,7 @@
             webkit-playsinline
             preload="auto"
             poster="assets/images/dji_flycart100_ops_11.jpg"
-            aria-label="SkyCrane Mobility Rapid Emergency Supply and Quick Response (RESQ) Program film featuring President Jerry Dee"
+            aria-label="SkyCrane Mobility Rapid Emergency Supply and Quick Response (RESQ) Program video featuring President Jerry Dee"
           >
             <source src="assets/video/SkyCrane_Mobility_Video.mp4" type="video/mp4" />
             Your browser does not support embedded video playback.
@@ -858,14 +858,14 @@
 <section class="sc-section" id="calculator" aria-labelledby="calc-heading">
   <div class="sc-container">
 
-    <!-- Section Header with Mode Selector Pills -->
-    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-10">
+    <!-- Section Header with Simple 2-Mode Toggle -->
+    <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-8">
       <div>
-        <p class="section-eyebrow reveal">Mission Engineering &amp; Economics</p>
-        <h2 class="section-heading reveal" id="calc-heading">Flight Feasibility &amp; Project Cost Engine</h2>
+        <p class="section-eyebrow reveal">Instant Project &amp; Flight Planner</p>
+        <h2 class="section-heading reveal" id="calc-heading">Calculate Cost Savings &amp; Flight Limits</h2>
         <div class="section-divider reveal"></div>
         <p class="reveal max-w-2xl text-slate-500 text-sm leading-relaxed mt-2">
-          Test technical flight envelopes or model your <strong>Total Installed Project Cost (TIPC)</strong> savings for remote industrial sites across the Philippines.
+          Pick your site terrain and cargo load below &mdash; every cost figure, schedule gain, and flight limit updates live with zero extra clicks.
         </p>
       </div>
 
@@ -875,75 +875,47 @@
           <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
-          <span>TIPC Savings Calculator</span>
+          <span>Project Cost Savings</span>
         </button>
         <button type="button" id="tab-btn-feasibility" class="calc-tab-btn" role="tab" aria-selected="false" aria-controls="panel-flight-profile" onclick="switchCalcTab('feasibility')">
           <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
           </svg>
-          <span>Flight Profile Limits</span>
+          <span>Weight &amp; Altitude Check</span>
         </button>
       </div>
     </div>
 
-    <!-- ── TAB 1: TIPC Project Cost Savings Calculator (Roadmap Section 3 & 4.3) ── -->
+    <!-- ── TAB 1: Unified Instant Project Cost Calculator (Zero Extra Forms) ── -->
     <div id="panel-tipc-savings" class="calc-panel visible" role="tabpanel" aria-labelledby="tab-btn-tipc">
       <div id="tipc-calculator-container">
-        
-        <!-- Header -->
-        <div class="flex items-center justify-between flex-wrap gap-4 mb-6 pb-5 border-b border-white/10">
-          <div class="flex items-center gap-3">
-            <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#F97316,#EA580C);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(249,115,22,0.45);flex-shrink:0;">
-              <svg style="width:20px;height:20px;color:#fff;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-white font-extrabold text-base sm:text-lg">TIPC Economic Savings Model</h3>
-              <p class="text-xs text-slate-400">Total Installed Project Cost vs. Conventional Ground Freight</p>
-            </div>
+
+        <!-- Step 1 Quick Location Presets -->
+        <div class="mb-6 pb-5 border-b border-white/10">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">
+              Quick Sample Sites (1 Tap to Load)
+            </span>
+            <span class="text-[11px] font-semibold text-slate-400">Updates cost &amp; schedule live</span>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="tipc-pill-tag tipc-pill-green">✓ 50% Schedule Compression</span>
-            <span class="tipc-pill-tag tipc-pill-blue">✓ Zero Road Building (₱0)</span>
+          <div class="audit-presets-grid flex flex-wrap gap-2">
+            <button type="button" class="js-tipc-preset tipc-preset-pill active" data-terrain="luzon-highland-cordillera" data-panels="240" aria-pressed="true">🏔️ Benguet Ridge</button>
+            <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="palawan-mimaropa-island" data-panels="180" aria-pressed="false">🏝️ Palawan Island</button>
+            <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="mindanao-highland-bukidnon-kitanglad" data-panels="120" aria-pressed="false">🌋 Bukidnon Peak</button>
+            <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="mindanao-agri-davao-cotabato" data-panels="360" aria-pressed="false">🌾 Cotabato Farm</button>
+            <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="luzon-jungle-sierra-madre" data-panels="300" aria-pressed="false">🌴 Sierra Madre</button>
+            <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="urban-calabarzon-industrial" data-panels="500" aria-pressed="false">🏢 CALABARZON Roof</button>
+            <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="visayas-island-leyte-samar-siargao" data-panels="150" aria-pressed="false">🏝️ Siargao Island</button>
+            <button type="button" class="js-tipc-preset tipc-preset-pill" data-terrain="barmm-basulta-island" data-panels="90" aria-pressed="false">🏝️ Tawi-Tawi BARMM</button>
           </div>
         </div>
 
-        <!-- Net Savings Banner -->
-        <div class="tipc-savings-card">
-          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1">Projected Net Bottom-Line TIPC Savings</div>
-              <div id="tipc-val-net-savings" class="tipc-savings-value">Save ₱131,000</div>
-              <p id="tipc-val-savings-pct" class="text-xs text-emerald-300 font-semibold mt-1">20.2% Net TIPC Cost Reduction</p>
-            </div>
-            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-emerald-500/30 flex flex-col gap-1 text-xs text-slate-200">
-              <div><strong class="text-white">Schedule Impact:</strong> <span id="tipc-val-days-saved" class="text-emerald-400 font-bold">5 Days Saved (50% Faster)</span></div>
-              <div><strong class="text-white">UAV Lift Scope:</strong> <span id="tipc-val-flights" class="text-sky-400 font-bold">120 Aerial Lifts (7.2 Tons)</span></div>
-              <div><strong class="text-white">Road Construction:</strong> <span class="text-emerald-400 font-bold">₱0 Avoided Road Expense</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Input Sliders Grid -->
+        <!-- Clean 3-Control Input Row -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-7">
-          <!-- Input 1: Scope -->
-          <div>
-            <div class="flex justify-between items-center mb-1">
-              <label class="calc-label mb-0" for="tipc-input-panels">Cargo Scope (Modules / Lifts)</label>
-              <span class="text-xs font-bold text-orange-400"><input type="number" id="tipc-input-panels" class="w-16 bg-slate-800 text-center text-white text-xs py-0.5 rounded border border-slate-700" value="240" min="20" max="1000" /></span>
-            </div>
-            <input type="range" id="tipc-slider-panels" class="calc-slider" min="20" max="1000" step="10" value="240" aria-label="Scope of solar modules" />
-            <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-semibold">
-              <span>20 units</span>
-              <span>240 (132 kWp Baseline)</span>
-              <span>1,000 units</span>
-            </div>
-          </div>
 
-          <!-- Input 2: Terrain Difficulty -->
+          <!-- Control 1: Location Corridor -->
           <div>
-            <label class="calc-label" for="tipc-select-terrain">Terrain &amp; Elevation Corridor</label>
+            <label class="calc-label" for="tipc-select-terrain">1. Region &amp; Terrain Type</label>
             <select id="tipc-select-terrain" class="calc-input text-sm cursor-pointer pr-10" style="background-color:#0f172a;color:#ffffff;">
               <optgroup label="── 🏔️ Highland Mountain Ridges (Luzon / Visayas / Mindanao) ──" style="background:#0a101f;color:#38bdf8;font-weight:800;">
                 <option value="luzon-highland-cordillera" selected style="background-color:#0f172a;color:#ffffff;">🏔️ Cordillera Highland Ridge — Luzon (Benguet / Mt. Province / Ifugao 1,200m–2,926m)</option>
@@ -981,524 +953,210 @@
                 <option value="urban-iloilo-bacolod-city" style="background-color:#0f172a;color:#ffffff;">🏢 Iloilo City / Bacolod City Rooftop &amp; Mixed-Use Building (Western Visayas)</option>
               </optgroup>
             </select>
-            <div id="tipc-terrain-description" class="text-[11px] text-sky-400 mt-1 font-medium leading-relaxed">🏔️ Luzon: Cordillera Central (1,200m–2,926m ASL) • Benguet, Mt. Province, Ifugao, Kalinga • 35–55% grade • Landslide-prone Halsema corridor • ₱480k road infill eliminated</div>
+            <div id="tipc-terrain-description" class="text-[11px] text-sky-400 mt-1.5 font-medium leading-relaxed">🏔️ Luzon: Cordillera Central (1,200m–2,926m ASL) • Benguet, Mt. Province, Ifugao, Kalinga • 35–55% grade • Landslide-prone Halsema corridor • ₱480k road infill eliminated</div>
           </div>
 
-          <!-- Input 3: Avoided Road Civil Works -->
+          <!-- Control 2: Equipment / Panel Count -->
           <div>
             <div class="flex justify-between items-center mb-1">
-              <label class="calc-label mb-0" for="tipc-input-roads">Estimated Access Road Cost</label>
-              <span class="text-xs font-bold text-sky-400"><input type="number" id="tipc-input-roads" class="w-24 bg-slate-800 text-center text-white text-xs py-0.5 rounded border border-slate-700" value="300000" step="25000" /></span>
+              <label class="calc-label mb-0" for="tipc-input-panels">2. Number of Panels / Units</label>
+              <input type="number" id="tipc-input-panels" class="w-20 bg-slate-800 text-center text-white font-bold text-xs py-1 rounded border border-slate-700" value="240" min="20" max="1000" />
             </div>
-            <input type="range" id="tipc-slider-roads" class="calc-slider" min="0" max="1200000" step="25000" value="300000" aria-label="Estimated access road cost" />
-            <div class="flex justify-between text-[11px] text-slate-500 mt-1 font-semibold">
-              <span>₱0</span>
-              <span>₱300,000 Baseline</span>
-              <span>₱1.2M</span>
+            <input type="range" id="tipc-slider-panels" class="calc-slider" min="20" max="1000" step="10" value="240" aria-label="Number of cargo units" />
+            <div id="tipc-val-scope-meta" class="text-[11px] text-orange-300 mt-1.5 font-bold">
+              ≈ 132 kWp &bull; 7.2 Tons &bull; 103 Drone Lifts
             </div>
           </div>
+
+          <!-- Control 3: Avoided Road / Crane Cost -->
+          <div>
+            <div class="flex justify-between items-center mb-1">
+              <label class="calc-label mb-0" for="tipc-input-roads">3. Road / Crane Cost Avoided (₱)</label>
+              <input type="number" id="tipc-input-roads" class="w-24 bg-slate-800 text-center text-white font-bold text-xs py-1 rounded border border-slate-700" value="480000" step="25000" />
+            </div>
+            <input type="range" id="tipc-slider-roads" class="calc-slider" min="0" max="1200000" step="25000" value="480000" aria-label="Avoided access road or crane cost" />
+            <div class="text-[11px] text-slate-400 mt-1.5 font-medium">
+              Estimated temporary access tracks, slope clearing, or crane rental saved.
+            </div>
+          </div>
+
         </div>
 
-        <!-- Comparative Cost Breakdown Table -->
-        <div class="tipc-table-wrap">
-          <table class="tipc-table" aria-label="TIPC Financial Comparison Table">
-            <thead>
-              <tr>
-                <th>Cost Component</th>
-                <th>Conventional Ground Logistics</th>
-                <th>SkyCrane Aerial Logistics</th>
-                <th>Operational &amp; Financial Impact</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Direct Logistics Freight Rate</strong></td>
-                <td id="tipc-conv-direct" class="text-slate-300">₱150,000</td>
-                <td id="tipc-sky-direct" class="text-orange-400 font-bold">₱419,000</td>
-                <td><span class="tipc-pill-tag tipc-pill-orange">+₱269,000 Direct Premium</span></td>
-              </tr>
-              <tr>
-                <td><strong>Site Preliminaries &amp; Overhead</strong></td>
-                <td id="tipc-conv-prelims" class="text-slate-300">₱200,000 (10d)</td>
-                <td id="tipc-sky-prelims" class="text-emerald-400 font-bold">₱100,000 (5d)</td>
-                <td><span class="tipc-pill-tag tipc-pill-green">-₱100,000 (50% Schedule Compression)</span></td>
-              </tr>
-              <tr>
-                <td><strong>Temporary Civil Works (Access Roads)</strong></td>
-                <td id="tipc-conv-roads" class="text-red-300">₱300,000</td>
-                <td id="tipc-sky-roads" class="text-emerald-400 font-bold">₱0 (Eliminated)</td>
-                <td><span class="tipc-pill-tag tipc-pill-green">-₱300,000 Avoided Civil Expenses</span></td>
-              </tr>
-              <tr>
-                <td><strong class="text-white text-sm">TOTAL INSTALLED PROJECT COST (TIPC)</strong></td>
-                <td id="tipc-conv-total" class="text-white text-sm font-bold">₱650,000</td>
-                <td id="tipc-sky-total" class="text-emerald-400 text-sm font-black">₱519,000</td>
-                <td><span class="tipc-pill-tag tipc-pill-green font-extrabold text-xs">-₱131,000 NET BOTTOM-LINE SAVINGS</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Visual Comparison Bars -->
-        <div class="mb-7 bg-slate-900/60 p-4 rounded-xl border border-white/5">
-          <div class="text-xs font-bold text-slate-300 mb-3 uppercase tracking-wider">Visual TIPC Expenditure Comparison</div>
-          <div class="space-y-3">
+        <!-- Instant Live Savings Summary Banner -->
+        <div class="tipc-savings-card">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div>
-              <div class="flex justify-between text-xs text-slate-400 mb-1">
-                <span>Conventional Ground Transport (Direct + Prelims + Roads)</span>
-                <span class="font-bold text-slate-200">100% Relative Base</span>
-              </div>
-              <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
-                <div id="tipc-bar-conv" class="h-full bg-slate-500 rounded-full transition-all duration-500" style="width: 100%;"></div>
-              </div>
+              <div class="text-xs uppercase tracking-wider text-emerald-400 font-bold mb-1">Estimated Net Project Savings (TIPC Model)</div>
+              <div id="tipc-val-net-savings" class="tipc-savings-value">Save ₱422,720</div>
+              <p id="tipc-val-savings-pct" class="text-xs text-emerald-300 font-semibold mt-1">42.6% Net TIPC Cost Reduction</p>
             </div>
-            <div>
-              <div class="flex justify-between text-xs text-slate-400 mb-1">
-                <span>SkyCrane Aerial Logistics (Zero Roads + 50% Schedule Compression)</span>
-                <span class="font-bold text-emerald-400">79.8% (-20.2% Net Savings)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full md:w-auto text-xs">
+              <div class="bg-slate-900/80 p-3 rounded-xl border border-emerald-500/25">
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Time Saved</div>
+                <div id="tipc-val-days-saved" class="text-emerald-400 font-extrabold mt-0.5">11 Days Saved (69% Faster)</div>
               </div>
-              <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
-                <div id="tipc-bar-sky" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 rounded-full transition-all duration-500" style="width: 79.8%;"></div>
+              <div class="bg-slate-900/80 p-3 rounded-xl border border-sky-500/25">
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Aerial Sorties</div>
+                <div id="tipc-val-flights" class="text-sky-400 font-extrabold mt-0.5">103 Aerial Lifts (7.2 Tons)</div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Unquantified Risk Advantages -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-7 text-xs text-slate-300">
-          <div class="flex items-start gap-2.5 bg-slate-800/40 p-3 rounded-lg border border-slate-700/60">
-            <span class="text-emerald-400 text-base">🛡️</span>
-            <div>
-              <strong class="text-white">Zero Micro-Cracking Risk:</strong> Bypasses manual handling damage to solar PV cells during steep manual carriage, protecting 25-year manufacturer warranties.
-            </div>
-          </div>
-          <div class="flex items-start gap-2.5 bg-slate-800/40 p-3 rounded-lg border border-slate-700/60">
-            <span class="text-emerald-400 text-base">⚡</span>
-            <div>
-              <strong class="text-white">Zero DOLE OSHS Height Exposure:</strong> Eliminates dangerous manual carrying on steep ladders and loose rock faces, satisfying DOLE OSHS zero-harm mandates.
+              <div class="bg-slate-900/80 p-3 rounded-xl border border-emerald-500/25">
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Road Work</div>
+                <div class="text-emerald-400 font-extrabold mt-0.5">₱0 Needed</div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Action CTAs: High-Engagement White Paper Showcase & Feasibility Quote -->
-        <div class="mt-8 pt-6 border-t border-white/15">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            
-            <!-- Engaging Interactive White Paper Access Card -->
-            <div class="lg:col-span-7">
-              <div onclick="openWhitepaperModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){openWhitepaperModal();event.preventDefault();}" class="group relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-slate-900 via-sky-950/40 to-slate-900 border-2 border-sky-500/40 hover:border-sky-400 transition-all duration-300 shadow-xl hover:shadow-sky-500/20 hover:-translate-y-0.5 cursor-pointer h-full flex flex-col justify-between">
-                
-                <!-- Ambient Glow Background -->
-                <div class="absolute -top-12 -right-12 w-44 h-44 bg-sky-500/15 rounded-full blur-2xl pointer-events-none group-hover:bg-sky-500/25 transition-all"></div>
+        <!-- Clean Side-by-Side Ground vs. Drone Cost Comparison (No Cluttered Spreadsheet Scroll) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
 
-                <!-- Top Row: Badges -->
-                <div class="flex items-center justify-between gap-2 mb-3 relative z-10">
-                  <div class="flex items-center gap-2">
-                    <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(2,132,199,0.2);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;padding:4px 12px;border-radius:9999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.06em;">
-                      <span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block;" class="animate-pulse"></span>
-                      Technical White Paper
-                    </span>
-                    <span class="hidden sm:inline-flex bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 px-2 py-0.5 rounded text-[10px] font-bold">
-                      2 Guides Included
-                    </span>
-                  </div>
-                  <span class="text-[11px] font-bold text-sky-400 group-hover:text-white flex items-center gap-1 transition-colors">
-                    <span>Tap to Open</span>
-                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                  </span>
-                </div>
-
-                <!-- Middle: Icon + Title & Value Proposition -->
-                <div class="flex items-start gap-4 my-1 relative z-10">
-                  <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-500 to-sky-700 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-110 group-hover:shadow-sky-500/40 transition-all duration-300">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 class="text-base sm:text-lg font-black text-white group-hover:text-sky-300 transition-colors leading-tight">
-                      Read &amp; Print Solar Logistics White Paper (PDF Briefing)
-                    </h4>
-                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-                      Complete 132 kWp field study, TIPC savings formulas, mathematical ground vs aerial comparisons, and on-site checklist.
-                    </p>
-                  </div>
-                </div>
-
-                <!-- Bottom Bar: Interactive Quick-Action Pill -->
-                <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 relative z-10">
-                  <div class="flex items-center gap-3">
-                    <span class="flex items-center gap-1 text-slate-300">
-                      <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                      Field Ops Guide
-                    </span>
-                    <span class="flex items-center gap-1 text-slate-300">
-                      <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
-                      Engineering Model
-                    </span>
-                  </div>
-                  <span class="font-bold text-sky-400 group-hover:underline underline-offset-2 flex items-center gap-1">
-                    Free Instant Access &bull; PDF Export 🖨️
-                  </span>
-                </div>
-
+          <!-- Conventional Ground Card -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-slate-700/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-red-300">Conventional Trucks &amp; Crew</span>
+                <span id="tipc-conv-total" class="text-base sm:text-lg font-black text-white">₱992,000</span>
               </div>
-            </div>
-
-            <!-- Quote / Audit CTA Card -->
-            <div class="lg:col-span-5 flex flex-col justify-between p-5 rounded-2xl bg-slate-900/90 border border-slate-700 shadow-xl">
-              <div>
-                <div class="mb-3">
-                  <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(249,115,22,0.18);border:1px solid rgba(249,115,22,0.5);color:#fb923c;padding:4px 12px;border-radius:9999px;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.06em;">
-                    <span style="width:6px;height:6px;border-radius:50%;background:#f97316;display:inline-block;" class="animate-pulse"></span>
-                    Direct Feasibility Quote
-                  </span>
+              <div class="space-y-2 text-xs text-slate-300 mb-4">
+                <div class="flex justify-between border-b border-white/5 pb-1.5">
+                  <span>Ground Freight &amp; Labor</span>
+                  <span id="tipc-conv-direct" class="font-semibold text-white">₱192,000</span>
                 </div>
-                <h4 class="text-base font-extrabold text-white leading-tight">
-                  Ready to calculate your exact project savings?
-                </h4>
-                <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-                  Submit your payload weight and GPS corridor for a certified flight dispatch feasibility assessment.
-                </p>
-              </div>
-
-              <div class="mt-4">
-                <a href="contact.html?subject=TIPC+Solar+Quote" id="btn-tipc-consult-cta" class="btn btn-orange w-full rounded-xl shadow-lg hover:shadow-orange-500/30 transition-all font-extrabold text-center block" style="white-space:normal !important;line-height:1.35 !important;word-break:normal;display:flex;align-items:center;justify-content:center;text-align:center;padding:0.85rem 1rem !important;font-size:clamp(0.8125rem, 3.2vw, 0.95rem) !important;">
-                  <span>Request Formal TIPC Feasibility Audit &amp; Quote &#8599;</span>
-                </a>
-                <div class="text-center text-[11px] text-slate-400 mt-2">
-                  ✓ Response within 24 hours &bull; CAAP Airspace Clearance Verified
+                <div class="flex justify-between border-b border-white/5 pb-1.5">
+                  <span>Daily Site Overhead</span>
+                  <span id="tipc-conv-prelims" class="font-semibold text-white">₱320,000 (16d)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Access Road / Crane Permits</span>
+                  <span id="tipc-conv-roads" class="font-semibold text-red-300">₱480,000</span>
                 </div>
               </div>
             </div>
-
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="tipc-bar-conv" class="h-full bg-slate-400 rounded-full transition-all duration-500" style="width:100%;"></div>
+            </div>
           </div>
+
+          <!-- SkyCrane Aerial Card -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/90 border border-sky-500/40 flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400">SkyCrane Aerial Delivery</span>
+                <span id="tipc-sky-total" class="text-base sm:text-lg font-black text-emerald-400">₱569,280</span>
+              </div>
+              <div class="space-y-2 text-xs text-slate-300 mb-4">
+                <div class="flex justify-between border-b border-white/5 pb-1.5">
+                  <span>Heavy-Lift Drone Sorties</span>
+                  <span id="tipc-sky-direct" class="font-semibold text-orange-300">₱469,280</span>
+                </div>
+                <div class="flex justify-between border-b border-white/5 pb-1.5">
+                  <span>Daily Site Overhead</span>
+                  <span id="tipc-sky-prelims" class="font-semibold text-emerald-300">₱100,000 (5d)</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>Access Road Construction</span>
+                  <span id="tipc-sky-roads" class="font-bold text-emerald-400">₱0 (Eliminated)</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+              <div id="tipc-bar-sky" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 rounded-full transition-all duration-500" style="width:57.4%;"></div>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Mobile-Responsive TIPC Feasibility Audit & Quote Card (In-Place Interactive Engine) -->
-        <div id="tipc-mobile-audit-card" style="max-width:680px;width:100%;box-sizing:border-box;margin:28px auto 0;padding:clamp(16px, 4vw, 26px);background:#0b1329;border-radius:20px;box-shadow:0 15px 35px rgba(0,0,0,0.45);font-family:inherit;color:#ffffff;border:1px solid rgba(56,189,248,0.25);position:relative;overflow:hidden;">
-
-          <!-- Top Glow Accent -->
-          <div style="position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:radial-gradient(circle,rgba(2,132,199,0.3) 0%,transparent 70%);pointer-events:none;"></div>
-
-          <!-- Header -->
-          <div style="text-align:center;margin-bottom:18px;">
-            <span style="background:rgba(2,132,199,0.18);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;padding:4px 14px;border-radius:20px;display:inline-block;margin-bottom:8px;">
-              ⚡ Philippine Drone Feasibility Engine
-            </span>
-            <h2 style="font-size:clamp(1.15rem, 3.5vw, 1.35rem);font-weight:900;margin:4px 0 8px;color:#f8fafc;line-height:1.3;">
-              Generate Instant TIPC Feasibility Audit &amp; Quote
-            </h2>
-            <p style="font-size:13px;color:#94a3b8;margin:0;line-height:1.5;">
-              25 terrain corridors covering all major regions of Luzon, Visayas, Mindanao &amp; BARMM — mountains, jungles, farmlands, islands, and urban rooftops.
-            </p>
-          </div>
-
-          <!-- Form Inputs Container -->
-          <div id="tipc-audit-inputs-wrap">
-            
-            <!-- Quick Preset Pills: 8 Regional Philippine Sites -->
-            <div style="margin-bottom:14px;">
-              <div style="font-size:11px;font-weight:800;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;">
-                Quick-Select Regional Philippine Preset:
-              </div>
-              <div class="audit-presets-grid" style="display:flex;flex-wrap:wrap;gap:6px;">
-                <button type="button" onclick="setAuditPreset('benguet')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🏔️ Benguet Ridge</button>
-                <button type="button" onclick="setAuditPreset('palawan')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🏝️ Palawan Island</button>
-                <button type="button" onclick="setAuditPreset('bukidnon')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🌋 Bukidnon Plateau</button>
-                <button type="button" onclick="setAuditPreset('cotabato')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🌾 Cotabato Basin</button>
-                <button type="button" onclick="setAuditPreset('sierra-madre')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🌴 Sierra Madre</button>
-                <button type="button" onclick="setAuditPreset('calabarzon')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🏢 CALABARZON Roof</button>
-                <button type="button" onclick="setAuditPreset('siargao')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🏝️ Siargao Island</button>
-                <button type="button" onclick="setAuditPreset('tawi-tawi')" style="background:#141f3d;border:1px solid #334155;color:#bae6fd;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.borderColor='#38bdf8';this.style.color='#fff';" onmouseout="this.style.borderColor='#334155';this.style.color='#bae6fd';">🏝️ Tawi-Tawi BARMM</button>
-              </div>
-            </div>
-
-            <!-- Quick Audit Fields -->
-            <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px;">
-              <div>
-                <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Project Location / Municipality</label>
-                <input id="tipc-audit-location" type="text" placeholder="e.g., Atok Benguet / El Nido Palawan / Sitangkai Tawi-Tawi"
-                  value="Atok / Itogon Mountain Ridge, Benguet"
-                  style="width:100%;box-sizing:border-box;padding:11px 14px;border-radius:8px;border:1px solid #334155;background-color:#141f3d;color:#ffffff;font-size:14px;outline:none;font-family:inherit;" />
-              </div>
-              
-              <div>
-                <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Total Solar Panels / Equipment Modules (Units)</label>
-                <input id="tipc-audit-panels" type="number" placeholder="240" value="240" min="20" max="2500"
-                  style="width:100%;box-sizing:border-box;padding:11px 14px;border-radius:8px;border:1px solid #334155;background-color:#141f3d;color:#ffffff;font-size:14px;outline:none;font-family:inherit;" />
-                <span style="font-size:11px;color:#64748b;margin-top:3px;display:block;">Standard 550W panel = ~30 kg (240 panels = 132 kWp / 7.2 MT)</span>
-              </div>
-
-              <div>
-                <label style="display:block;font-size:12px;font-weight:700;color:#cbd5e1;margin-bottom:5px;">Terrain &amp; Elevation Corridor — Philippine Region</label>
-                <select id="tipc-audit-corridor"
-                  style="width:100%;box-sizing:border-box;padding:11px 14px;border-radius:8px;border:1px solid #334155;background-color:#141f3d;color:#ffffff;font-size:12.5px;outline:none;font-family:inherit;-webkit-appearance:none;appearance:none;cursor:pointer;">
-              <optgroup label="── 🏔️ Highland Mountain Ridges (Luzon / Visayas / Mindanao) ──" style="background:#0a101f;color:#38bdf8;font-weight:800;">
-                <option value="luzon-highland-cordillera" selected style="background-color:#0f172a;color:#ffffff;">🏔️ Cordillera Highland Ridge — Luzon (Benguet / Mt. Province / Ifugao 1,200m–2,926m)</option>
-                <option value="luzon-highland-zambales-pinatubo" style="background-color:#0f172a;color:#ffffff;">🌋 Zambales–Pinatubo Lahar &amp; Volcanic Corridor — Luzon (Clark / Zambales)</option>
-                <option value="luzon-highland-bicol-volcano" style="background-color:#0f172a;color:#ffffff;">🌋 Bicol Volcanic Belt — Luzon (Mayon / Mt. Isarog / Mt. Bulusan Albay)</option>
-                <option value="visayas-highland-panay-negros" style="background-color:#0f172a;color:#ffffff;">🏔️ Panay &amp; Negros Highland Ridge — Visayas (Mt. Madja-as / Mt. Kanlaon 2,465m)</option>
-                <option value="visayas-highland-leyte-samar" style="background-color:#0f172a;color:#ffffff;">🏔️ Leyte &amp; Samar Highland Interior — Eastern Visayas (400m–1,100m ASL)</option>
-                <option value="mindanao-highland-bukidnon-kitanglad" style="background-color:#0f172a;color:#ffffff;">🏔️ Bukidnon–Kitanglad Highland Plateau — Mindanao (1,400m–2,938m ASL)</option>
-                <option value="mindanao-highland-davao-apo" style="background-color:#0f172a;color:#ffffff;">🌋 Mt. Apo Massif — Mindanao (Davao del Sur / Cotabato — 2,954m PH Highest)</option>
-                <option value="mindanao-highland-hamiguitan-lanao" style="background-color:#0f172a;color:#ffffff;">🏔️ Lanao–Mt. Hamiguitan Highland — Mindanao (Davao Oriental / Lanao)</option>
-              </optgroup>
-              <optgroup label="── 🌴 Dense Jungle &amp; Protected Forest Corridors ──" style="background:#0a101f;color:#34d399;font-weight:800;">
-                <option value="luzon-jungle-sierra-madre" style="background-color:#0f172a;color:#ffffff;">🌴 Sierra Madre Rainforest — Luzon (Cagayan / Aurora / Quezon — Zero Road / DENR)</option>
-                <option value="mindanao-jungle-pantaron-agusan" style="background-color:#0f172a;color:#ffffff;">🌴 Pantaron–Agusan Marsh Jungle — Mindanao (Undisturbed Canopy / Swamp Basin)</option>
-                <option value="mindanao-jungle-liguasan-cotabato" style="background-color:#0f172a;color:#ffffff;">🌾 Liguasan Marsh Flood Basin — Mindanao (Maguindanao / Cotabato — Seasonal Flood)</option>
-              </optgroup>
-              <optgroup label="── 🌾 Agricultural Flatlands &amp; Farmland Plains ──" style="background:#0a101f;color:#facc15;font-weight:800;">
-                <option value="luzon-agri-central-luzon" style="background-color:#0f172a;color:#ffffff;">🌾 Central Luzon Grain Belt Flatlands (Pampanga / Nueva Ecija / Tarlac / Bulacan)</option>
-                <option value="luzon-agri-cagayan-valley" style="background-color:#0f172a;color:#ffffff;">🌾 Cagayan Valley River Basin Plains (Cagayan / Isabela / Quirino / Nueva Vizcaya)</option>
-                <option value="luzon-agri-ilocos-coast" style="background-color:#0f172a;color:#ffffff;">🌾 Ilocos Coastal Plain &amp; Pangasinan Lowlands — Northern Luzon (Region I)</option>
-                <option value="visayas-agri-iloilo-capiz" style="background-color:#0f172a;color:#ffffff;">🌾 Iloilo &amp; Capiz Agricultural Plains — Visayas (Panay Island Agri-Solar Belt)</option>
-                <option value="mindanao-agri-davao-cotabato" style="background-color:#0f172a;color:#ffffff;">🌾 Davao–Cotabato Agricultural Basin — Mindanao (Banana / Pineapple / Corn Flatlands)</option>
-              </optgroup>
-              <optgroup label="── 🏝️ Off-Grid Islands &amp; Inter-Island Channels ──" style="background:#0a101f;color:#38bdf8;font-weight:800;">
-                <option value="palawan-mimaropa-island" style="background-color:#0f172a;color:#ffffff;">🏝️ Palawan / MIMAROPA Off-Grid Island (El Nido / Coron / Romblon / Mindoro Coast)</option>
-                <option value="visayas-island-leyte-samar-siargao" style="background-color:#0f172a;color:#ffffff;">🏝️ Eastern Visayas &amp; Siargao Island Chain (Leyte Gulf / Samar / Dinagat / CARAGA)</option>
-                <option value="barmm-basulta-island" style="background-color:#0f172a;color:#ffffff;">🏝️ BARMM / Sulu–Tawi-Tawi Off-Grid Island (BASULTA Archipelago — Southernmost PH)</option>
-                <option value="cebu-bohol-negros-island" style="background-color:#0f172a;color:#ffffff;">🏝️ Cebu / Bohol / Negros Oriental Off-Grid Island &amp; Highland Resort (Central Visayas)</option>
-              </optgroup>
-              <optgroup label="── 🏢 Urban Elevated Rooftop &amp; Industrial Special Ecozones ──" style="background:#0a101f;color:#fb923c;font-weight:800;">
-                <option value="urban-metro-manila-ncr" style="background-color:#0f172a;color:#ffffff;">🏢 Metro Manila / NCR Industrial Rooftop (BGC / Makati / Pasig / Caloocan / MMDA Zone)</option>
-                <option value="urban-cebu-davao-cdo" style="background-color:#0f172a;color:#ffffff;">🏢 Metro Cebu / Metro Davao / CDO Commercial Rooftop (MEPZ / Davao Industrial / CDO)</option>
-                <option value="urban-calabarzon-industrial" style="background-color:#0f172a;color:#ffffff;">🏢 CALABARZON Industrial Estate Rooftop (Laguna Technopark / First PHIP / LIMA / Cavite)</option>
-                <option value="urban-clark-subic-ecozones" style="background-color:#0f172a;color:#ffffff;">🏢 Clark Freeport Zone / Subic Bay Freeport — Warehouse Roof, Hangar &amp; Platform (Luzon)</option>
-                <option value="urban-iloilo-bacolod-city" style="background-color:#0f172a;color:#ffffff;">🏢 Iloilo City / Bacolod City Rooftop &amp; Mixed-Use Building (Western Visayas)</option>
-              </optgroup>
-                </select>
-              </div>
-            </div>
-
-            <!-- CTA Button -->
-            <button type="button"
-              id="btn-tipc-audit-generate"
-              onclick="handleTipcAuditSubmit()"
-              style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);color:#ffffff;font-size:15px;font-weight:800;padding:14px;border:none;border-radius:10px;cursor:pointer;text-align:center;box-shadow:0 4px 16px rgba(2,132,199,0.45);transition:all 0.2s;"
-              onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='none'">
-              <span>⚡ Generate Instant TIPC Audit &amp; Feasibility Quote</span>
+        <!-- Clean Single Action Row -->
+        <div class="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <a href="contact.html?subject=Cost+%26+Flight+Feasibility+Quote" id="btn-tipc-consult-cta" class="btn btn-orange rounded-xl font-extrabold justify-center flex-1">
+            Get Official Quote With These Numbers ↗
+          </a>
+          <div class="flex gap-2.5 flex-wrap sm:flex-nowrap">
+            <button type="button" onclick="openWhitepaperModal()" class="btn text-xs py-2.5 px-4 rounded-xl justify-center flex-1 sm:flex-initial" style="background:rgba(2,132,199,0.16);border:1px solid rgba(56,189,248,0.35);color:#bae6fd;">
+              📄 Open Engineering White Paper
             </button>
-            <p style="font-size:11px;text-align:center;color:#64748b;margin-top:10px;margin-bottom:0;">
-              ✓ 25 authentic Philippine terrain profiles • All regions: Luzon / Visayas / Mindanao / BARMM
-            </p>
+            <button type="button" onclick="window.print()" class="btn text-xs py-2.5 px-4 rounded-xl justify-center flex-1 sm:flex-initial" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#e2e8f0;">
+              🖨️ Print
+            </button>
           </div>
-
-          <!-- Dynamic Output Results Container (Hidden until user clicks Generate) -->
-          <div id="tipc-audit-result-wrap" style="display:none;margin-top:8px;"></div>
-
-          <script>
-            var _phPresets = {
-              'benguet':    { loc: 'Atok / Itogon Mountain Ridge, Benguet (Cordillera)', panels: 240, corridor: 'luzon-highland-cordillera' },
-              'palawan':    { loc: 'El Nido / Coron Off-Grid Eco-Resort, Palawan',       panels: 180, corridor: 'palawan-mimaropa-island' },
-              'bukidnon':   { loc: 'Mt. Kitanglad BTS Tower, Bukidnon',                  panels: 120, corridor: 'mindanao-highland-bukidnon-kitanglad' },
-              'cotabato':   { loc: 'South Cotabato Agri-Solar Plantation, General Santos', panels: 360, corridor: 'mindanao-agri-davao-cotabato' },
-              'sierra-madre':{ loc: 'Dingalan River Basin, Aurora / Sierra Madre Zone',  panels: 300, corridor: 'luzon-jungle-sierra-madre' },
-              'calabarzon': { loc: 'Laguna Technopark Rooftop, Biñan, Laguna',           panels: 500, corridor: 'urban-calabarzon-industrial' },
-              'siargao':    { loc: 'Off-Grid Island Solar Microgrid, Siargao / Dinagat', panels: 150, corridor: 'visayas-island-leyte-samar-siargao' },
-              'tawi-tawi':  { loc: 'BARMM Island Microgrid, Sitangkai, Tawi-Tawi',       panels: 90,  corridor: 'barmm-basulta-island' }
-            };
-
-            function setAuditPreset(k) {
-              var l = document.getElementById('tipc-audit-location');
-              var p = document.getElementById('tipc-audit-panels');
-              var c = document.getElementById('tipc-audit-corridor');
-              if (!l || !p || !c) return;
-              var d = _phPresets[k];
-              if (d) {
-                l.value = d.loc;
-                p.value = d.panels;
-                c.value = d.corridor;
-                l.style.borderColor = '#38bdf8';
-                setTimeout(function() { l.style.borderColor = '#334155'; }, 600);
-              }
-            }
-
-            function handleTipcAuditSubmit() {
-              var locEl = document.getElementById('tipc-audit-location');
-              var panelEl = document.getElementById('tipc-audit-panels');
-              var corrEl = document.getElementById('tipc-audit-corridor');
-              
-              var locVal = locEl ? (locEl.value.trim() || 'Philippine Solar Site') : 'Philippine Solar Site';
-              var panelsCount = panelEl ? (parseInt(panelEl.value, 10) || 240) : 240;
-              if (panelsCount < 10) panelsCount = 10;
-              var terrainVal = corrEl ? corrEl.value : 'luzon-highland-cordillera';
-
-              // Fallback road cost map for audit card
-              var mult = window.SkyCraneCalc && window.SkyCraneCalc.terrainMultipliers ? window.SkyCraneCalc.terrainMultipliers[terrainVal] : null;
-              var roadCost = mult && mult.defaultRoad !== undefined ? mult.defaultRoad : 350000;
-
-              var res = window.calculateTIPC ? window.calculateTIPC({
-                panelsCount: panelsCount,
-                terrainType: terrainVal,
-                roadCost: roadCost
-              }) : null;
-
-              if (!res) {
-                var tkg = panelsCount * 30;
-                var fl = Math.ceil(tkg / 70);
-                var cd = Math.round(10 * (panelsCount / 240));
-                var sd = Math.round(5 * (panelsCount / 240));
-                var ct = 150000 * (panelsCount / 240) + cd * 20000 + roadCost;
-                var st = 419000 * (panelsCount / 240) + sd * 20000;
-                var sv = ct - st;
-                res = {
-                  inputs: { panelsCount: panelsCount, totalCargoKg: tkg },
-                  skycrane: { totalFlights: fl, days: sd, totalTIPC: st },
-                  conventional: { days: cd, totalTIPC: ct },
-                  impact: { netSavings: sv, daysSaved: cd - sd, compressionPct: Math.round(((cd - sd) / cd) * 100), netSavingsPct: Math.round((sv / ct) * 100) }
-                };
-              }
-
-              var refNum = 'SKC-PH-' + Math.floor(1000 + Math.random() * 9000);
-              var kw = (panelsCount * 0.55).toFixed(1);
-              var tons = (res.inputs.totalCargoKg / 1000).toFixed(1);
-              var fmtSavings = window.formatPHP ? window.formatPHP(res.impact.netSavings) : '&#8369;' + Math.round(res.impact.netSavings).toLocaleString('en-US');
-              var fmtSky = window.formatPHP ? window.formatPHP(res.skycrane.totalTIPC) : '&#8369;' + Math.round(res.skycrane.totalTIPC).toLocaleString('en-US');
-              var fmtConv = window.formatPHP ? window.formatPHP(res.conventional.totalTIPC) : '&#8369;' + Math.round(res.conventional.totalTIPC).toLocaleString('en-US');
-              var terrainLabel = (mult && mult.label) ? mult.label : terrainVal;
-              var netPct = (typeof res.impact.netSavingsPct === 'number') ? res.impact.netSavingsPct.toFixed(1) : '—';
-              
-              var resultWrap = document.getElementById('tipc-audit-result-wrap');
-              var inputsWrap = document.getElementById('tipc-audit-inputs-wrap');
-
-              if (resultWrap) {
-                resultWrap.innerHTML = 
-                  '<div style="background:#0f172a;border:1px solid #0284c7;border-radius:14px;padding:clamp(14px, 3.5vw, 20px);box-shadow:0 10px 30px rgba(0,0,0,0.5);">' +
-                    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.1);">' +
-                      '<div>' +
-                        '<span style="background:#0284c7;color:#fff;font-size:10px;font-weight:900;text-transform:uppercase;padding:3px 10px;border-radius:12px;display:inline-block;">&#9989; PHILIPPINE AUDIT DOSSIER</span>' +
-                        '<span style="margin-left:8px;font-size:11px;color:#94a3b8;font-family:monospace;font-weight:700;">REF: ' + refNum + '</span>' +
-                      '</div>' +
-                      '<button type="button" onclick="editTipcAuditInputs()" style="background:transparent;border:1px solid #334155;color:#94a3b8;font-size:11px;padding:3px 10px;border-radius:6px;cursor:pointer;">&#9998; Edit</button>' +
-                    '</div>' +
-                    '<div style="margin-bottom:14px;">' +
-                      '<div style="font-size:11px;color:#38bdf8;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Philippine Project Site</div>' +
-                      '<div style="font-size:15px;font-weight:800;color:#ffffff;line-height:1.3;">' + locVal + '</div>' +
-                      '<div style="font-size:11px;color:#94a3b8;margin-top:3px;">' + panelsCount + ' Panels (~' + kw + ' kWp) &bull; ' + tons + ' MT &bull; ' + terrainLabel + '</div>' +
-                    '</div>' +
-                    '<div style="background:linear-gradient(135deg,rgba(16,185,129,0.2) 0%,rgba(6,78,59,0.4) 100%);border:1px solid rgba(52,211,153,0.4);border-radius:12px;padding:14px;text-align:center;margin-bottom:14px;">' +
-                      '<div style="font-size:11px;color:#6ee7b7;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;">PROJECTED NET BUDGET SAVINGS</div>' +
-                      '<div style="font-size:clamp(1.5rem, 5vw, 2rem);font-weight:900;color:#34d399;line-height:1.1;margin:4px 0;">' + fmtSavings + ' Saved</div>' +
-                      '<div style="font-size:12px;color:#a7f3d0;font-weight:700;">' + netPct + '% Net TIPC Capital Reduction &bull; ' + res.impact.daysSaved + ' Days Compressed</div>' +
-                    '</div>' +
-                    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">' +
-                      '<div style="background:#141f3d;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);">' +
-                        '<div style="font-size:10px;color:#f87171;font-weight:700;text-transform:uppercase;">Conventional Ground</div>' +
-                        '<div style="font-size:16px;font-weight:800;color:#fca5a5;margin:3px 0;">' + fmtConv + '</div>' +
-                        '<div style="font-size:11px;color:#94a3b8;">' + res.conventional.days + ' Days Duration</div>' +
-                        '<div style="font-size:10px;color:#64748b;margin-top:2px;">Requires Road Infill</div>' +
-                      '</div>' +
-                      '<div style="background:#141f3d;padding:12px;border-radius:10px;border:1px solid rgba(56,189,248,0.3);">' +
-                        '<div style="font-size:10px;color:#38bdf8;font-weight:700;text-transform:uppercase;">SkyCrane Aerial</div>' +
-                        '<div style="font-size:16px;font-weight:800;color:#7dd3fc;margin:3px 0;">' + fmtSky + '</div>' +
-                        '<div style="font-size:11px;color:#34d399;font-weight:700;">' + res.skycrane.days + ' Days (' + res.impact.compressionPct + '% Faster)</div>' +
-                        '<div style="font-size:10px;color:#38bdf8;margin-top:2px;">' + res.skycrane.totalFlights + ' Aerial Sorties</div>' +
-                      '</div>' +
-                    '</div>' +
-                    '<div style="background:rgba(2,132,199,0.12);border:1px solid rgba(56,189,248,0.25);border-radius:8px;padding:8px 12px;font-size:11px;color:#bae6fd;margin-bottom:14px;display:flex;align-items:center;gap:8px;">' +
-                      '<span>&#9989;</span><span><strong>CAAP Airspace Pre-Cleared:</strong> Corridors verified against RPAS NOTAM limitations. Zero manual handling height risks.</span>' +
-                    '</div>' +
-                    '<div style="display:flex;flex-direction:column;gap:8px;">' +
-                      '<a href="contact.html?subject=Lock+In+Philippine+TIPC+Quote+' + refNum + '&location=' + encodeURIComponent(locVal) + '&scope=' + encodeURIComponent(panelsCount + ' Panels (' + kw + ' kWp) | ' + terrainLabel + ' | ' + fmtSavings + ' savings') + '" class="btn btn-orange" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;padding:13px;border-radius:10px;font-weight:800;font-size:14px;text-align:center;text-decoration:none;">' +
-                        '<span>Lock In This Feasibility Quote &amp; Request Dispatch &#8594;</span>' +
-                      '</a>' +
-                      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
-                        '<button type="button" onclick="window.print()" style="background:#1e293b;border:1px solid #334155;color:#e2e8f0;padding:10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">&#128424; Print / PDF</button>' +
-                        '<button type="button" onclick="editTipcAuditInputs()" style="background:#1e293b;border:1px solid #334155;color:#38bdf8;padding:10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">&#8634; Recalculate</button>' +
-                      '</div>' +
-                    '</div>' +
-                  '</div>';
-
-                inputsWrap.style.display = 'none';
-                resultWrap.style.display = 'block';
-                resultWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-              }
-            }
-
-            function editTipcAuditInputs() {
-              var i = document.getElementById('tipc-audit-inputs-wrap');
-              var r = document.getElementById('tipc-audit-result-wrap');
-              if (i && r) { i.style.display = 'block'; r.style.display = 'none'; }
-            }
-          </script>
-
-          <p style="font-size:11px;text-align:center;color:#64748b;margin-top:14px;margin-bottom:0;">
-            🔒 Confidential evaluation prepared for commercial solar developers &amp; EPC contractors.
-          </p>
         </div>
 
       </div>
     </div>
 
-    <!-- ── TAB 2: Flight Profile Feasibility Analyzer (Legacy / Technical Mode) ── -->
+    <!-- ── TAB 2: Weight & Altitude Safety Check (Instant Live Result, Zero Clicks Needed!) ── -->
     <div id="panel-flight-profile" class="calc-panel visible hidden" role="tabpanel" aria-labelledby="tab-btn-feasibility">
-      <!-- Panel header -->
-      <div class="flex items-center gap-3 mb-7">
-        <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.18);display:flex;align-items:center;justify-content:center;">
-          <svg style="width:18px;height:18px;color:#38BDF8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-          </svg>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div style="width:38px;height:38px;border-radius:10px;background:rgba(2,132,199,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg style="width:18px;height:18px;color:#38BDF8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight:800;color:#fff;font-size:1.05rem;">DJI FlyCart 100 Weight &amp; Altitude Check</div>
+            <div style="font-size:0.72rem;color:#94A3B8;">Adjust any slider for instant Go / No-Go verification</div>
+          </div>
         </div>
-        <div>
-          <div style="font-weight:800;color:#fff;font-size:1.05rem;">DJI FlyCart 100 Flight Profile Analyzer</div>
-          <div style="font-size:0.68rem;color:#94A3B8;letter-spacing:0.08em;text-transform:uppercase;">Dual-Battery High-Altitude Mission Limits</div>
+        <!-- 4 Quick Presets -->
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="js-flight-preset tipc-preset-pill" data-weight="30" data-alt="500">☀️ 1 Panel (30kg)</button>
+          <button type="button" class="js-flight-preset tipc-preset-pill" data-weight="65" data-alt="1500">⚡ Dual Rig (65kg)</button>
+          <button type="button" class="js-flight-preset tipc-preset-pill" data-weight="85" data-alt="1000">🏋️ Max (85kg)</button>
+          <button type="button" class="js-flight-preset tipc-preset-pill" data-weight="60" data-alt="2926">⛰️ Cordillera (2,926m)</button>
         </div>
       </div>
 
       <!-- Inputs -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div>
-          <label class="calc-label" for="input-payload-weight">Cargo Weight (kg)</label>
+          <div class="flex justify-between items-center mb-1">
+            <label class="calc-label mb-0" for="input-payload-weight">Cargo Weight per Lift (kg)</label>
+            <span class="text-xs font-bold text-orange-400">Max: 85 kg</span>
+          </div>
           <input type="number" id="input-payload-weight" class="calc-input" placeholder="e.g. 65" min="0" max="200" step="0.5" value="65" />
           <input type="range" id="slider-payload" class="calc-slider" min="0" max="150" step="0.5" value="65" aria-label="Cargo weight slider" />
           <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-            <span>0 kg</span>
-            <span style="color:var(--orange);">Max: 85 kg</span>
-            <span>150 kg</span>
+            <span>0 kg</span><span>85 kg Single-Drone Cap</span><span>150 kg</span>
           </div>
         </div>
         <div>
-          <label class="calc-label" for="input-altitude">Site Elevation (meters ASL)</label>
+          <div class="flex justify-between items-center mb-1">
+            <label class="calc-label mb-0" for="input-altitude">Site Elevation (meters ASL)</label>
+            <span class="text-xs font-bold text-sky-400">Max Ceiling: 6,000 m</span>
+          </div>
           <input type="number" id="input-altitude" class="calc-input" placeholder="e.g. 1500" min="0" max="9000" step="50" value="1500" />
           <input type="range" id="slider-altitude" class="calc-slider" min="0" max="8000" step="50" value="1500" aria-label="Altitude slider" />
           <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-semibold">
-            <span>Sea level</span>
-            <span style="color:#0EA5E9;">Ceiling: 6,000 m</span>
-            <span>8,000 m</span>
+            <span>Sea level</span><span>4,500 m Advisory</span><span>8,000 m</span>
           </div>
         </div>
       </div>
 
-      <!-- Evaluate -->
-      <button id="calc-evaluate-btn" class="btn btn-orange w-full justify-center mb-6" style="border-radius:10px;">
-        Evaluate Flight Profile Feasibility
-      </button>
-
-      <!-- Result (hidden until evaluated) -->
-      <div id="calc-result-panel" class="hidden" role="alert" aria-live="polite">
-        <div style="height:1px;background:rgba(255,255,255,0.08);margin-bottom:1.5rem;"></div>
-        <div class="mb-3">
-          <span id="calc-status-badge" class="result-badge"></span>
+      <!-- Live Auto-Updated Result (Always Visible, Zero Extra Clicks!) -->
+      <div id="calc-result-panel" class="p-4 sm:p-5 rounded-2xl bg-slate-900/75 border border-white/10" role="alert" aria-live="polite">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span id="calc-status-badge" class="result-badge">● Flight Profile Approved ✓</span>
+          <button id="calc-evaluate-btn" type="button" class="text-[11px] font-bold text-sky-400 hover:text-white underline cursor-pointer bg-transparent border-0">
+            Re-check Now
+          </button>
         </div>
-        <p id="calc-message" style="font-size:0.875rem;color:#CBD5E1;line-height:1.7;margin-bottom:1.5rem;"></p>
-        <div class="grid grid-cols-2 gap-4">
+        <p id="calc-message" style="font-size:0.875rem;color:#CBD5E1;line-height:1.65;margin-bottom:1.25rem;"></p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <div class="flex justify-between text-xs text-slate-400 font-semibold mb-1">
-              <span>Payload Load</span><span id="calc-payload-pct">0%</span>
+              <span>Payload Load</span><span id="calc-payload-pct">76%</span>
             </div>
             <div class="bar-track"><div class="bar-fill" id="calc-payload-bar"></div></div>
           </div>
           <div>
             <div class="flex justify-between text-xs text-slate-400 font-semibold mb-1">
-              <span>Altitude Usage</span><span id="calc-alt-pct">0%</span>
+              <span>Altitude Usage</span><span id="calc-alt-pct">25%</span>
             </div>
             <div class="bar-track"><div class="bar-fill" id="calc-alt-bar"></div></div>
           </div>
         </div>
-        <div class="mt-6 text-center">
+        <div class="mt-5 text-center">
           <a href="contact.html" class="btn btn-orange" id="cta-post-calc" style="font-size:0.875rem;padding:0.75rem 2rem;border-radius:10px;">
             Proceed to Flight Consultation Request →
           </a>
@@ -2228,10 +1886,10 @@
 ═══════════════════════════════════════════════════════════ -->
 
 <!-- Shared Main Script -->
-<script src="js/main.js?v=38261214_v23"></script>
+<script src="js/main.js?v=39261214_v24"></script>
 
 <!-- Payload Calculator -->
-<script src="js/payload-calculator.js?v=38261214_v14"></script>
+<script src="js/payload-calculator.js?v=39261214_v15"></script>
 <!-- Calculator Tab Switcher -->
 <script>
   
@@ -2332,75 +1990,6 @@ window.switchCalcTab = function(tab) {
   if (gifEl && typeof gifEl.decode === "function") {
     gifEl.decode().catch(function () { /* non-critical */ });
   }
-
-  /* ──────────────────────────────────────────────────────────
-     5. CALCULATOR — slider ↔ input sync
-     ────────────────────────────────────────────────────────── */
-  var pInput  = document.getElementById("input-payload-weight");
-  var pSlider = document.getElementById("slider-payload");
-  var aInput  = document.getElementById("input-altitude");
-  var aSlider = document.getElementById("slider-altitude");
-
-  pSlider.addEventListener("input", function () { pInput.value  = pSlider.value; });
-  pInput.addEventListener( "input", function () { pSlider.value = Math.min(+pInput.value  || 0, 150);  });
-  aSlider.addEventListener("input", function () { aInput.value  = aSlider.value; });
-  aInput.addEventListener( "input", function () { aSlider.value = Math.min(+aInput.value  || 0, 8000); });
-
-  /* ──────────────────────────────────────────────────────────
-     6. CALCULATOR — evaluate
-     ────────────────────────────────────────────────────────── */
-  var evalBtn    = document.getElementById("calc-evaluate-btn");
-  var resPanel   = document.getElementById("calc-result-panel");
-  var badgeEl    = document.getElementById("calc-status-badge");
-  var msgEl      = document.getElementById("calc-message");
-  var pPctEl     = document.getElementById("calc-payload-pct");
-  var pBarEl     = document.getElementById("calc-payload-bar");
-  var aPctEl     = document.getElementById("calc-alt-pct");
-  var aBarEl     = document.getElementById("calc-alt-bar");
-
-  /* Map severity → Tailwind-compatible inline style strings */
-  function badgeStyle(severity) {
-    var map = {
-      success: "background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.30);color:#34D399;",
-      warning: "background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.30);color:#FBBF24;",
-      error:   "background:rgba(239,68,68,0.12); border-color:rgba(239,68,68,0.30); color:#F87171;",
-      invalid: "background:rgba(251,191,36,0.12);border-color:rgba(251,191,36,0.30);color:#FBBF24;",
-    };
-    return map[severity] || map.invalid;
-  }
-
-  evalBtn.addEventListener("click", function () {
-    var w = parseFloat(pInput.value);
-    var a = parseFloat(aInput.value) || 0;
-
-    var result = typeof evaluateFlightFeasibility === "function"
-      ? evaluateFlightFeasibility(w, a)
-      : { status: "Script Error", message: "Please reload the page.", severity: "error" };
-
-    resPanel.classList.remove("hidden");
-    badgeEl.style.cssText = badgeStyle(result.severity);
-    badgeEl.textContent   = "● " + result.status;
-    msgEl.textContent     = result.message;
-
-    var pPct = isNaN(w) ? 0 : Math.min(Math.round((w / 85)   * 100), 100);
-    var aPct = isNaN(a) ? 0 : Math.min(Math.round((a / 6000) * 100), 100);
-
-    pPctEl.textContent = pPct + "%";
-    aPctEl.textContent = aPct + "%";
-
-    requestAnimationFrame(function () {
-      pBarEl.style.width = pPct + "%";
-      aBarEl.style.width = aPct + "%";
-    });
-
-    resPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
-
-  [pInput, aInput].forEach(function (el) {
-    el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") evalBtn.click();
-    });
-  });
 
 })();
 </script>
