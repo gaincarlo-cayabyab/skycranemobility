@@ -4240,7 +4240,7 @@ body.nav-floating #navbar {
     transform 0.25s var(--ease-elastic), box-shadow var(--t2);
 }
 
-/* ── 6. San Juan 3rd Disaster Summit Showcase & Lightbox Gallery ── */
+/* ── 6. Lightbox Media Gallery ── */
 .summit-section {
   position: relative;
   background:
@@ -4668,7 +4668,6 @@ body.nav-floating #navbar {
   #founder-vision .flex-wrap .btn,
   .cta-banner .btn,
   .summit-attribution-bar .btn,
-  #field-deployments .btn,
   #featured-impact .resq-expansion-card .btn {
     width: 100% !important;
     justify-content: center !important;
@@ -4866,7 +4865,7 @@ body.nav-floating #navbar {
     justify-content: center !important;
   }
 
-  /* Clean mobile caption focus in San Juan & Profile gallery tiles */
+  /* Clean mobile caption focus in Profile gallery tiles */
   .summit-photo-meta {
     padding: 0.65rem 0.75rem !important;
   }
